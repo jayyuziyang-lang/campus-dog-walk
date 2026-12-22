@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4SIYlGdCU6OmvTRjr+TPVIaCsak4LWdAnxSbGjXptAg='; style-src 'unsafe-inline'; img-src data: blob: 'self'; connect-src https://hmrpwuldbomnylrchztd.supabase.co; base-uri 'none'; object-src 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Sv+drRYOz9QP1chs7TIbXHiepoz+gVxAbuEb49tiNf8='; style-src 'unsafe-inline'; img-src data: blob: 'self'; connect-src https://hmrpwuldbomnylrchztd.supabase.co; base-uri 'none'; object-src 'none'; form-action 'none'">
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f7f8ff"><meta name="referrer" content="no-referrer">
 <meta name="description" content="下课啦，陪小狗出去走走！选好校园散步的日期和时段，或来小窝陪一只会摇尾巴的 3D 小狗玩。">
@@ -4254,7 +4254,7 @@ function star(g,x,y,r,t,fill){
  g.strokeStyle='#fffcda';g.stroke();g.fillStyle=fill;g.fill();
  g.restore()
 }
-function grass(g,x,y,scale,t,quiet){
+function grass(g,x,y,scale,t){
  g.save();g.translate(x,y);g.scale(scale,scale);
  g.fillStyle='#246f4344';g.beginPath();g.ellipse(0,5,34,9,0,0,TAU);g.fill();
  const light=g.createRadialGradient(0,-12,1,0,-12,55);
@@ -4529,16 +4529,35 @@ function open(options={}){
   if(!pointer||pointer.id!==e.pointerId)return;
   const k=pointer;pointer=null;
   if(e.type!=='pointerup'){game.direct(null);return}
-  if(k.drag){game.direct(null);return}
+  if(k.drag){
+   // Keep a quick swipe's destination even between two rendered frames.
+   game.direct(age-k.at<.24?unproj(cam,locationInWorld(e)):null);return
+  }
   if(k.pat){game.wag();music();message(paw+' 喜欢你摸摸我！',.96)}
  }
- const moveKeys=['ArrowRight','ArrowLeft','ArrowUp','ArrowDown','KeyA','KeyD','KeyW','KeyS'];
+ const directions={ArrowRight:[1,0],ArrowLeft:[-1,0],ArrowUp:[0,-1],ArrowDown:[0,1],KeyA:[-1,0],KeyD:[1,0],KeyW:[0,-1],KeyS:[0,1]};
+ let tapKey=null;
+ function keyUp(e){
+  if(!held.delete(e.code)||held.size||overlay)return;
+  const tap=tapKey;tapKey=null;
+  if(!tap||tap.key!==e.code||age-tap.at>.23||game.state.search)return;
+  // A key can be released before the next frame. The short destination lets
+  // the dog finish turning and place a paw even on a single quick tap.
+  const [x,y]=directions[e.code];
+  game.direct({x:tap.x+x*64,y:tap.y+y*64})
+ }
  function keys(e){
   if(e.key==='Escape'){
    e.preventDefault();if(!e.repeat){if(overlay)thaw();else destroy()}return
   }
   if(overlay)return;
-  if(moveKeys.includes(e.code)){e.preventDefault();pointer=null;held.add(e.code)}
+  if(Object.hasOwn(directions,e.code)){
+   e.preventDefault();pointer=null;
+   if(!held.has(e.code)){
+    tapKey=!held.size?{key:e.code,at:age,x:game.state.dog.x,y:game.state.dog.y}:null;
+    held.add(e.code)
+   }
+  }
   if(e.code==='Space'&&!e.target.closest('button')){e.preventDefault();if(!e.repeat)guide()}
  }
  function blur(){held.clear();if(pointer)game.direct(null);pointer=null}
@@ -4562,7 +4581,7 @@ function open(options={}){
   world.addEventListener('pointermove',motion);
   for(const type of ['pointerup','pointercancel','lostpointercapture'])world.addEventListener(type,release);
   host.addEventListener('click',act);
-  host.addEventListener('keydown',keys);host.addEventListener('keyup',e=>held.delete(e.code));
+  host.addEventListener('keydown',keys);host.addEventListener('keyup',keyUp);
   host.addEventListener('cancel',e=>{e.preventDefault();if(overlay)thaw();else destroy()});
   window.addEventListener('resize',size);window.addEventListener('blur',blur);
   document.addEventListener('visibilitychange',visibility);
