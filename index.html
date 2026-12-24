@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Dx2nFbe/2CAG2/sQRAEnHRnbG0G9ksIafVACiBHbOsM='; style-src 'unsafe-inline'; img-src data: blob: 'self'; connect-src https://hmrpwuldbomnylrchztd.supabase.co; base-uri 'none'; object-src 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-EFAcfQrprOpK/Jw6XLdlTu5LVR6rRX5GXkstwqnYeLA='; style-src 'unsafe-inline'; img-src data: blob: 'self'; connect-src https://hmrpwuldbomnylrchztd.supabase.co; base-uri 'none'; object-src 'none'; form-action 'none'">
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f7f8ff"><meta name="referrer" content="no-referrer">
 <meta name="description" content="下课啦，陪小狗出去走走！选好校园散步的日期和时段，或来小窝陪一只会摇尾巴的 3D 小狗玩。">
@@ -1161,6 +1161,19 @@ dialog.roam::backdrop{background:linear-gradient(#30455c88,#173345bf);backdrop-f
  .tickethead h3{font-size:.99rem}
 }
 @media(prefers-reduced-motion:reduce){.pack-picture>.paw-sticker{transition:none}}
+
+.paw-sticker{border-radius:42% 48% 44% 46%;mask-image:radial-gradient(ellipse at center,#000 62%,#000e 66%,transparent 73%);-webkit-mask-image:radial-gradient(ellipse at center,#000 62%,#000e 66%,transparent 73%)}
+.mem-pup,.brief-art,.brief-alert-art,.brief-pass-icon{mix-blend-mode:multiply}
+.mem-card .mem-pup{filter:none}
+.brief-welcome .brief-friend p{line-height:1.65}
+@media(max-width:740px){
+ .bookingTitle .clocknote{display:block;margin-top:4px;font-size:.74rem;line-height:1.35}
+ .bookingTitle .clocknote #openHours{display:inline}
+ .bookingTitle>div{min-width:0}
+ .bookingTitle button{flex:none;white-space:nowrap;padding-inline:3px}
+ .bookingTitle .clocknote{max-width:220px}
+}
+@media(max-width:405px){.bookingTitle .clocknote #openHours{display:block}}
 
 /* The three confirmations remain native, keyboard-operable checkboxes. */
 .brief-board{--brief-muted:#485671}
@@ -6481,6 +6494,13 @@ function modal(title,content,wide=false){viewId++;$('#modaltitle').textContent=t
 function showError(e){toast(e.message||'操作失败，请重试。')}
 function remember(code){codes=[code,...codes.filter(c=>c!==code)].slice(0,50);set('tickets',codes)}
 let latestPack=[],selectedDog='main',switchId=0,switching=false,period=-1;
+try{
+ const id=new URLSearchParams(location.search).get('dog');
+ if(/^dog-[2-8]$/.test(id))selectedDog=id
+}catch{}
+function dogUrl(suffix=''){
+ return (selectedDog==='main'?'':'?dog='+encodeURIComponent(selectedDog))+suffix
+}
 const sticker=i=>'<span class="paw-sticker ps-'+i+'" aria-hidden="true"></span>';
 function dogPortrait(d){
  const i=({main:0,'dog-2':1,'dog-3':2,'dog-4':9})[d.id||d.dogId];
@@ -6491,7 +6511,7 @@ function adoptDog(data){
  if(next!==selectedDog){
   start=null;period=-1;duration=30;kennelVersion=-1;pending=null;signDraft=null;selectedDog=next;
   $('#warning').textContent='';form.elements.optIn.checked=false;
-  
+  if(!DEMO&&CLOUD&&['','#book','#home','#play','#kennel'].includes(location.hash))try{history.replaceState(null,'',location.pathname+dogUrl(location.hash))}catch{}
  }
  adopt(data)
 }
@@ -6593,7 +6613,7 @@ const memberPanel=(()=>{
   const el=$('#memberButton');
   if(!el)return;
   const label=checking?'核验中':member?'账号':'登录 / 注册';
-  el.innerHTML=icon(member?'paw':'user')+'<span>'+label+(!checking&&!member?'<span class="mem-reg"> / 注册</span>':'')+'</span>';
+  el.innerHTML=icon(member?'paw':'user')+'<span>'+label+'</span>';
   el.classList.toggle('mem-active',!!member);
   el.setAttribute('aria-label',member?'我的账号 '+member.username:checking?'正在核验账号':'登录或注册');
   el.disabled=checking
@@ -6893,7 +6913,7 @@ async function refresh(quiet=false){
  if(switching)return;
  const v=revision;
  try{const data=await api('calendar');if(v===revision)adopt(data)}
- catch(e){if(!quiet||!calendar){$('#slots').innerHTML='<div class="empty">'+html(e.message)+'<br><button class="linebtn" data-do="reload">重新加载</button></div>';$('#submit').disabled=true;if(route==='kennel')showKennel()}}
+ catch(e){if(!calendar&&selectedDog!=='main'&&e.status===404){selectedDog='main';return refresh(quiet)}if(!quiet||!calendar){$('#slots').innerHTML='<div class="empty">'+html(e.message)+'<br><button class="linebtn" data-do="reload">重新加载</button></div>';$('#submit').disabled=true;if(route==='kennel')showKennel()}}
 }
 function paint(){
  const {config:c,days}=calendar;
@@ -7609,7 +7629,7 @@ document.addEventListener('click',async e=>{
   if(a==='out'||a==='back')handoff(v,a);
   if(a==='markOut'||a==='markBack'){b.disabled=true;try{const r=await api('handoff',{code:v,step:a==='markOut'?'out':'back'});adopt(r);filter=a==='markOut'?'out':'all';dashboard();toast('交接已登记。')}finally{b.disabled=false}}
   if(a==='copy')await copy(v);
-  if(a==='share'){const url=location.origin+location.pathname;
+  if(a==='share'){const url=location.origin+location.pathname+dogUrl(route==='kennel'?'#kennel':route==='play'?'#play':'');
     if(navigator.share)try{await navigator.share({url,title:document.title,text:'来和小狗一起遛个弯儿吧！'})}catch(err){if(err.name!=='AbortError')await copy(url)}
     else await copy(url)
   }
@@ -7642,7 +7662,7 @@ document.addEventListener('click',async e=>{
  }catch(err){showError(err)}
 });
 dialog.addEventListener('click',e=>{if(e.target===dialog&&e.clientX>=0){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}});
-dialog.addEventListener('close',()=>{if(dialog.open)return;viewId++;adminRows=[];signDraft=null;draft=null;body.replaceChildren();if(location.hash==='#owner')history.replaceState(null,'',location.pathname);refresh(true)});
+dialog.addEventListener('close',()=>{if(dialog.open)return;viewId++;adminRows=[];signDraft=null;draft=null;body.replaceChildren();if(location.hash==='#owner')history.replaceState(null,'',location.pathname+dogUrl());refresh(true)});
 $('#share').hidden=localOnly;
 if(DEMO)$('#preview').hidden=false;
 $('#submit').disabled=true;
