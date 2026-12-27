@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-EFAcfQrprOpK/Jw6XLdlTu5LVR6rRX5GXkstwqnYeLA='; style-src 'unsafe-inline'; img-src data: blob: 'self'; connect-src https://hmrpwuldbomnylrchztd.supabase.co; base-uri 'none'; object-src 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-09CambhwecCKqZt3oLYeuFw1uRNAEQpi1A7H8jv7tWs='; style-src 'unsafe-inline'; img-src data: blob: 'self'; connect-src https://hmrpwuldbomnylrchztd.supabase.co; base-uri 'none'; object-src 'none'; form-action 'none'">
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f7f8ff"><meta name="referrer" content="no-referrer">
 <meta name="description" content="下课啦，陪小狗出去走走！选好校园散步的日期和时段，或来小窝陪一只会摇尾巴的 3D 小狗玩。">
@@ -1377,6 +1377,278 @@ dialog.roam::backdrop{background:linear-gradient(#30455c88,#173345bf);backdrop-f
  #memberButton{padding-inline:9px}
 }
 @media print{.mem-panel{display:none!important}}
+
+#portals:not([hidden]),#portals button,.hub-gate,.hub-explain,.hub-tools,.hub-door,.hub-contact>div,.hub-line,.hub-unknown{display:flex;align-items:center}
+#portals:not([hidden]){margin:17px 0 0;gap:15px;justify-content:space-between;padding:8px 16px 8px 10px;background:linear-gradient(115deg,#fff,#f2f3ff);border:1px solid #dce2fa;box-shadow:0 4px 0 #dde1f256;border-radius:22px}
+#portals button{gap:9px;font-size:.92rem;font-weight:720;text-align:left;min-height:45px}
+#portals .door-parent{flex:1;min-width:0}
+#portals b,#portals small{line-height:1.5}
+#portals small{font-size:.86rem;font-weight:520;color:var(--sub);margin-left:12px}
+#portals .door-office{font-size:.89rem;color:#474eaa;padding:0 10px}
+#portals .ico,.hub-door .ico{width:19px;height:19px;color:#636bd0}
+.hub-stamp{display:block;flex:none;width:51px;height:51px;background:#fff1cc;border-radius:47% 53% 45% 55%;overflow:hidden}
+.hub-gate,.hub-explain,.hub-contact,.hub-unknown{gap:12px;background:#f2f5ff;border-radius:18px;padding:14px;margin:15px 0;line-height:1.55;color:#3b4973;font-size:.91rem}
+.hub-gate p,.hub-explain p{font-size:.84rem;margin-top:3px}
+.hub-gate .linebtn{white-space:nowrap;padding-inline:11px;font-size:.84rem}
+.hub-gate-art,.hub-explain>.paw-sticker{width:56px;height:56px;flex:none}
+.hub-gate{margin-bottom:1px}
+.hub-tools{gap:11px;margin:0 0 19px;flex-wrap:wrap}
+.hub-door{flex:1 1 auto;position:relative;gap:11px;padding:12px;text-align:left;border:1px solid #d7e7df;border-radius:19px;background:linear-gradient(125deg,#edfbf3,#ddf7f6);box-shadow:0 3px #cdece3;color:#215949;min-height:74px}
+.hub-door .ico{margin-left:auto;color:inherit;flex:none}
+.hub-assist{background:linear-gradient(120deg,#f2f0ff,#f0f3ff);color:#42479c;border-color:#e2dfff;box-shadow:0 3px #e2dfff}
+.hub-door strong,.hub-door small,.hub-line small{display:block}
+.hub-door small,.hub-line small{font-size:.79rem;margin-top:3px;font-weight:500}
+.hub-door em{color:#9d421b;background:#ffe3bb;border-radius:12px;font-size:.72rem;font-style:normal;padding:3px 6px;white-space:nowrap}
+.hub-door .hub-stamp{width:46px;height:46px}
+.hub-line,.hub-contact>div,.hub-unknown{justify-content:space-between;gap:6px}
+.hub-line{border-top:1px solid #e9ecf7;padding:14px 0;overflow-wrap:anywhere}
+.hub-head{margin:24px 0 12px}
+.hub-unknown{padding:6px 10px;background:#f5f6ff;font-size:.84rem}
+.hub-contact{margin:11px 0;padding:10px 12px;background:#eff9f6;color:#275a52;overflow-wrap:anywhere}
+.hub-contact a{font-weight:700;text-decoration:underline}
+.hub-contact .link{padding:5px 1px;font-size:.82rem}
+.hub-contact strong{color:inherit;font-size:.8rem}
+.hub-contact p{font-size:.88rem}
+.hub-decline{background:#fff0e7;color:#994217}
+#rosterNote{margin:14px 0}
+@media(max-width:660px){
+ #portals:not([hidden]){padding:8px;gap:2px;border-radius:17px}
+ #portals button{gap:6px}#portals small{display:block;margin:0;font-size:.72rem}
+ #portals .door-office{padding:0 5px;font-size:.8rem}
+ #portals .door-office>span:last-child{display:none}
+ #portals .hub-stamp{width:42px;height:42px}
+ #portals .ico{width:16px;height:16px}
+ .hub-tools{gap:8px;display:grid;grid-template-columns:1fr auto}
+ .hub-door{min-height:68px;padding:7px 9px;gap:6px}
+ .hub-door strong{font-size:.88rem}
+ .hub-door small{font-size:.7rem}
+ .hub-door>.ico,.hub-assist .hub-stamp{display:none}
+ .hub-door .hub-stamp,.hub-gate-art{width:38px;height:38px}
+ .hub-door em{display:inline-block;padding:2px 5px}
+ .hub-gate{gap:8px;padding:10px}
+}
+@media(max-width:370px){.hub-gate-art,.hub-door .hub-stamp,#portals .door-parent>span:last-child{display:none}}
+
+/* Verified dog owners share the site's illustrations and ticket colours.
+   Private schedule views do not paint outside the modal. */
+.pg-root{--pg-text:#4f5e7b;--pg-indigo:#454ac4;--pg-mist:#f4f6ff;color:var(--ink);overflow-wrap:anywhere;isolation:isolate}
+.pg-root .link{font-size:.88rem;gap:2px;min-height:38px;flex:none}
+.pg-root .link .ico{width:1em}
+.pg-root .field small{font-weight:500;color:var(--pg-text);margin-left:3px}
+.pg-root form[aria-busy=true]{opacity:.76}
+.pg-welcome,.pg-bar,.pg-dog,.pg-time,.pg-heading,.pg-timeline h4,.pg-respond,.pg-summary,.pg-empty,.pg-card b,.pg-bar>span{display:flex;align-items:center;gap:8px}
+.pg-bar{margin:0 0 8px;color:var(--pg-text);font-size:.82rem;line-height:1.45;gap:12px}
+.pg-bar>span:first-child{min-width:0;margin-right:auto;display:block}
+.pg-bar>span:first-child .ico{color:var(--pg-indigo);margin-right:3px}
+#pgTime{font-size:.77rem;flex:none;font-variant-numeric:tabular-nums}
+.pg-bar .link{font-size:.84rem;padding-inline:6px}
+.pg-welcome,.pg-dog{gap:14px;min-width:0;position:relative;padding:13px 15px;border-radius:22px;border:1px solid #dce2fe;
+ background:radial-gradient(circle at 88% 90%,#ffefd5 0,transparent 37%),linear-gradient(120deg,#e1e5ff,#f5f8ff 74%);
+ box-shadow:inset 0 2px #ffffff94,0 3px #e7ebf8}
+.pg-art{display:block;flex:none;width:84px;aspect-ratio:1;mix-blend-mode:multiply;transform-origin:50% 84%}
+.pg-welcome h3,.pg-dog h3{font-size:1.08rem;color:#313e75}
+.pg-welcome p,.pg-dog p,.pg-hint,.pg-message p,.pg-alert,.pg-note,.pg-error{font-size:.876rem;line-height:1.63;color:var(--pg-text)}
+.pg-welcome p,.pg-dog p,.pg-message p{margin-top:4px}
+.pg-welcome>div,.pg-dog>div{min-width:0}
+.pg-dog .pack-picture{width:59px;flex:none}
+.pg-dog .link{margin-left:auto;font-size:.84rem}
+.pg-heading,.pg-heading h3{font-weight:800;font-size:1rem;line-height:1.5}
+.pg-heading{margin:21px 1px 11px;justify-content:space-between}
+.pg-heading>span{font-weight:540;font-size:.79rem;color:var(--pg-text)}
+.pg-hint{margin:15px 0 0}
+.pg-hint .ico{color:#5b61c8;margin-right:3px}
+.pg-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pg-card{display:grid;grid-template-rows:auto auto 1fr auto;justify-items:center;min-width:0;border-radius:21px;padding:13px 7px 11px;
+ border:1.5px solid #e0e6f8;background:linear-gradient(#fafbff,#f3f6ff);box-shadow:0 3px 0 #e7ebf9;color:#2d3b60}
+.pg-card.is-picked{border-color:#888eff;background:linear-gradient(#f5f7ff,#ebeaff);box-shadow:0 3px 0 #c9cdfa}
+.pg-card .pack-picture{width:68px;transition:transform .18s}
+.pg-card strong{font-size:1rem;margin-top:6px}
+.pg-card>span:not(.pack-picture){font-size:.77rem;color:#5e6b87;font-weight:500;text-align:center}
+.pg-card b{font-size:.82rem;color:#4d50bf;gap:3px;margin-top:8px}
+.pg-card b .ico{width:14px;height:14px}
+.pg-card:disabled{filter:saturate(.48);box-shadow:none;background:#f4f6fa}
+.pg-card:disabled b{color:#6c7490}
+.pg-pills{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}
+.pg-pills button,.pg-tabs button,.pg-respond{color:var(--pg-indigo);font-size:.866rem;font-weight:680;min-height:40px}
+.pg-pills button{border-radius:15px;padding:6px 12px;background:var(--pg-mist);border:1px solid #e1e6fb}
+.pg-pills button[aria-pressed=true]{background:#e8eaff;border-color:#8386e4}
+.pg-message{display:flex;gap:10px;margin-top:18px;padding:14px;border-radius:18px;background:#fff5da;color:#73450f}
+.pg-message>.ico{margin-top:3px}
+.pg-message p,.pg-alert{color:#73450f}
+.pg-alert{border-radius:14px;background:#fff5db;margin:16px 0 0;padding:10px 13px}
+.pg-tabs{display:grid;grid-template-columns:1fr 1.3fr 1fr;padding:4px;gap:4px;border-radius:17px;background:#eff2fb}
+.pg-tabs button{border-radius:13px;color:#53627f;font-variant-numeric:tabular-nums}
+.pg-tabs button b{display:inline-block;font-size:.78rem;line-height:1.4;margin-left:2px}
+.pg-tabs button[aria-pressed=true]{background:white;color:var(--pg-indigo);box-shadow:0 2px 0 #d9dff2,0 3px 10px #3a427717}
+.pg-empty{justify-content:center;color:#566584;font-size:.91rem;font-weight:620;min-height:91px;margin-top:12px;border-radius:18px;background:#f8f9ff}
+.pg-empty>span{width:56px;aspect-ratio:1;mix-blend-mode:multiply}
+.pg-timeline h4{font-size:.9rem;color:#435078;margin:19px 0 0}
+.pg-timeline h4 .ico{width:18px;color:#7374dc}
+.pg-visit{padding:14px 15px 12px;border:1px solid #e1e6f6;border-radius:19px;background:#fbfcff;box-shadow:0 3px #ebeff8;margin-top:10px}
+.pg-time{justify-content:space-between;flex-wrap:wrap}
+.pg-time strong,.pg-summary strong{letter-spacing:-.02em;font-size:1.21rem;font-variant-numeric:tabular-nums;line-height:1.4}
+.pg-time b{font-size:.79rem;line-height:1.45;padding:5px 9px;border-radius:11px;background:#eaeff8;color:#50607d}
+.pg-time b.live{color:#0d6555;background:#d8f8ed}
+.pg-time b.wait{color:#8a550e;background:#fff1ca}
+.pg-note{margin-top:9px;padding:7px 10px;border-radius:10px;font-size:.84rem}
+.pg-note.ok{background:#e6f8ef;color:#16624e}
+.pg-note.no{background:#ffe6de;color:#9b401b}
+.pg-respond{margin-top:10px;justify-content:space-between;gap:5px;padding:9px 13px;width:100%;background:#edefff;border-radius:13px;text-align:left}
+.pg-visit .link{margin-top:4px;min-height:34px}
+.pg-summary{padding:20px 2px 16px;justify-content:space-between;flex-wrap:wrap}
+.pg-summary b{font-size:.89rem;color:#4c5685}
+.pg-options{display:flex;gap:8px;flex-wrap:wrap;border:0;min-width:0;padding:0;margin:0}
+.pg-options legend{font-size:.95rem;font-weight:720;color:#344360;padding:0;margin-bottom:8px}
+.pg-options label{display:flex;flex:1 1 auto;align-items:center;justify-content:center;gap:6px;font-size:.88rem;font-weight:680;background:var(--pg-mist);border:1.5px solid var(--line);border-radius:13px;padding:10px 7px;min-height:47px;cursor:pointer}
+.pg-options label:has(:checked){background:#e9ebff;color:#3d3fb5;border-color:#777fe9}
+.pg-options label:has([value=no]:checked){background:#fff1e6;color:#913b13;border-color:#f3b191}
+.pg-options label:focus-within{outline:3px solid #9fa9f8;outline-offset:2px}
+.pg-options label input[type=radio]{width:16px;height:16px}
+.pg-error:not(:empty){margin:10px 0 12px;padding:10px 13px;background:#fff2ee;color:#982f2b;border-radius:13px}
+.pg-error .link{display:flex}
+.pg-details{display:grid;gap:10px;padding:17px 15px;margin-top:17px;background:#f7f9ff;border-radius:16px}
+.pg-details>div{display:grid;grid-template-columns:3.25em minmax(0,1fr);gap:9px;font-size:.92rem}
+.pg-details dt{font-weight:650;color:#5a6580}
+@media (hover:hover){
+ .pg-card:not(:disabled):hover{transform:translateY(-2px);border-color:#888aff}
+ .pg-card:not(:disabled):hover .pack-picture{transform:rotate(-7deg) scale(1.05)}
+ .pg-respond:hover{background:#e4e7ff}
+}
+@media (prefers-reduced-motion:no-preference){
+ .pg-art{animation:pg-nod 5.3s ease-in-out infinite}
+}
+@keyframes pg-nod{0%,29%,52%,100%{transform:rotate(-4deg)}39%{transform:translateY(-2px) rotate(7deg)}}
+@media(min-width:540px){.pg-cards:has(:nth-child(3)){grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:430px){
+ .pg-dog,.pg-welcome{padding:12px 11px;gap:10px}
+ .pg-welcome p,.pg-hint{font-size:.836rem}
+ .pg-art{width:64px}
+ .pg-dog .pack-picture{width:46px}
+ .pg-dog .link{font-size:.82rem}
+ .pg-time strong{font-size:1.12rem}
+ .pg-visit{padding:12px}
+ .pg-tabs button{font-size:.81rem}
+ .pg-cards{gap:10px}
+ .pg-card .pack-picture{width:57px}
+ .pg-bar{gap:8px}
+}
+@media(max-width:355px){
+ .pg-art{width:49px}
+ .pg-dog{flex-wrap:wrap}
+ .pg-bar{font-size:.77rem}
+ .pg-tabs button{font-size:.775rem}
+ .pg-options label{font-size:.81rem}
+}
+@media print{#pgRoot{display:none!important}}
+
+/* Private dog directory. Keep the touch targets clear in the narrow dialog. */
+.rg-zone{--rg-violet:#444aca;--rg-dim:#5c6b87;--rg-pale:#f3f5ff;line-height:1.55}
+.rg-zone button{font-size:.88rem}
+.rg-zone button:disabled{opacity:.6}
+.rg-zone .link{min-height:38px;gap:3px}
+.rg-zone .link .ico{width:17px}
+.rg-zone>.link{margin-bottom:7px}
+.rg-nav,.rg-identity,.rg-bound,.rg-waiting,.rg-lifecycle,.rg-person,.rg-contact,.rg-invite,.rg-tabs{display:flex;align-items:center;gap:8px;min-width:0}
+.rg-nav{gap:12px;flex-wrap:wrap;margin-bottom:13px}
+.rg-nav>button:first-child{margin-right:auto}
+.rg-light,.rg-orders,.rg-tabs button{display:inline-flex;align-items:center;justify-content:center;gap:4px;line-height:1.35;color:#4c5882;border:1px solid #e2e6f3;min-height:39px;background:#fff;border-radius:13px;padding:7px 11px;transition:background .16s,color .16s,transform .2s}
+.rg-nav .rg-light,.rg-orders{color:var(--rg-violet);background:#eceeff;border-color:#dbdefc}
+.rg-invite{position:relative;overflow:hidden;isolation:isolate;padding:14px 14px 7px 9px;gap:13px;min-height:100px;background:radial-gradient(circle at 4% 0,#fffce3,transparent 50%),linear-gradient(110deg,#ffe8b8,#fff7d7);border-radius:21px;box-shadow:inset 0 0 0 1px #ffe4ac,0 3px #ffeac2}
+.rg-invite h3{font-size:1rem;letter-spacing:0;color:#734620}
+.rg-invite p{font-size:.84rem;color:#76502d;margin-top:5px}
+.rg-art{display:block;width:76px;height:76px;flex:none;transform-origin:50% 75%;mix-blend-mode:multiply}
+.rg-tabs{margin:18px 0 13px;padding:4px;background:#eff2fb;border-radius:16px;gap:4px}
+.rg-tabs button{flex:1;border:0;background:none;min-height:36px;padding:6px 2px}
+.rg-tabs b{font-size:.78rem;min-width:1.55em;padding:1px 4px;border-radius:10px;background:#e0e6f5;font-variant-numeric:tabular-nums}
+.rg-tabs button[aria-pressed=true]{background:#fff;color:var(--rg-violet);box-shadow:0 1px 1px #6067c129,0 3px 9px #5268ab17}
+.rg-tabs button[aria-pressed=true] b{color:white;background:#646be6}
+.rg-deck{display:grid;gap:16px}
+.rg-card{padding:14px 15px 7px;border:1.5px solid #dfe4f5;border-radius:21px;background:linear-gradient(125deg,#fafbff,#fff 50%);min-width:0;box-shadow:0 3px 0 #e9edfb;scroll-margin:80px 0 12px}
+.rg-card:focus{outline:2px solid #9ba0ff;outline-offset:1px}
+.rg-card[data-archived=true]{background:#f7f8fc}
+.rg-identity{gap:13px}
+.rg-identity .pack-picture{width:56px}
+.rg-name{flex:1;min-width:0}
+.rg-name h3{font-size:1.13rem}
+.rg-name p{font-size:.82rem;color:var(--rg-dim);margin-top:4px}
+.rg-state{display:inline-flex;align-items:center;gap:5px;border-radius:22px;line-height:1.45;font-size:.78rem;font-weight:740;padding:5px 10px;flex:none}
+.rg-state:before{content:"";width:6px;height:6px;background:currentColor;border-radius:50%}
+.rg-live{color:#096351;background:#dbf7e9}
+.rg-rest{color:#895014;background:#ffedd3}
+.rg-off{color:#56647d;background:#e7ebf4}
+.rg-people{display:grid;gap:6px;margin:12px 0}
+.rg-bound,.rg-waiting{padding:5px 10px;border-radius:14px;font-size:.88rem;color:#235851;background:#ecfaf6}
+.rg-bound .ico{width:18px}
+.rg-bound>span,.rg-waiting>span{min-width:0;flex:1}
+.rg-bound .link,.rg-waiting .link{font-size:.83rem;flex:none}
+.rg-unknown{background:#f0f3fb;color:#506186;min-height:44px}
+.rg-waiting{background:#fff0d6;color:#704619}
+.rg-waiting .link{color:#8b4605}
+.rg-tools{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:8px}
+.rg-tools button{padding-inline:4px}
+.rg-lifecycle{gap:8px;padding-top:6px;flex-wrap:wrap}
+.rg-lifecycle>span{color:var(--rg-dim);font-size:.81rem;margin-right:auto}
+.rg-lifecycle .rg-light{border-color:transparent;background:none;padding-inline:5px;min-height:40px;font-size:.84rem}
+.rg-lifecycle .rg-red{color:#a64142;padding-inline:9px}
+.rg-foot,.rg-empty,.rg-stamp{font-size:.8rem;color:var(--rg-dim);margin:15px 2px 0}
+.rg-empty{text-align:center;padding:16px 9px;font-size:.91rem}
+.rg-explain,.rg-warning,.rg-contactbox{color:#415173;font-size:.92rem;line-height:1.7;margin:16px 0}
+.rg-warning,.rg-contactbox{padding:13px 15px;border-radius:18px}
+.rg-warning{color:#77421b;background:#fff4de;border:1px solid #ffe2b1}
+.rg-warning p{margin-top:4px}
+.rg-warning .link{margin-bottom:-6px}
+.rg-safe{color:#1b6258;background:#e6faf3;border-color:#cbf3e2}
+.rg-contactbox{background:var(--rg-pale);border:1px solid #e0e4fb}
+.rg-person{flex-wrap:wrap;justify-content:space-between;gap:3px 12px;border-bottom:1px dashed #d2d9ef;padding-bottom:8px;margin-bottom:4px}
+.rg-person strong{font-size:1.05rem;color:#252e55}
+.rg-person span{font-size:.83rem;color:var(--rg-dim)}
+.rg-contact{gap:12px}
+.rg-contact>span{font-size:.87rem;flex:none}
+.rg-value{flex:1;min-width:0;user-select:all}
+.rg-value a{color:var(--rg-violet);text-decoration:underline;text-underline-offset:3px}
+.rg-contact .link{flex:none;font-size:.84rem}
+.rg-note{font-size:.86rem;margin-top:8px;padding:8px 10px;border-radius:12px;background:#fff}
+.rg-stamp{margin:8px 0 0}
+.rg-error{color:#ac303b;margin-top:9px;font-size:.87rem}
+.rg-error:empty{display:none}
+.rg-zone .buttons .danger{flex:1}
+.rg-zone .buttons button{padding-inline:13px}
+@media(hover:hover){
+ .rg-light:hover,.rg-orders:hover{background:#eceffe;color:#383fa5;border-color:#cad0fc}
+ .rg-light.rg-red:hover{background:#ffebea;color:#9b2328;border-color:#f8dbdb}
+}
+@media(prefers-reduced-motion:no-preference){
+ .rg-art{animation:rg-nod 5.6s ease-in-out infinite}
+ @keyframes rg-nod{0%,35%,60%,100%{transform:rotate(-3deg)}42%,54%{transform:rotate(7deg)}48%{transform:translateY(-3px) rotate(5deg)}}
+}
+@media(max-width:500px){
+ .rg-nav{gap:8px;margin-bottom:10px}
+ .rg-nav .rg-light{padding:7px 9px}
+ .rg-invite{gap:9px;padding:13px 12px 6px 6px}
+ .rg-invite h3{font-size:.95rem}
+ .rg-art{width:56px;height:56px}
+ .rg-zone .link,.rg-zone button{font-size:.84rem}
+ .rg-card{padding:11px 11px 4px}
+ .rg-identity{gap:9px}
+ .rg-identity .pack-picture{width:47px}
+ .rg-name h3{font-size:1.05rem}
+ .rg-state{font-size:.75rem;padding:4px 8px}
+ .rg-tools{gap:6px}
+ .rg-tools .ico{width:15px}
+ .rg-bound,.rg-waiting{padding:4px 9px;gap:5px}
+ .rg-bound .link,.rg-waiting .link{font-size:.8rem}
+ .rg-contactbox,.rg-warning{padding:11px 13px}
+ .rg-zone .buttons button{font-size:.88rem;padding-inline:10px}
+}
+@media(max-width:355px){
+ .rg-nav{gap:6px}
+ .rg-nav .rg-light,.rg-nav .link,.rg-tabs button,.rg-tools button{font-size:.77rem}
+ .rg-art{width:43px;height:43px}
+ .rg-lifecycle{gap:1px}
+ .rg-unknown>.ico,.rg-tools .ico{display:none}
+ .rg-state{padding-inline:6px}
+}
+@media print{.rg-zone{display:none!important}}
 </style>
 </head>
 <body>
@@ -1410,7 +1682,12 @@ dialog.roam::backdrop{background:linear-gradient(#30455c88,#173345bf);backdrop-f
 <a href="#kennel" class="dogtag"><span data-icon="paw"></span><span id="dogname">去我的小窝</span><span data-icon="right"></span></a>
 </div>
 </section>
+<div id="rosterNote" class="info" role="status" hidden></div>
 <div id="notice" hidden></div>
+<section id="portals" hidden aria-label="狗主人和管理入口">
+<button type="button" class="door-parent" data-do="parent"><span class="hub-stamp"><span class="paw-sticker ps-7"></span></span><span><b>我是狗主人</b><small>认领狗狗 · 看预约时间</small></span><span data-icon="right"></span></button>
+<button type="button" data-do="admin" class="door-office"><span data-icon="shield"></span>管理后台<span data-icon="right"></span></button>
+</section>
 <div class="bookingTitle" id="book"><div><h2>约一次散步</h2><span class="clocknote"><span id="openHours">06:00 – 22:00</span> · 北京时间 · 未来 14 天</span></div><button class="text" data-do="rules"><span data-icon="book"></span>出发须知<span data-icon="right"></span></button></div>
 <div id="dogPicker"></div>
 <div class="grid">
@@ -1439,7 +1716,7 @@ dialog.roam::backdrop{background:linear-gradient(#30455c88,#173345bf);backdrop-f
 <div id="playPage" class="route" hidden></div>
 <div id="kennelPage" class="route" hidden></div>
 </main>
-<footer class="sitefoot"><span>遛个弯儿 · 校园遛狗预约</span><div><button class="text" data-do="privacy">隐私说明</button><button class="text" data-do="admin">主人管理</button></div></footer>
+<footer class="sitefoot"><span>遛个弯儿 · 校园遛狗预约</span><div><button class="text" data-do="privacy">隐私说明</button><button class="text" data-do="admin">管理后台</button></div></footer>
 </div>
 <dialog id="modal" aria-labelledby="modaltitle"><div class="modhead"><h2 id="modaltitle"></h2><button class="icon close" data-do="close" aria-label="关闭"><span data-icon="close"></span></button></div><div id="body"></div></dialog>
 <div id="toast" role="status" hidden></div>
@@ -1530,6 +1807,13 @@ function makeRules(){
   const selectedId=p.dogId===undefined||(p.dogId===unassigned&&ticketAction)?'main':p.dogId;
   let selected=findDog(selectedId);
   check(selected,'没找到这只小狗，请刷新后重新选择。',404);
+  const office=owner&&['admin','save','addDog','decide','handoff'].includes(action);
+  const visible=pups.filter(d=>office||!d.config.archived);
+  const fallback=!office&&selected.config.archived;
+  if(fallback){
+   check(action!=='apply','狗狗已下架，不再接受新的预约。',409);
+   selected=visible[0]||{id:'main',config:{...defaults(),paused:true,windows:[]}}
+  }
   const settings=d=>({...defaults(),...d.config,maxMinutes:maxMinutes(d.config),dogId:d.id});
   let config=settings(selected);
   const dogKey=x=>x.dogId||'main';
@@ -1557,9 +1841,10 @@ function makeRules(){
       other.day,stamp(other.day,other.start),endAt(other),gap)
    })
   };
-  const profiles=()=>pups.map(d=>{
+  const profiles=()=>(office?pups:visible).map(d=>{
    const {dog,breed,age,sex,weight,bio,photo,paused}=settings(d);
    const profile={id:d.id,dog:dog||'校园小狗',breed,age,sex,weight,bio,photo,paused};
+   if(office&&d.config.archived)profile.archived=true;
    if(guards.get(d.id)?.size)profile.guards=Array.from(guards.get(d.id),([id,minutes])=>({id,minutes}));
    return profile;
   });
@@ -1592,7 +1877,7 @@ function makeRules(){
    }
    return blocks
   };
-  const summary=()=>({now,days:datesOpen,dogId:selected.id,config,dogs:profiles(),busy:busy(),owner});
+  const summary=()=>({now,days:datesOpen,dogId:selected.id,config,dogs:profiles(),busy:visible.length?busy():[],owner,...(fallback?{unlisted:true}:{})});
   const result=(data={},write=false)=>({data:{...summary(),...data},write});
   const account=typeof memberId==='string'?memberId:'';
   const secret=()=>{
@@ -1708,6 +1993,7 @@ function makeRules(){
      if(dogKey(x)===unassigned){
       const pup=findDog(p.assignDogId);
       check(pup,'请先和同学核对，再选择本次散步的小狗。');
+      check(!pup.config.archived,'请先恢复这只狗狗的档案。',409);
       const target=settings(pup),minutes=x.end-x.start;
       const slot=ranges(target,x.day,minutes,busy(pup,x),now).find(v=>v.start===x.start);
       check(minutes<=target.maxMinutes&&slot&&!slot.state,'选中的小狗在这个时段无法出门，请核对排班和错峰安排。',409);
@@ -1738,7 +2024,7 @@ function makeRules(){
    check(validPhoto(photo),'照片过大或格式不支持，请换一张。');
    const cap=c.long===false?30:(c.maxMinutes??120);
    check(durations.includes(cap),'可约时长上限应为 30、60、90 或 120 分钟。');
-   selected.config={...info,photo,maxMinutes:cap,long:cap>30,paused:c.paused===true,windows,rest:c.rest,daysOff:datesOpen.filter(d=>c.daysOff.includes(d)),version:config.version+1};
+   selected.config={...info,photo,maxMinutes:cap,long:cap>30,paused:!!config.archived||c.paused===true,...(config.archived?{archived:true}:{}),windows,rest:c.rest,daysOff:datesOpen.filter(d=>c.daysOff.includes(d)),version:config.version+1};
    if(selected.id==='main')state.config=selected.config;
    config=settings(selected);
    return result({rows:rows()},true)
@@ -6577,6 +6863,136 @@ async function refreshMine(){
  }catch{}
 }
 
+// Student, dog-parent and operator actions share the member login. Site
+// administration uses its own session and must never fall back to a different role.
+let staffMode=false,returnAfterAuth='',staffStats=null,publicFallback=false;
+const deskActions=new Set(['admin','save','decide','handoff','addDog','registry','parentReview','dogState']);
+const parentRoute=async()=>{
+ if(!member){returnAfterAuth='parent';await memberAction('memberLogin');return}
+ returnAfterAuth='';await parentPage()
+};
+async function operatorRoute(){
+ if(!member){returnAfterAuth='operator';await memberAction('memberLogin');return}
+ returnAfterAuth='';staffMode=true;adminRows=[];adminAccount=null;filter='pending';packFilter='';searchTerm='';
+ try{await admin()}catch(e){staffMode=false;throw e}
+}
+async function continuePortal(){
+ const go=returnAfterAuth;returnAfterAuth='';
+ if(go==='operator')return operatorRoute();
+ if(go==='parent')return parentRoute()
+}
+function officeGate(){
+ if(!CLOUD||DEMO)return '';
+ return '<section class="hub-gate"><span class="hub-gate-art">'+sticker(8)+'</span><div><b>受邀管理员</b><p>站长授权后，用你在本站注册的账号进入。</p></div>'+btn('operator',member?'进入后台':'登录进入','','linebtn')+'</section>'
+}
+function staffLinks(){
+ return btn('parent',icon('house')+'狗主人中心'+icon('right'),'','linebtn')+btn('admin',icon('shield')+'管理后台'+icon('right'),'','linebtn')
+}
+function officeStrip(){
+ if(!CLOUD||DEMO)return '';
+ const stats=staffStats||{};
+ return '<div class="hub-tools"><button type="button" data-do="registry" class="hub-door"><span class="hub-stamp">'+sticker(7)+'</span><span><strong>狗狗与主人'+(stats.pending?' <em>'+stats.pending+' 待核实</em>':'')+'</strong><small>认领审核 · 联系主人 · 上下架</small></span>'+icon('right')+'</button>'+
+ (!staffMode?'<button type="button" data-do="team" class="hub-door hub-assist"><span class="hub-stamp">'+sticker(8)+'</span><span><strong>管理员</strong><small>授权与移除</small></span>'+icon('right')+'</button>':'')+'</div>'
+}
+function contactFor(x){
+ if(x.dogId==='unassigned'||!CLOUD||DEMO)return '';
+ const p=x.parent,r=x.parentReply;
+ if(!p)return '<div class="hub-unknown">还未绑定主人 '+btn('registry','去核实',x.dogId,'link')+'</div>';
+ const reply=r?.reply==='ok'?'方便交接':r?.reply==='no'?'不方便交接':'尚未反馈';
+ return '<div class="hub-contact '+(r?.reply==='no'?'hub-decline':'')+'"><div><b>狗主人 · '+html(p.name)+'</b><strong>'+reply+'</strong></div>'+
+  (r?.message?'<p>给管理员的留言　'+html(r.message)+'</p>':'')+
+  '<div><a href="tel:'+html(p.phone)+'">'+html(p.phone)+'</a>'+btn('copy','复制电话',p.phone,'link')+'</div>'+
+  (p.wechat?'<div>微信　'+html(p.wechat)+btn('copy','复制微信',p.wechat,'link')+'</div>':'')+'</div>'
+}
+async function openManagedDog(id,tab){
+ const k=viewId,r=await api('admin',{dogId:id});
+ if(k!==viewId)return;
+ adoptDog(r);
+ if(tab==='settings')settings();
+ else if(tab==='profile')profile();
+ else {packFilter=id;filter='all';searchTerm='';dashboard()}
+}
+async function syncPublicPack(){
+ const epoch=revision,r=await api('calendar');
+ if(epoch!==revision||switching)return;
+ if(r.dogId!==selectedDog)adoptDog(r);else adopt(r)
+}
+function teamScreen(data){
+ const invite=location.origin+location.pathname+'#staff';
+ const members=data.team.map(row=>'<article class="hub-line"><span><strong>'+html(row.username)+'</strong><small>运营管理员 · '+html(bj(row.created).slice(0,10))+' 加入</small></span>'+btn('teamRemove','移除',row.id,'danger')+'</article>').join('');
+ modal('管理员分工',btn('backOffice',icon('left')+' 预约管理','','link')+
+  '<div class="hub-explain">'+sticker(8)+'<div><b>每人都用自己的账号</b><p>让同事先在本站注册，再私下核对用户名。无需给对方管理码或站长密码。</p></div></div>'+
+  '<form id="teamSearch" class="lookup"><label class="field">添加运营管理员</label><div class="row"><input name="username" placeholder="输入对方完整用户名" minlength="4" maxlength="24" required autocomplete="off" autocapitalize="none"><button class="linebtn" type="submit">核对</button></div></form>'+
+  '<p class="help">运营管理员可以查看全站预约、联系方式和签名，审核认领、编辑狗狗及登记交接。仅站长能授权、移除管理员和修改站长账号。</p>'+
+  '<h3 class="hub-head">已授权 · '+data.team.length+'</h3>'+(members||'<p class="help">暂时只有站长管理本站。</p>')+
+  '<div class="buttons">'+btn('copy','复制受邀管理员入口',invite)+btn('backOffice','返回预约')+'</div>')
+}
+async function teamPage(){
+ if(staffMode)return;
+ const k=viewId,r=await api('teamList');
+ if(k===viewId)teamScreen(r)
+}
+async function teamCheck(f){
+ const epoch=viewId;
+ const u=await api('teamLookup',{username:f.elements.username.value.trim()});
+ if(epoch!==viewId)return;
+ modal('确认管理员权限','<form id="giveAccess" data-id="'+html(u.id)+'" data-username="'+html(u.username)+'"><div class="hub-explain">'+sticker(6)+'<div><strong>'+html(u.username)+'</strong><p>请和同事当面或私聊核实这个账号。授权后，此人可以查看所有学生和狗主人的资料，处理全站预约及管理狗狗。</p></div></div>'+
+ '<label class="tick"><input type="checkbox" name="verified" required>我已核实账号，确认授予此人运营权限</label>'+
+ '<div class="buttons">'+btn('team','取消')+'<button type="submit" class="primary">确认授权</button></div></form>')
+}
+async function teamPrompt(id){
+ const epoch=viewId,team=(await api('teamList')).team,u=team.find(t=>t.id===id);
+ if(epoch!==viewId)return;
+ if(!u)return teamPage();
+ modal('移除管理员？','<p class="desc">移除后，'+html(u.username)+' 将不能再访问管理数据。个人预约与游戏账号保留。</p><div class="buttons">'+btn('team','保留')+btn('revokeOperator','确认移除',id,'danger')+'</div>')
+}
+async function officeAction(a,v,b){
+ if(a==='parent')await parentRoute();
+ else if(a==='operator')await operatorRoute();
+ else if(a==='afterAuth')await continuePortal();
+ else if(a==='backOffice'){packFilter='';searchTerm='';filter='pending';await admin()}
+ else if(a==='registry')await registryPage(v||'');
+ else if(a.startsWith('rg'))await registryAction(a,v,b);
+ else if(a.startsWith('pg'))await parentAction(a,v,b);
+ else if(a==='team')await teamPage();
+ else if(a==='teamRemove')await teamPrompt(v);
+ else if(a==='revokeOperator'){
+  const epoch=viewId;b.disabled=true;
+  try{const r=await api('teamRevoke',{id:v});if(epoch===viewId){teamScreen(r);toast('运营权限已移除。')}}finally{b.disabled=false}
+ }
+}
+let polling=false;
+async function pollOffice(){
+ if(polling||!dialog.open||document.hidden)return;
+ const v=viewId;
+ polling=true;
+ try{
+  if($('#pgHome'))await parentPage(true);
+  else if(staffMode&&($('#rgDesk')||$('#rgReviewForm')||$('#rgStateForm'))){
+   // Recheck temporary operator access without disturbing any open form.
+   await api('registry')
+  }
+  else if($('#orderList')&&filter!=='leads'&&document.activeElement!==$('#search')&&(adminProof||staffMode)){
+   const r=await api('admin');
+   if(v===viewId&&dialog.open&&$('#orderList')){
+    const before=JSON.stringify(staffStats),pos=body.scrollTop;
+    const changed=JSON.stringify(r.rows)!==JSON.stringify(adminRows);
+    adopt(r);
+    if(changed||before!==JSON.stringify(staffStats)){dashboard();body.scrollTop=pos}
+   }
+  }
+ }catch(e){if(v===viewId&&e.status!==403)toast('同步暂时中断，点击刷新重试。')}
+ finally{polling=false}
+}
+function portalHash(){
+ switch(location.hash){
+  case '#parent':return parentRoute();
+  case '#staff':return operatorRoute();
+  case '#setup':if(!adminProof)return loginPage(true);
+  case '#owner':return admin()
+ }
+}
+
 /* The booking code stores no profile locally. Only a revocable credential is
    retained, in this tab unless the user explicitly chooses this device. */
 let member=null,activeMemberToken='';
@@ -6652,6 +7068,8 @@ const memberPanel=(()=>{
   generation++;
   forget(activeMemberToken);
   const hadMember=!!member;
+  if(staffMode){staffMode=false;adminRows=[];staffStats=null;adminAccount=null;if(dialog.open)dialog.close()}
+  returnAfterAuth='';
   member=null;activeMemberToken='';checking=false;retry=false;remembered=false;working=false;syncText='';
   rotating='';invalidated=false;
   header();
@@ -6725,8 +7143,8 @@ const memberPanel=(()=>{
    (!login&&!recover?'<p class="mem-hint">用字母或数字开头，也能加点、短横线和下划线。大小写视为相同。</p>':'');
   const field=(label,id,ac,tip)=>'<label class="field">'+label+'<input type="password" name="'+id+'" required minlength="12" maxlength="128" autocomplete="'+ac+'" placeholder="'+tip+'"></label>';
   const password=field(change||recover?'新密码':'密码','password',login?'current-password':'new-password',login?'输入账号密码':'12 至 128 个字符');
-  const help=change?'新密码生效后，请重新保存恢复码。':recover?'用注册或上次改密时保存的恢复码，设置新密码。':'换手机登录同一账号，就能找回预约，接着陪我玩。';
-  modal(change||recover?title:'我的账号','<section class="mem-panel">'+bubble(change||recover?8:1,change?member.username:recover?'还记得我吗？':'下次见，我还认得你',help)+
+  const help=returnAfterAuth==='parent'?'要查看自己狗狗的排班，请先登录。第一次来可以注册，随后提交主人资料。':returnAfterAuth==='operator'?'请登录站长已授权的个人账号。':change?'新密码生效后，请重新保存恢复码。':recover?'用注册或上次改密时保存的恢复码，设置新密码。':'换手机登录同一账号，就能找回预约，接着陪我玩。';
+  modal(change||recover?title:returnAfterAuth==='parent'?'狗主人中心':returnAfterAuth==='operator'?'受邀管理员登录':'我的账号','<section class="mem-panel">'+bubble(change||recover?8:1,change?member.username:recover?'还记得我吗？':'下次见，我还认得你',help)+
    (!change&&!recover?'<div class="mem-tabs" role="group" aria-label="选择登录或注册"><button type="button" data-do="memberLogin" aria-pressed="'+login+'">登录</button><button type="button" data-do="memberRegister" aria-pressed="'+!login+'">注册</button></div>':'')+
    (retry?'<div class="mem-row">上次登录尚未核验'+link('memberRetry','重试')+'</div>':'')+
    '<form id="memberAuthForm" method="post" data-mode="'+mode+'">'+user+
@@ -6742,12 +7160,12 @@ const memberPanel=(()=>{
   modal('收好你的恢复码','<section class="mem-panel">'+bubble(8,member.username,'恢复码只展示这一次，换手机后忘记密码也能用它找回。')+
    '<div class="mem-rescue"><code id="memRescue">'+html(rescue)+'</code>'+btn('memberCopy','复制恢复码')+'</div>'+
    '<p class="mem-note">请单独保存在安全的地方，不要发给其他人。改密或找回后，旧恢复码会失效。</p>'+
-   btn('member','我已收好，进入账号','','primary mem-main')+'</section>')
+   btn(returnAfterAuth?'afterAuth':'member',returnAfterAuth==='parent'?'我已收好，继续认领':returnAfterAuth?'我已收好，继续':'我已收好，进入账号','','primary mem-main')+'</section>')
  }
  function home(){
   if(!member){auth('memberLogin');return}
   modal('我的账号','<section class="mem-panel">'+bubble(0,member.username,remembered?'这台设备会记住你 30 天。':'关闭这个标签页后，需要重新登录。')+
-   '<div class="mem-links">'+btn('mine',icon('ticket')+'我的预约'+icon('right'),'','linebtn')+
+   '<div class="mem-links">'+staffLinks()+btn('mine',icon('ticket')+'我的预约'+icon('right'),'','linebtn')+
    '<div class="mem-row mem-progress"><div><b>赛博遛狗</b><span id="memSyncState" role="status">'+html(syncText)+'</span></div>'+btn('memberSync','立即同步')+'</div></div>'+
    '<div id="memGuest" class="mem-note"'+(!cloud?.canImport()?' hidden':'')+'>这台设备上还有一份游客游戏进度。'+link('memberImport','导入到我的账号')+'</div>'+
    '<div class="mem-row">'+link('memberPassword',icon('lock')+'修改密码')+btn('memberLogout','退出登录','','danger')+'</div></section>')
@@ -6796,7 +7214,7 @@ const memberPanel=(()=>{
   const issued=result.token,active=++generation,stored=retain(issued,keep);
   // Show a new rescue code immediately. It exists only in this modal, never in
   // browser storage, an input value, a URL, data-* attributes or a game save.
-  if(result.rescue)recovery(result.rescue);else if(dialog.open&&f===$('#memberAuthForm'))home();else toast('登录成功。');
+  if(result.rescue)recovery(result.rescue);else if(dialog.open&&f===$('#memberAuthForm')){if(returnAfterAuth)continuePortal().catch(showError);else home()}else toast('登录成功。');
   if(!stored)toast('浏览器未允许保存登录状态，刷新页面后需要重新登录。');
   else if(keep&&!remembered)toast('未能记住此设备，仅在当前标签页保持登录。');
   await bind(issued,active)
@@ -6880,25 +7298,33 @@ async function api(action,p={},override,memberOverride){
  const forStudent=['claim','apply','receipt','mine','cancel','unfollow','sign','lookup'].includes(action);
  const memberAuth=action.startsWith('member')&&!['memberLogin','memberRegister','memberRecover'].includes(action);
  const mToken=memberOverride??activeMemberToken;
+ const dogParent=action.startsWith('parent')&&action!=='parentReview',managed=deskActions.has(action);
+ const viaMember=forStudent||memberAuth||dogParent||(managed&&staffMode);
+ if((dogParent||managed&&staffMode)&&!mToken)throw Error('请先登录个人账号。');
  if(CLOUD){
   headers.apikey=CLOUD.key;
-  if((forStudent||memberAuth)&&mToken)headers['X-Walk-Member']=mToken;
-  if(!action.startsWith('member')&&!forStudent){const proof=override??(action==='ownerLogin'?'':adminProof);if(proof)headers['X-Walk-Owner']=proof}
+  if(viaMember&&mToken)headers['X-Walk-Member']=mToken;
+  if(!action.startsWith('member')&&!viaMember){const proof=override??(action==='ownerLogin'?'':adminProof);if(proof)headers['X-Walk-Owner']=proof}
  }
  let r,data;
  try{
    r=await fetch(CLOUD?CLOUD.url+'/functions/v1/walk':'/api',{method:'POST',headers,body:JSON.stringify({action,...p}),cache:'no-store',referrerPolicy:'no-referrer',signal:window.AbortSignal?.timeout?.(22000)});
    data=await r.json();
  }catch{throw Error('暂时连不上预约服务，请检查网络后重试。')}
- if(CLOUD&&(forStudent||memberAuth)&&mToken&&mToken===activeMemberToken&&r.status===401)await memberExpired();
- if(forStudent&&CLOUD&&mToken!==activeMemberToken&&r.ok)throw Object.assign(Error('登录状态刚刚改变，请查看「我的预约」。'),{status:409});
- if(!r.ok&&r.status===403&&!override&&['admin','decide','save','handoff','addDog'].includes(action)){session();adminRows=[];adminAccount=null;loginPage()}
+ if(CLOUD&&viaMember&&mToken&&mToken===activeMemberToken&&r.status===401)await memberExpired();
+ if(viaMember&&!memberAuth&&CLOUD&&mToken!==activeMemberToken&&r.ok)throw Object.assign(Error('登录状态刚刚改变，请查看「我的预约」。'),{status:409});
+ if(!r.ok&&r.status===403&&!override&&(managed||action.startsWith('team'))){
+  const wasStaff=staffMode;staffMode=false;if(!wasStaff)session();adminRows=[];adminAccount=null;staffStats=null;loginPage();
+  if(wasStaff)throw Object.assign(Error('此账号还没有管理权限，请让站长用你的用户名授权。'),{status:403})
+ }
  if(!r.ok)throw Object.assign(Error(data.error||'操作失败，请稍后重试。'),{status:r.status});
  return data;
 }
 function adopt(data){
  const {now,days,config,busy,owner,loginMode}=data;
+ if(data.unlisted&&data.dogId&&selectedDog!==data.dogId){publicFallback=true;return adoptDog(data)}
  if(data.dogId&&selectedDog!==data.dogId)return;
+ if(data.overview)staffStats=data.overview;
  latestPack=data.dogs||[{...config,id:selectedDog}];
  calendar={now,days,config,busy,owner,loginMode,received:Date.now()};
  if(data.rows)adminRows=data.rows;
@@ -6918,6 +7344,12 @@ async function refresh(quiet=false){
 function paint(){
  const {config:c,days}=calendar;
  paintPack();showBind();
+ const hasDogs=latestPack.some(d=>!d.archived);
+ const emptyNotice=$('#rosterNote');
+ if(emptyNotice){
+  emptyNotice.hidden=hasDogs&&!publicFallback;
+  emptyNotice.textContent=hasDogs?'链接里的狗狗暂时下架了。请重新选择散步搭档，再预约时间。':'暂时没有公开的狗狗，已有预约可在「我的预约」中查看。'
+ }
  $('#openHours').textContent=c.windows.map(([a,b])=>label(a,b)).join(' / ');
  $('#dogname').textContent=c.dog?c.dog+'的小窝':'去我的小窝';
  $('#intro').textContent=c.dog?'选个时间，和'+c.dog+'去校园里闻闻风。':'选个时间，一起去校园里闻闻风。';
@@ -7014,11 +7446,11 @@ function briefPortrait(c){
  const known=typeof dogPortrait==='function'&&c.dogId!=='unassigned';
  return (known&&dogPortrait({id:c.dogId,dog:c.dog}))||icon('paw')
 }
-const privacyText=()=>DEMO?'体验记录仅在本机保存，请使用虚拟信息。':'预约昵称、联系方式、狗狗、时间、协议署名和可选的手写笔迹通过加密连接存入 Supabase 新加坡数据库，用于主人审核、联系交接和核对协议。公开日历不显示预约人的个人信息。取消或拒绝时清除姓名、联系方式和签名。预约结束满 30 天后，下次访问时清理预约记录。';
+const privacyText=()=>DEMO?'体验记录仅在本机保存，请使用虚拟信息。':'预约昵称、联系方式、狗狗、时间、协议署名和可选的手写笔迹通过加密连接存入 Supabase 新加坡数据库，供站长和授权管理员审核、联系交接和核对协议。经核实的狗主人可看本犬时段和状态。公开日历不显示预约人的个人信息。取消或拒绝时清除姓名、联系方式和签名。预约结束满 30 天后，下次访问时清理预约记录。';
 function privacyMore(){
  if(DEMO)return '<div class="privacy"><p>'+privacyText()+' 清理浏览器数据会删除本机副本。</p></div>';
  return '<div class="privacy"><p><b>预约资料</b>　'+privacyText()+'</p>'+
- '<p><b>登录预约</b>　新预约会关联你的账号，换设备登录同一账号即可查看。绑定后，只有本人账号和管理员能查看签署记录。</p>'+
+ '<p><b>狗主人认领</b>　狗主人自愿提交姓名、电话、微信和核实说明。站长和授权管理员用于核实身份与安排交接，存入新加坡的私有数据库。拒绝、撤回或解除绑定时清除联系资料。已核实的狗主人只能查看自己狗狗的预约时间、状态和交接进度，不显示同学姓名、联系方式、签名或预约码。</p><p><b>登录预约</b>　新预约会关联你的账号，换设备登录同一账号即可查看。绑定后，只有本人账号和管理员能查看签署记录。</p>'+
  '<p><b>游客预约</b>　浏览器会保存预约码。持码者可查看签名、管理预约或将其绑定到账号，请单独备份，不要转发。清理浏览器数据会删除本机副本。</p>'+
  '<p><b>游戏进度</b>　登录后，养成、散步、图鉴和赛道最高分会随账号同步。游客进度保存在本机，账号还没有进度时可手动导入。</p>'+
  '<p><b>后续消息自愿选择</b>　不勾选不影响预约。主人仅可按你同意的内容联系你，可在「我的预约」撤回。</p>'+
@@ -7210,7 +7642,7 @@ function packCard(d,i,where){
   '<span class="pack-check" aria-hidden="true">'+icon('check')+'</span></button>'
 }
 function paintPack(){
- const dogs=latestPack||[];
+ const dogs=(latestPack||[]).filter(d=>!d.archived);
  for(const where of ['dogPicker','denPicker']){
   const el=$('#'+where);
   if(!el)continue;
@@ -7232,16 +7664,17 @@ function paintPack(){
 function loginPage(recovery=false){
  const min=' minlength="12" maxlength="128"';
  const ownerLink='https://supabase.com/dashboard/project/hmrpwuldbomnylrchztd/editor/17668';
- const recoveryForm='<form id="proof"><p class="desc">首次设置或忘记密码时，先验证你是狗狗主人。</p><label class="field">原主人邮箱<input type="email" name="email" required autocomplete="username" placeholder="登记时填写的邮箱"></label><label class="field">原管理码<input required type="password" name="key" autocomplete="off" placeholder="粘贴主人专属管理码" maxlength="128"></label><p class="help">在 <a class="link" href="'+ownerLink+'" target="_blank" rel="noopener noreferrer">Supabase 项目后台</a> 登录，打开 walk_access 表，复制 owner_code。请勿转发管理码。</p><button class="primary submit">验证身份并设置管理员</button></form>'+btn('adminLogin','已有账号，返回登录','','link submit');
- const userForm='<form id="namedLogin"><p class="desc">用你在主人后台设置的管理员账号登录。</p><label class="field">管理员账号<input name="username" autocomplete="username" required maxlength="32" placeholder="输入账号" autocapitalize="none"></label><label class="field">密码<input name="password" type="password" autocomplete="current-password" required placeholder="输入密码"'+min+'></label><button class="primary submit">'+icon('lock')+'登录管理后台</button></form><div class="lookup">'+btn('ownerRecover','首次设置管理员 / 忘记密码 '+icon('right'),'','link')+'</div>';
+ const recoveryForm='<form id="proof"><p class="desc">先用建站时的邮箱和私有管理码验证身份。之后设置站长账号，下次直接用密码登录。</p><label class="field">最初登记的站长邮箱<input type="email" name="email" required autocomplete="username" placeholder="登记时填写的邮箱"></label><label class="field">私有管理码<input required type="password" name="key" autocomplete="off" placeholder="粘贴 owner_code" maxlength="128"></label><p class="help"><a class="link" href="'+ownerLink+'" target="_blank" rel="noopener noreferrer">打开私有管理表 ↗</a>　用建站时的 Supabase 账号登录，复制 walk_access 表中 owner_code 一栏的值。只有站长需要这一步，切勿转发。</p><button class="primary submit">验证身份并设置管理员</button></form>'+btn('adminLogin','已有账号，返回登录','','link submit');
+ const userForm='<form id="namedLogin"><p class="desc">站长用单独设置的管理账号和密码登录。</p><label class="field">管理员账号<input name="username" autocomplete="username" required maxlength="32" placeholder="输入账号" autocapitalize="none"></label><label class="field">密码<input name="password" type="password" autocomplete="current-password" required placeholder="输入密码"'+min+'></label><button class="primary submit">'+icon('lock')+'登录管理后台</button></form><div class="lookup">'+btn('ownerRecover','首次启用站长账号 / 忘记密码 '+icon('right'),'','link')+'</div>';
  const localForm='<form id="login"><label class="field">管理口令<input type="password" name="password" required autocomplete="current-password"></label><button class="primary submit">登录管理后台</button></form>';
- modal(recovery?'验证主人身份':'主人管理',CLOUD?(recovery?recoveryForm:userForm):localForm);
+ modal(recovery?'启用或找回站长账号':'管理后台',CLOUD?(recovery?recoveryForm:userForm+officeGate()):localForm);
 }
 async function admin(openAccount=false){
  const k=viewId;
  if(!dialog.open)packFilter='';
+ if(CLOUD&&staffMode&&member){const r=await api('admin');if(k!==viewId)return;adoptDog(r);dashboard();return}
  if(CLOUD&&!adminProof){loginPage();return}
- const r=await api('calendar');if(k!==viewId)return;adopt(r);
+ const r=await api('calendar');if(k!==viewId)return;if(!r.unlisted)adopt(r);
  if(!r.owner){session();loginPage();return}
  const a=await api('admin');if(k!==viewId)return;adopt(a);
  if(CLOUD&&openAccount)accountPage();else dashboard()
@@ -7256,7 +7689,7 @@ function packHandoffTip(x){
 function packAssign(){
  return '<label class="field">核对后选择本次散步的狗狗<select id="assignPackDog" name="assignDogId" required>'+
   '<option value="" selected disabled>请选择狗狗</option>'+
-  latestPack.map(d=>'<option value="'+html(d.id)+'">'+html(packName(d))+(d.paused?' · 暂停新预约':'')+'</option>').join('')+
+  latestPack.filter(d=>!d.archived).map(d=>'<option value="'+html(d.id)+'">'+html(packName(d))+(d.paused?' · 暂停新预约':'')+'</option>').join('')+
   '</select></label><p class="help">这是以前的预约，请先和同学核对狗狗，再确认时段与交接。原签约记录会保留。</p>'+
   '<div id="assignPackTip" aria-live="polite"></div>'
 }
@@ -7273,9 +7706,9 @@ function packDesk(tab){
  const selector='<select id="'+(editing?'editPackDog':'filterPackDog')+'" data-tab="'+tab+'" aria-label="'+title+'">'+
   (editing?'':'<option value="" '+(!id?'selected':'')+'>全部狗狗 · '+list.length+' 只</option>')+
   (!editing&&unassigned?'<option value="unassigned" '+(id==='unassigned'?'selected':'')+'>待核对狗狗</option>':'')+
-  list.map(item=>'<option value="'+html(item.id)+'" '+(item.id===id?'selected':'')+'>'+html(packName(item))+(item.paused?' · 暂停预约':'')+'</option>').join('')+'</select>';
+  list.map(item=>'<option value="'+html(item.id)+'" '+(item.id===id?'selected':'')+'>'+html(packName(item))+(item.archived?' · 已下架':item.paused?' · 暂停预约':'')+'</option>').join('')+'</select>';
  const label=list.length<8?btn('addDog','<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 10h14M10 3v14"/></svg>添加狗狗',tab,'pack-add'):'<small>已满 8 只</small>';
- const prompt=d?.paused?(tab===2?'<b>已暂停。</b> 保存资料后，可在「时段」里开放预约。':'<b>已暂停。</b> 核对时间后，取消勾选「暂停预约」并保存。'):'只修改当前狗狗的'+(tab===1?'时段和提醒。':'资料。');
+ const prompt=d?.archived?'当前已下架。编辑后需在「狗狗与主人」恢复展示。':d?.paused?(tab===2?'<b>已暂停。</b> 保存资料后，可在「时段」里开放预约。':'<b>已暂停。</b> 核对时间后，取消勾选「暂停预约」并保存。'):'只修改当前狗狗的'+(tab===1?'时段和提醒。':'资料。');
  return '<section class="pack-desk"><div class="pack-picture tone-'+(d?i%4:3)+'">'+avatar+'</div><div class="pack-desk-text">'+
   '<div class="pack-desk-top"><span>'+title+'</span>'+label+'</div>'+selector+
   (editing?'<span class="pack-admin-caption">'+prompt+'</span>':'')+'</div></section>'+(editing&&d?packHandoffTip(d):'')
@@ -7314,7 +7747,7 @@ async function editPack(el){
  }finally{el.disabled=false;if(editForm)editForm.inert=false}
 }
 function adminTop(tab){
- return '<div class="tabs">'+[['admin','预约'],['settings','时段'],['profile','狗窝'],...(CLOUD?[['account','账号']]:[])].map(([name,t],i)=>btn(name,t,'','tab '+(i===tab?'on':''))).join('')+'</div>'+packDesk(tab)
+ return '<div class="tabs">'+[['admin','预约'],['settings','时段'],['profile','狗窝'],...(CLOUD&&!staffMode?[['account','账号']]:[])].map(([name,t],i)=>btn(name,t,'','tab '+(i===tab?'on':''))).join('')+'</div>'+packDesk(tab)
 }
 const logOutButton=()=>DEMO?btn('reset','清空试用数据','','link'):btn('logout','退出登录','','link');
 function accountPage(){
@@ -7329,10 +7762,10 @@ function accountPage(){
 function manageRow(x){
  const s=status(x),out=s==='out',waiting=s==='pending',yes=s==='yes';
  const mayWalk=yes&&x.signature&&stamp(x.day,x.start)<=clock();
- const controls=(waiting&&x.signature?btn('yes','确认预约',x.code,'primary'):'')+
+ const controls=(waiting&&x.signature&&x.parentReply?.reply!=='no'?btn('yes','确认预约',x.code,'primary'):'')+
  (mayWalk?btn('out','登记已接狗',x.code,'primary'):'')+(out?btn('back','登记已送回',x.code,'primary'):'')+
  (waiting||yes?btn('no',waiting?'拒绝申请':'取消安排',x.code,'danger'):'');
- return '<article class="ticket">'+ticketTop(x)+(x.contact?'<p><strong>'+html(x.name)+'</strong> · '+html(x.contact)+'　'+btn(filter==='leads'?'copyLead':'copy','复制联系方式',filter==='leads'?x.code:x.contact,'link')+'</p>':'')+
+ return '<article class="ticket">'+ticketTop(x)+contactFor(x)+(x.contact?'<p><strong>'+html(x.name)+'</strong> · '+html(x.contact)+'　'+btn(filter==='leads'?'copyLead':'copy','复制联系方式',filter==='leads'?x.code:x.contact,'link')+'</p>':'')+
  (waiting&&x.dogId==='unassigned'?'<p class="info">旧预约还没选狗狗，请与同学核对后再确认。</p>':'')+
  (x.promo?'<p class="help">愿意了解 · '+html(x.promo)+'</p>':'')+
  (x.message?'<p class="info">给同学的留言 · '+html(x.message)+'</p>':'')+
@@ -7369,10 +7802,10 @@ function renderOrders(){
 const matches=(x,k)=>packMatches(x)&&(k==='all'||status(x)===k||k==='leads'&&x.promo||k==='today'&&x.day===calendar.days[0]&&active(x));
 function dashboard(){
  const tabs=[['pending','待确认'],['today','今天'],['yes','已确认'],['out','散步中'],['all','全部'],['leads','愿意了解']];
- let top=adminTop(0)+(CLOUD&&!adminAccount?.username?'<div class="info">设置你的用户名和密码，下次可直接登录。 '+btn('account','去设置','','link')+'</div>':'')+
+ let top=officeStrip()+adminTop(0)+(CLOUD&&!adminAccount?.username?'<div class="info">设置你的用户名和密码，下次可直接登录。 '+btn('account','去设置','','link')+'</div>':'')+
  '<div class="pills">'+tabs.filter(([k])=>k!=='leads'||calendar.config.promo||adminRows.some(x=>x.promo)).map(([k,t])=>btn('filter',t+' '+adminRows.filter(x=>matches(x,k)).length,k,k===filter?'on':'')).join('')+'</div>';
  if(filter==='leads')top+='<p class="info">仅显示主动勾选的同学，请按对方同意的内容联系。</p>';
- modal('主人管理',top+'<input type="search" id="search" value="'+html(searchTerm)+'" aria-label="搜索预约" placeholder="搜狗名、昵称、联系方式或日期"><div class="between toolbar"><span class="help" id="orderCount"></span>'+btn('admin','刷新名单','','link')+'</div><div id="orderList"></div><div class="buttons end"><span class="help">交接和变更请直接联系同学。</span>'+logOutButton()+'</div>',true);
+ modal(staffMode?'运营管理':'主人管理',top+'<input type="search" id="search" value="'+html(searchTerm)+'" aria-label="搜索预约" placeholder="搜狗名、昵称、联系方式或日期"><div class="between toolbar"><span class="help" id="orderCount"></span>'+btn('admin','刷新名单','','link')+'</div><div id="orderList"></div><div class="buttons end"><span class="help">交接和变更请直接联系同学。</span>'+logOutButton()+'</div>',true);
  renderOrders()
 }
 function handoff(code,step){
@@ -7383,7 +7816,7 @@ function decision(code,status){
  const x=adminRows.find(x=>x.code===code),yes=status==='yes';
  if(!x)return;
  const tip=yes?(x.dogId==='unassigned'?packAssign():packHandoffTip(x)):'';
- modal(yes?'确认预约':x.status==='yes'?'取消安排':'拒绝申请','<form id="decision" data-code="'+html(code)+'" data-status="'+status+'"><div class="ticket">'+ticketTop(x)+'<p>'+html(x.name)+' · '+html(x.contact)+'</p></div>'+tip+'<label class="field">给同学的留言（选填）<input name="message" maxlength="100" placeholder="'+(yes?'例如，东门旁的咖啡店门口见':'例如，今天下雨了，换个时间吧')+'"></label><p class="help">'+(yes?'学生可以在「我的预约」里查看留言。请另行联系对方确认交接。':'该时段将重新开放，申请人的联系方式也会清除。如需通知，请先联系同学。')+'</p><div class="buttons">'+btn('admin','返回')+'<button class="'+(yes?'primary':'danger')+'">'+(yes?'确认并保留时段':'确认释放时段')+'</button></div></form>')
+ modal(yes?'确认预约':x.status==='yes'?'取消安排':'拒绝申请','<form id="decision" data-code="'+html(code)+'" data-status="'+status+'"><div class="ticket">'+ticketTop(x)+'<p>'+html(x.name)+' · '+html(x.contact)+'</p>'+contactFor(x)+'</div>'+tip+'<label class="field">给同学的留言（选填）<input name="message" maxlength="100" placeholder="'+(yes?'写交接时间和约定地点，请勿公开私人号码':'例如，今天下雨了，换个时间吧')+'"></label><p class="help">'+(yes?'学生可以在「我的预约」里查看留言。请另行联系对方确认交接。':'该时段将重新开放，申请人的联系方式也会清除。如需通知，请先联系同学。')+'</p><div class="buttons">'+btn('admin','返回')+'<button class="'+(yes?'primary':'danger')+'">'+(yes?'确认并保留时段':'确认释放时段')+'</button></div></form>')
 }
 function renderWindows(){
  const choices=t=>Array.from({length:48},(_,i)=>'<option value="'+i*30+'" '+(i*30===t?'selected':'')+'>'+fmt(i*30)+'</option>').join('');
@@ -7462,6 +7895,11 @@ body.addEventListener('input',e=>{
 body.addEventListener('submit',async e=>{
  e.preventDefault();const f=e.target,v=Object.fromEntries(new FormData(f)),button=f.querySelector('button:not([type=button])'),k=viewId;if(button)button.disabled=true;
  try{
+  if(f.id==='teamSearch')return await teamCheck(f);
+  if(f.id==='giveAccess'){
+   const r=await api('teamGrant',{username:f.dataset.username,id:f.dataset.id,verified:f.elements.verified.checked});
+   if(k===viewId){teamScreen(r);toast('已授权，对方可以用个人账号进入后台。')}return
+  }
   if(f.id==='find'){const r=await api('lookup',{code:v.code.trim()});if(!r.ticket.bound)remember(r.ticket.code);if(k===viewId)await mine()}
   if(f.id==='signing')await submitSign(v);
   if(f.id==='login'){await api('login',v);await admin()}
@@ -7470,7 +7908,7 @@ body.addEventListener('submit',async e=>{
    if(setup&&v.confirm!==v.password)throw Error('两次输入的新密码不一致。');
    const payload=proof?{}:{username:v.username.trim(),password:v.password,...(v.currentPassword?{currentPassword:v.currentPassword}:{})};
    const r=await api(proof?'ownerExchange':setup?'ownerSetup':'ownerLogin',payload,proof?encodeURIComponent(v.email.trim().toLowerCase())+'|'+v.key.trim():undefined);
-   if(viewId!==k)return;session(r.session);f.reset();await admin(proof);if(setup)toast('管理账号已保存。其他登录已退出。')
+   if(viewId!==k)return;staffMode=false;session(r.session);f.reset();await admin(proof);if(setup)toast('管理账号已保存。其他登录已退出。')
   }
   if(f.id==='newPackDog'){
    const name=String(v.dog||'').trim();
@@ -7488,7 +7926,8 @@ body.addEventListener('submit',async e=>{
    if(c.windows.every(([a,b])=>b-a<maxMinutes(c))&&f.id==='settings')toast('最长时段会受每日开放时间限制。');
    const r=await api('save',{config:c,dogId:packEditing});if(viewId!==k)return;
    adopt(r);
-   if(f.id==='profile'&&r.config.paused){
+   if(r.config.archived){await registryPage(r.dogId);toast('修改已保存。狗狗仍保持下架。')}
+   else if(f.id==='profile'&&r.config.paused){
     settings();toast('小窝已保存。核对时段，取消暂停后再开放。')
    }else{
     dialog.close();toast(f.id==='profile'?'狗狗小窝已更新。':'开放设置已保存。')
@@ -7497,7 +7936,7 @@ body.addEventListener('submit',async e=>{
   if(f.id==='decision'){
    const {code,status}=f.dataset,args={code,status,message:v.message.trim()};
    if(status==='yes'&&adminRows.some(x=>x.code===code&&x.dogId==='unassigned')){
-    if(!latestPack.some(d=>d.id===v.assignDogId))throw Error('请先核对并选择狗狗。');
+    if(!latestPack.some(d=>d.id===v.assignDogId&&!d.archived))throw Error('请先核对并选择狗狗。');
     args.assignDogId=v.assignDogId
    }
    const r=await api('decide',args);if(k!==viewId)return;
@@ -7505,6 +7944,460 @@ body.addEventListener('submit',async e=>{
   }
  }catch(err){showError(err)}finally{if(button)button.disabled=false}
 });
+
+// Keep the owner's phone and private schedule only for the lifetime of this view.
+// All data is obtained from a verified member session, never from the public calendar.
+const parentPanel=(()=>{
+ const panels=new WeakMap(),title='狗主人中心';
+ const state=()=>{
+  const node=$('#pgRoot'),p=node&&panels.get(node);
+  return dialog.open&&p&&member?.id===p.user?p:null
+ };
+ const approved=c=>c?.status==='approved',openClaim=c=>approved(c)||c?.status==='pending';
+ const canClaim=(d,c)=>d&&!d.archived&&!d.claimed&&!openClaim(c);
+ const claimText=c=>({approved:'已认领',pending:'待核实',rejected:'未通过',revoked:'已解绑'})[c?.status]||'可认领';
+ const link=(a,t,v='')=>btn(a,t,v,'link');
+ const backBtn=()=>link('pgBack',icon('left')+'返回中心');
+ const banner=(i,head,detail)=>'<div class="pg-welcome"><span class="pg-art">'+sticker(i)+'</span><div><h3>'+head+'</h3><p>'+detail+'</p></div></div>';
+ const inlineError=()=>'<div role="alert" class="pg-error" id="pgError"></div>';
+ function prepare(data,prior){
+  const dogs=data.dogs,byDog=new Map();
+  for(const c of data.claims){
+   const before=byDog.get(c.dogId);
+   // An older rejection must not take precedence over a resubmission.
+   if(!before||openClaim(c)&&!openClaim(before)||openClaim(c)===openClaim(before)&&c.created>=before.created)byDog.set(c.dogId,c)
+  }
+  const mine=dogs.filter(d=>byDog.has(d.id));
+  let pref='';
+  if(!prior)try{pref=new URLSearchParams(location.search).get('dog')||''}catch{}
+  const chosen=dogs.find(d=>d.id===(prior?.id||pref))||mine.find(d=>approved(byDog.get(d.id)))||
+   mine.find(d=>openClaim(byDog.get(d.id)))||mine[0]||dogs.find(d=>canClaim(d,byDog.get(d.id)))||dogs[0];
+  const missing=!!((prior?.missing||pref)&&!dogs.some(d=>d.id===(prior?.missing||pref)));
+  const browse=prior?.id===''||missing;
+  return {user:member.id,data,byDog,mine,id:browse?'':chosen?.id||'',missing:missing?(prior?.missing||pref):'',tab:prior?.tab||'recent',fetched:Date.now(),busy:false}
+ }
+ function show(p,content){
+  modal(title,'<div id="pgRoot" class="pg-root">'+content+'</div>',true);
+  panels.set($('#pgRoot'),p)
+ }
+ function avatar(d,where){
+  const n=Number(/^dog-(\d+)$/.exec(d.id)?.[1]||1)-1;
+  return '<span aria-hidden="true" class="pack-picture tone-'+(n%4)+'">'+packPortrait(d,n,'parent-'+where)+'</span>'
+ }
+ const info=d=>[d.breed,d.age,d.sex].filter(Boolean).map(html).join(' · ');
+ function dogCard(d,sub,details=false){
+  const caption=d.archived?'已下架':d.paused?'暂不接新预约':'';
+  return '<div class="pg-dog">'+avatar(d,'dog')+'<div><h3>'+html(d.dog)+'</h3><p>'+html(sub)+(caption?' · '+caption:'')+'</p></div>'+
+   (details?link('pgDetails','登记资料'+icon('right')):'')+'</div>'
+ }
+ function directory(p,priority=''){
+  const dogs=p.data.dogs.filter(d=>!d.archived&&!openClaim(p.byDog.get(d.id)));
+  const cards=dogs.sort((a,b)=>Number(b.id===priority)-Number(a.id===priority)).map(d=>{
+   const can=canClaim(d,p.byDog.get(d.id)),favorite=d.id===priority;
+   return '<button type="button" class="pg-card'+(favorite&&can?' is-picked':'')+'" data-do="pgNew" data-v="'+html(d.id)+'"'+(can?'':' disabled')+'>'+
+    avatar(d,'pick')+'<strong>'+html(d.dog)+'</strong><span>'+info(d)+'</span>'+
+    '<b>'+(can?('申请认领'+icon('right')):'已有人认领')+'</b></button>'
+  }).join('');
+  return '<h3 class="pg-heading">哪只狗狗是你家的？</h3>'+
+   (cards?'<div class="pg-cards">'+cards+'</div>':'')+
+   '<p class="pg-hint">'+(cards?'没找到自家狗狗？':'目前没有可认领的新狗狗。')+'请联系群管理员补充档案。</p>'
+ }
+ function choices(p){
+  if(!p.mine.length)return '';
+  const items=p.mine.map(d=>{
+   const c=p.byDog.get(d.id);
+   return '<button type="button" data-do="pgSelect" data-v="'+html(d.id)+'" aria-pressed="'+(p.id===d.id)+'">'+html(d.dog)+(approved(c)?'':' · '+claimText(c))+'</button>'
+  }).join('');
+  const extra=p.data.dogs.some(d=>canClaim(d,p.byDog.get(d.id)))?'<button type="button" data-do="pgMore" aria-pressed="'+(!p.byDog.has(p.id))+'">＋ 认领狗狗</button>':'';
+  return p.mine.length>1||extra||!p.byDog.has(p.id)?'<div class="pg-pills" role="group" aria-label="选择我登记的狗狗">'+items+extra+'</div>':''
+ }
+ function message(c){
+  const waiting=c.status==='pending';
+  return '<div class="pg-message">'+icon(waiting?'clock':'info')+'<div><strong>'+(waiting?'申请已提交，等待管理员核实':c.status==='rejected'?'这次申请没有通过':'已解除认领')+'</strong>'+
+   (c.reason?'<p>管理员说明 · '+html(c.reason)+'</p>':'')+
+   '<p>'+(waiting?'请留意电话或微信。审核通过后，这里会显示你家狗狗的预约时间。':'如有疑问，请私聊群管理员核对。')+'</p></div></div>'
+ }
+ const point=p=>p.data.now+(Date.now()-p.fetched);
+ function moment(x,now){
+  if(x.backAt)return ['已送回','past'];
+  if(x.outAt)return [stamp(x.day,x.end)<=now?'等待送回':'散步中','live'];
+  if(x.status==='cancel'||x.status==='no')return [x.status==='no'?'未通过':'已取消','past'];
+  if(x.status==='pending')return stamp(x.day,x.start)<=now?['已过期','past']:['待确认','wait'];
+  if(x.status==='yes'&&stamp(x.day,x.end)>now)return [stamp(x.day,x.start)<=now?'待接狗':'已确认','live'];
+  return ['已结束','past']
+ }
+ const allowed=(x,now)=>!x.outAt&&!x.backAt&&['pending','yes'].includes(x.status)&&stamp(x.day,x.start)>now;
+ const answered=x=>['ok','no'].includes(x.reply);
+ const scheduleDay=(day,now)=>{const d=Math.floor((stamp(day)-stamp(new Date(now+28800000).toISOString().slice(0,10)))/86400000);
+  return (d===0?'今天 · ':d===1?'明天 · ':'')+html(date(day))
+ };
+ function booking(x,now){
+  const [text,tone]=moment(x,now),can=allowed(x,now),answeredAlready=answered(x);
+  const own=answeredAlready?'<p class="pg-note '+(x.reply==='ok'?'ok':'no')+'">我的回复 · '+(x.reply==='ok'?'方便':'有冲突')+(x.message?'　'+html(x.message):'')+'</p>':'';
+  return '<article class="pg-visit"><div class="pg-time"><strong>'+html(label(x.start,x.end))+'</strong><b class="'+tone+'">'+text+'</b></div>'+own+
+   (can?(answeredAlready?link('pgRespond','修改回复',x.ref):btn('pgRespond','告诉管理员是否方便'+icon('right'),x.ref,'pg-respond')):'')+'</article>'
+ }
+ function schedule(p,d){
+  const now=point(p);
+  const rows=p.data.appointments.filter(x=>x.dogId===d.id).sort((a,b)=>stamp(a.day,a.start)-stamp(b.day,b.start));
+  const recent=rows.filter(x=>moment(x,now)[1]!=='past'),waiting=recent.filter(x=>allowed(x,now)&&!answered(x));
+  const previous=rows.filter(x=>moment(x,now)[1]==='past').reverse();
+  const tabs=[['recent','近期',recent],['waiting','待我回复',waiting],['previous','历史',previous]];
+  const selected=tabs.find(([k])=>k===p.tab)||tabs[0];
+  const list=selected[2];
+  const tabHTML=tabs.map(([k,t,a])=>'<button type="button" data-do="pgTab" data-v="'+k+'" aria-pressed="'+(p.tab===k)+'">'+t+' <b>'+a.length+'</b></button>').join('');
+  const output=list.map((x,i)=>((!i||list[i-1].day!==x.day)?'<h4>'+icon('cal')+scheduleDay(x.day,now)+'</h4>':'')+booking(x,now)).join('');
+  const none=({recent:'近期还没有预约',waiting:'目前没有需要回复的预约',previous:'还没有历史记录'})[p.tab];
+  const roster=typeof latestPack==='undefined'?[]:latestPack;
+  const custom=(d.guards||roster.find(k=>k.id===d.id)?.guards)?.[0],other=p.data.dogs.find(k=>k.id===custom?.id)||roster.find(k=>k.id===custom?.id);
+  const warning=custom&&other?'<p class="pg-alert">'+html(d.dog)+'和'+html(other.dog)+'不能碰面。交接前后请至少错开 '+html(custom.minutes)+' 分钟，提前和管理员确认路线。</p>':'';
+  return warning+'<div class="pg-heading"><h3>散步日程</h3><span>北京时间</span></div>'+
+   '<div class="pg-tabs" role="group" aria-label="预约筛选">'+tabHTML+'</div>'+
+   (output?'<div class="pg-timeline">'+output+'</div>':'<div class="pg-empty"><span>'+sticker(8)+'</span>'+none+'</div>')+
+   '<p class="pg-hint">'+icon('shield')+' 这里只显示时间和状态。你的回复交给管理员协调，预约由管理员最终确认。</p>'
+ }
+ function dashboard(p){
+  const d=p.data.dogs.find(d=>d.id===p.id),c=p.byDog.get(p.id);
+  const top='<div class="pg-bar"><span>'+icon('user')+' '+html(member.username)+'</span><span id="pgTime">'+html(bj(p.data.now).slice(-5))+' 更新</span>'+link('pgRefresh','刷新')+'</div>';
+  let content='';
+  if(d&&c){
+   content=dogCard(d,claimText(c),openClaim(c))+(approved(c)&&c.reason?'<p class="pg-alert">管理员留言 · '+html(c.reason)+'</p>':'')+(approved(c)?schedule(p,d):message(c))+
+    (canClaim(d,c)?btn('pgNew','重新申请认领',d.id,'primary submit'):'');
+   if(!openClaim(c)&&!d.archived&&d.claimed)content+='<p class="pg-hint">这只狗狗已由其他账号认领。</p>'
+  }else{
+   content=banner(7,'为自家狗狗登记','选中狗狗，填写联系方式。管理员核实后，就能查看它的预约时间、反馈能否交接。')+
+    (p.missing?'<p class="pg-alert">链接里的狗狗暂不开放认领，请向管理员核实。</p>':'')+directory(p,p.id)
+  }
+  return '<div id="pgHome">'+top+inlineError()+choices(p)+content+'</div>'
+ }
+ function present(p){
+  show(p,dashboard(p))
+ }
+ function update(p,next){
+  const root=$('#pgRoot'),active=document.activeElement;
+  if(!root||state()!==p)return;
+  const focused=root.contains(active)&&active.dataset.do?[active.dataset.do,active.dataset.v]:null;
+  const scroll=dialog.scrollTop;
+  panels.set(root,next);root.innerHTML=dashboard(next);
+  if(focused)Array.from(root.querySelectorAll('[data-do]')).find(b=>b.dataset.do===focused[0]&&b.dataset.v===focused[1])?.focus({preventScroll:true});
+  dialog.scrollTop=scroll
+ }
+ async function page(quiet=false){
+  if(!member)return;
+  let prior=state();
+  if(quiet&&(!prior||!$('#pgHome')||prior.busy))return;
+  if(!quiet&&(!prior||!$('#pgHome'))){
+   prior=null;
+   modal(title,'<p class="empty" role="status"><span class="loader"></span>正在核对我的狗狗…</p>',true)
+  }
+  if(prior?.busy)return;
+  const v=viewId,who=member.id;
+  if(prior)prior.busy=true;
+  const valid=()=>v===viewId&&dialog.open&&member?.id===who&&(!prior||state()===prior);
+  try{
+   const data=await api('parentDesk');
+   if(!valid())return;
+   const next=prepare(data,prior);
+   if(!prior)present(next);else update(prior,next)
+  }catch(e){
+   if(!valid())return;
+   if(prior&&e.status!==401&&e.status!==403){
+    const err=$('#pgError');if(err)err.textContent='刷新失败，当前仍显示上次的记录。请稍后重试。'
+   }else modal(title,'<p class="empty" role="alert">'+html(e.message)+'</p>'+btn('pgRefresh','重新加载','','linebtn submit'),true)
+  }finally{if(prior)prior.busy=false}
+ }
+ function applyPage(p,d){
+  if(!canClaim(d,p.byDog.get(d?.id)))throw Error('这只狗狗暂时无法认领，请刷新后重试。');
+  show(p,backBtn()+dogCard(d,info(d)||'申请认领')+
+   '<form id="pgApply" method="post" autocomplete="off"><p class="pg-hint">请留下能联系到你的信息，方便管理员向群里的狗主人核实。</p>'+
+   '<label class="field">主人姓名<input required name="name" maxlength="24" placeholder="怎么称呼你？"></label>'+
+   '<label class="field">手机号码<input required name="phone" type="tel" inputmode="tel" maxlength="18" placeholder="中国大陆 11 位手机号"></label>'+
+   '<label class="field">微信号 <small>选填</small><input name="wechat" maxlength="32" placeholder="微信号，非微信昵称" autocapitalize="none" spellcheck="false"></label>'+
+   '<label class="field">核实说明 <small>选填，最多 100 字</small><input name="note" maxlength="100" placeholder="建议写群昵称、狗狗特征，方便核对"></label>'+
+   '<label class="tick"><input name="consent" type="checkbox" required><span>我确认是'+html(d.dog)+'的主人，同意将登记信息存入新加坡的 Supabase 数据库，仅供管理员核实身份、联系交接，不向学生公开。</span></label>'+
+   inlineError()+'<button type="submit" class="primary submit">'+icon('paw')+'提交认领申请</button></form>')
+ }
+ function details(p,d,c){
+  const fields=[['姓名',c.name],['手机',c.phone],['微信',c.wechat],['说明',c.note]].filter(([,v])=>v);
+  show(p,backBtn()+dogCard(d,claimText(c))+'<dl class="pg-details">'+fields.map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+html(v)+'</dd></div>').join('')+'</dl>'+
+   '<p class="pg-hint">'+icon('lock')+' 仅你与管理员可见。如需更正，请先联系群管理员，或撤回后重新申请。</p>'+
+   '<div class="buttons">'+btn('pgBack','返回中心')+btn('pgWithdraw',approved(c)?'解除认领':'撤回申请','','danger')+'</div>')
+ }
+ function withdrawPage(p,d,c){
+  const remove=approved(c),action=remove?'解除认领':'撤回申请';
+  show(p,dogCard(d,claimText(c))+'<form id="pgRemove" method="post"><p class="pg-hint">确定要'+action+'吗？这次登记的个人资料会被清除。'+
+   (remove?'你将无法查看它的预约时间。':'')+'已提交的散步预约不受影响。</p>'+inlineError()+
+   '<div class="buttons">'+btn('pgBack','保留登记','','primary')+'<button class="danger" type="submit">确认'+action+'</button></div></form>')
+ }
+ function respond(p,d,x){
+  if(!x||!allowed(x,point(p)))throw Error('预约已变化，请刷新后核对。');
+  const option=(key,t)=>'<label><input type="radio" required name="reply" value="'+key+'" '+(key===x.reply?'checked':'')+'><span>'+t+'</span></label>';
+  show(p,backBtn()+dogCard(d,'回复管理员')+'<section class="pg-summary"><b>'+scheduleDay(x.day,point(p))+'</b><strong>'+html(label(x.start,x.end))+'</strong></section>'+
+   '<form id="pgReply" method="post" autocomplete="off"><fieldset class="pg-options"><legend>这个时间方便交接吗？</legend>'+
+    option('ok','方便')+option('no','有冲突')+(answered(x)?option('clear','撤回回复'):'')+'</fieldset>'+
+   '<label class="field">给管理员留言 <small>选填，最多 100 字</small><input name="message" maxlength="100" value="'+html(x.message||'')+'" placeholder="例如，下午有课，可以晚半小时吗？"></label>'+
+   '<p class="pg-hint">只有管理员能看到你的反馈。'+(answered(x)?'撤回时会一并清空留言。':'')+'最终安排以管理员确认为准。</p>'+inlineError()+
+   '<button class="primary submit" type="submit">提交回复</button></form>')
+ }
+ const visit=(p,d)=>p.data.appointments.find(x=>x.dogId===d?.id&&x.ref===p.ref);
+ async function action(a,v){
+  if(a==='pgRefresh')return page();
+  const p=state();if(!p||p.saving)return;
+  const d=p.data.dogs.find(d=>d.id===p.id),c=p.byDog.get(p.id);
+  if(a==='pgBack')return present(p);
+  if(a==='pgMore'){p.id='';p.missing='';return present(p)}
+  if(a==='pgSelect'&&p.byDog.has(v)){p.id=v;p.missing='';p.tab='recent';return present(p)}
+  if(a==='pgTab'&&['recent','waiting','previous'].includes(v)){
+   update(p,{...p,tab:v,busy:false});return
+  }
+  if(a==='pgNew'){
+   const target=p.data.dogs.find(item=>item.id===v);
+   p.applyId=v;return applyPage(p,target)
+  }
+  if(!d||!openClaim(c))return;
+  if(a==='pgDetails')return details(p,d,c);
+  if(a==='pgWithdraw')return withdrawPage(p,d,c);
+  if(a==='pgRespond'&&approved(c)){
+   p.ref=v;return respond(p,d,visit(p,d))
+  }
+ }
+ async function save(f){
+  const p=state();if(!p||p.saving)return;
+  const d=p.data.dogs.find(d=>d.id===p.id),c=p.byDog.get(p.id);
+  const v=viewId,el=f.elements,submit=f.querySelector('[type="submit"]'),error=$('#pgError');
+  const fail=(message,field)=>{error.textContent=message;field?.focus()};
+  let op,args,notice;
+  if(f.id==='pgApply'){
+   const chosen=p.data.dogs.find(item=>item.id===p.applyId);
+   if(!canClaim(chosen,p.byDog.get(p.applyId)))return fail('无法认领这只狗狗，请返回刷新。');
+   const name=el.name.value.trim(),phone=el.phone.value.replace(/[\s-]/g,''),wechat=el.wechat.value.trim(),note=el.note.value.trim();
+   if(!name||name.length>24)return fail('请填写姓名，最多 24 字。',el.name);
+   if(!/^1[3-9]\d{9}$/.test(phone))return fail('请填写有效的 11 位手机号码。',el.phone);
+   if(wechat&&!/^[a-zA-Z][a-zA-Z0-9_-]{4,31}$/.test(wechat))return fail('微信号以字母开头，共 5 到 32 位，可含数字、短横线和下划线。',el.wechat);
+   if(!el.consent.checked)return fail('请确认身份和登记信息用途。',el.consent);
+   op='parentApply';args={dogId:chosen.id,name,phone,wechat,note,consent:true};notice='已提交，请等待管理员核实。'
+  }else if(f.id==='pgRemove'&&openClaim(c)){
+   op='parentWithdraw';args={claimId:c.id};notice=approved(c)?'已解除认领。':'已撤回申请。'
+  }else if(f.id==='pgReply'&&approved(c)){
+   const x=visit(p,d),reply=el.reply.value;
+   if(!x||!allowed(x,point(p)))return fail('已经到预约时间，请联系管理员。');
+   if(!['ok','no','clear'].includes(reply))return fail('请先选择是否方便。');
+   op='parentReply';args={ref:x.ref,reply,message:reply==='clear'?'':el.message.value.trim()};notice=reply==='clear'?'回复已撤回。':'已提交，管理员可查看你的回复。'
+  }else return;
+  const valid=()=>v===viewId&&state()===p;
+  error.textContent='';p.saving=true;
+  submit.disabled=true;f.setAttribute('aria-busy','true');
+  try{
+   const data=await api(op,args);
+   if(!valid())return;
+   const next=prepare(data,{id:args.dogId||p.id,tab:'recent'});
+   present(next);toast(notice)
+  }catch(e){
+   if(valid()){
+    fail(e.message||'暂时无法提交，请稍后再试。');
+    if(e.status===409||e.status===404||e.status===403||!e.status){
+     error.innerHTML+=link('pgRefresh','重新核对最新状态')
+    }
+   }
+  }finally{
+   p.saving=false;submit.disabled=false;f.removeAttribute('aria-busy')
+  }
+ }
+ document.addEventListener('submit',e=>{
+  if(!['pgApply','pgRemove','pgReply'].includes(e.target?.id))return;
+  e.preventDefault();e.stopPropagation?.();
+  return save(e.target).catch(showError)
+ },true);
+ return {page,action}
+})();
+async function parentPage(quiet=false){return parentPanel.page(quiet)}
+async function parentAction(a,v,b){return parentPanel.action(a,v,b)}
+
+// Administrator-only dog directory. Never feed this privileged response to the public calendar.
+// Keep private contact data only in the open review pane; do not store it in the page model.
+const registryDesk=(()=>{
+ const pendingForms=new WeakSet();
+ const times=n=>Number.isSafeInteger(n)&&n>0?n:0;
+ const dogName=d=>html(packName(d));
+ const directoryUrl=id=>location.origin+location.pathname+(id?'?dog='+encodeURIComponent(id):'')+'#parent';
+ const who=(dog,items)=>items.filter(x=>x.dogId===dog.id);
+ const freshness=()=>{const id=viewId;return ()=>id===viewId&&dialog.open};
+ const changes={
+  pause:['暂停预约','暂时不接新预约。公开狗窝仍能看到这只狗狗，原有预约不受影响。','确认暂停','已暂停新预约。'],
+  open:['开放预约','开放后，同学就能申请这只狗狗的空闲时段。请先和主人核对可约时间和交接方式。','确认开放','已开放预约。'],
+  archive:['下架狗狗','公开狗窝和选狗列表会隐藏这只狗狗，新预约也会停止。保留档案、原有绑定和预约记录。','确认下架','已下架，原有预约保留。'],
+  restore:['恢复展示','恢复后，同学能在公开狗窝看到这只狗狗。仍然暂停新预约，核对时段后再点「开放预约」。','恢复为暂停','已恢复展示，暂未开放预约。']
+ };
+ const steps={
+  approved:['审核认领','确认通过','已绑定狗主人。'],
+  rejected:['拒绝认领','确认拒绝','已拒绝认领。'],
+  revoked:['解除绑定','确认解绑','已解除绑定。']
+ };
+ const notCurrent='信息已经更新，请刷新后重试。';
+ const heading=(d,i=0)=>{
+  const tone=['main','dog-2','dog-3','dog-4'].indexOf(d.id),n=tone<0?i%4:tone;
+  const details=[d.breed,d.age,d.sex].filter(Boolean).map(html).join(' · ');
+  const state=d.archived?'已下架':d.paused?'已暂停':'可预约',cls=d.archived?'off':d.paused?'rest':'live';
+  return '<div class="rg-identity"><span class="pack-picture tone-'+n+'">'+packPortrait(d,i,'registry')+'</span><div class="rg-name"><h3>'+dogName(d)+'</h3>'+
+   (details?'<p>'+details+'</p>':'')+'</div><span class="rg-state rg-'+cls+'">'+state+'</span></div>'
+ };
+ function dogCard(d,i,claims){
+  const record=who(d,claims),parents=record.filter(x=>x.status==='approved'),waiting=record.filter(x=>x.status==='pending');
+  const entry=parents.length?parents.map(x=>'<div class="rg-bound">'+icon('user')+'<span>主人 · <strong>'+html(x.name)+'</strong></span>'+btn('rgInspect','联系方式 '+icon('right'),x.id,'link')+'</div>').join(''):
+   '<div class="rg-bound rg-unknown">'+icon('user')+'<span>'+(waiting.length?'待核对主人':'还没绑定主人')+'</span>'+
+    (!d.archived?btn('rgLink','复制认领链接',d.id,'link'):'')+'</div>';
+  const pending=waiting.map(x=>'<div class="rg-waiting"><span><strong>'+html(x.name)+'</strong> 申请认领</span>'+btn('rgInspect','去审核 '+icon('right'),x.id,'link')+'</div>').join('');
+  const switches=d.archived?btn('rgRestore','恢复展示',d.id,'rg-light'):
+   btn(d.paused?'rgOpen':'rgPause',d.paused?'开放预约':'暂停预约',d.id,'rg-light')+btn('rgArchive','下架',d.id,'rg-light rg-red');
+  return '<article class="rg-card" data-dog="'+html(d.id)+'" data-ver="'+html(d.version)+'" data-waiting="'+waiting.length+'" data-archived="'+!!d.archived+'" tabindex="-1" aria-label="管理'+dogName(d)+'">'+
+   heading(d,i)+'<div class="rg-people">'+entry+pending+'</div>'+
+   '<div class="rg-tools">'+btn('rgOrders',icon('ticket')+' 预约 '+times(d.upcoming),d.id,'rg-orders')+btn('rgProfile','改资料',d.id,'rg-light')+btn('rgTime','设时段',d.id,'rg-light')+'</div>'+
+   '<div class="rg-lifecycle"><span>'+(d.archived?'公开列表已隐藏':d.paused?'暂不接新预约':'可接新预约')+'</span>'+switches+'</div></article>'
+ }
+ function list(data,focus='',current='all'){
+  const {dogs,claims}=data;
+  const queued=claims.filter(x=>x.status==='pending').length;
+  const archived=dogs.filter(d=>d.archived).length;
+  const missing=dogs.filter(d=>!d.archived&&!who(d,claims).some(x=>x.status==='approved')).length;
+  const subtitle=missing?missing+' 只公开展示的狗狗还没绑定主人':dogs.length===archived?'目前没有公开展示的狗狗':'公开展示的狗狗都已绑定主人';
+  const tabs=[['all','全部',dogs.length],['waiting','待审核',queued],['archived','已下架',archived]];
+  const top='<div class="rg-nav">'+btn('backOffice',icon('left')+' 返回预约','','link')+btn('rgRefresh','刷新','','link')+
+   (dogs.length<8?btn('addDog','＋ 添加狗狗','0','rg-light'):'<span class="help">已满 8 只</span>')+'</div>';
+  const invite='<section class="rg-invite"><span class="rg-art">'+sticker(7)+'</span><div><h3>'+subtitle+'</h3><p>把认领入口发到群里。收到申请后，请私聊核对身份后再批准。</p>'+
+    btn('rgGroup',icon('share')+' 复制群通知','','link')+'</div></section>';
+  const bar='<div role="group" class="rg-tabs" aria-label="筛选狗狗">'+tabs.map(([key,title,num])=>'<button type="button" data-do="rgTab" data-v="'+key+'" aria-pressed="false">'+title+' <b>'+num+'</b></button>').join('')+'</div>';
+  const ordered=dogs.slice().sort((a,b)=>Number(a.archived)-Number(b.archived));
+  const cards=ordered.map((d,i)=>dogCard(d,i,claims)).join('');
+  modal('狗狗与主人','<section id="rgDesk" class="rg-zone">'+top+invite+bar+'<div class="rg-deck">'+cards+'</div><p id="rgEmpty" class="rg-empty" hidden></p>'+
+   '<p class="rg-foot">'+icon('shield')+' 预约数字包括待确认、已确认和散步中的安排。联系资料仅用于核对身份和协商交接。</p></section>',true);
+  showTab(focus?'all':current);
+  if(focus){
+   const card=$$('#rgDesk .rg-card').find(el=>el.dataset.dog===focus);
+   card?.focus?.({preventScroll:true});card?.scrollIntoView?.({block:'nearest'})
+  }
+ }
+ function showTab(key){
+  if(!['all','waiting','archived'].includes(key))return;
+  let count=0;
+  for(const el of $$('#rgDesk .rg-tabs button'))el.setAttribute('aria-pressed',String(el.dataset.v===key));
+  for(const el of $$('#rgDesk .rg-card')){
+   el.hidden=key==='waiting'?+el.dataset.waiting===0:key==='archived'&&el.dataset.archived!=='true';
+   if(!el.hidden)count++
+  }
+  const empty=$('#rgEmpty');if(!empty)return;
+  empty.hidden=count>0;
+  empty.textContent=key==='waiting'?'申请都处理好了。':key==='archived'?'这里还没有下架的狗狗。':'点「添加狗狗」，欢迎第一位新朋友。'
+ }
+ async function page(focusDog='',current='all'){
+  const k=viewId;
+  const data=await api('registry');
+  if(viewId===k)list(data,focusDog,current)
+ }
+ function formEnd(back,title,red=false){
+  return '<p class="rg-error" role="alert"></p><div class="buttons">'+back+'<button type="submit" class="'+(red?'danger':'primary')+'">'+title+'</button></div></form>'
+ }
+ function lifecycle(d,mode){
+  const [title,explain,cta]=changes[mode],n=times(d.upcoming);
+  const extra=n?'<div class="rg-warning"><strong>还有 '+n+' 个预约</strong><p>已有时段不会自动取消。若不能照常出门，请先联系同学，在预约里单独处理。</p>'+btn('rgOrders','查看已有预约 '+icon('right'),d.id,'link')+'</div>':'';
+  modal(title,'<section class="rg-zone">'+heading(d)+'<p class="rg-explain">'+explain+'</p>'+
+    (mode==='archive'||mode==='pause'?extra:'')+
+    '<form id="rgStateForm" data-id="'+html(d.id)+'" data-mode="'+mode+'" data-ver="'+html(d.version)+'">'+formEnd(btn('rgBack','返回',d.id),cta,mode==='archive')+'</section>')
+ }
+ function contactRow(type,value,call=false){
+  if(!value)return '';
+  const safe=html(value),tel=call&&/^1[3-9]\d{9}$/.test(value);
+  return '<div class="rg-contact"><span>'+type+'</span><b class="rg-value">'+(tel?'<a href="tel:'+safe+'">'+safe+'</a>':safe)+'</b>'+
+   btn('rgCopy','复制','','link')+'</div>'
+ }
+ function inspect(d,x,claims,mode=''){
+  const verified=x.status==='approved';
+  const action=mode||(verified?'':'approved');
+  const title=action?steps[action][0]:'狗主人资料';
+  const count=who(d,claims).filter(c=>c.status==='pending').length;
+  const back=btn('rgBack',icon('left')+' 返回管理',d.id,'link');
+  const details='<div class="rg-contactbox"><div class="rg-person"><strong>'+html(x.name)+'</strong><span>'+html(x.username)+'</span></div>'+
+   contactRow('手机',x.phone,true)+contactRow('微信',x.wechat)+
+   (x.note?'<p class="rg-note"><b>申请备注</b> '+html(x.note)+'</p>':'')+
+   (x.created?'<p class="rg-stamp">申请于 '+html(bj(x.created))+' · 北京时间</p>':'')+'</div>';
+  let controls='';
+  if(verified&&!action){
+   controls='<div class="rg-warning rg-safe">已绑定。这个账号可查看'+dogName(d)+'的预约时间。请私下与主人确认交接安排。</div>'+
+     '<div class="buttons">'+btn('rgRevoke','解除绑定',x.id,'danger')+btn('rgOrders','查看预约',d.id,'primary')+'</div>'
+  }else if(d.archived&&action==='approved'){
+   controls='<div class="rg-warning">这只狗狗已下架，暂不能通过认领。请先恢复展示，再核对申请。</div>'+
+     '<div class="buttons">'+btn('rgReject','拒绝认领',x.id,'danger')+btn('rgBack','返回狗狗管理',d.id,'primary')+'</div>'
+  }else{
+   const approving=action==='approved',revoke=action==='revoked';
+   const warning=approving?'请用你在群里认识的联系方式核实申请人和狗狗。通过后，对方就能查看这只狗狗的预约时间。'+
+    (count>1?'同一只狗还有 '+(count-1)+' 份申请，确认后会一并拒绝，并清除这些申请的联系资料。':''):
+    revoke?'解绑后，该账号将无法查看这只狗狗的预约时间，系统会清除这份联系资料。原有预约会保留。':'拒绝后，该账号无法查看这只狗狗的预约，系统会清除这份联系资料。';
+   controls='<form id="rgReviewForm" data-id="'+html(x.id)+'" data-dog="'+html(d.id)+'" data-decision="'+action+'">'+
+    '<div class="rg-warning">'+warning+'</div>'+
+    (approving?'<label class="tick"><input type="checkbox" name="verified" required>我已私下核对，确认 '+html(x.name)+' 是'+dogName(d)+'的主人。</label>':
+    '<label class="field">给申请人的说明（选填）<input maxlength="100" name="reason" autocomplete="off" placeholder="请说明原因，勿填写他人隐私"></label>')+
+    formEnd(approving?btn('rgReject','拒绝认领',x.id,'danger'):btn('rgInspect','返回资料',x.id),steps[action][1],!approving)
+  }
+  modal(title,'<section class="rg-zone">'+back+heading(d)+details+controls+'</section>')
+ }
+ async function handle(a,v,b){
+  const tab=$('#rgDesk .rg-tabs [aria-pressed="true"]')?.dataset.v||'all';
+  if(a==='rgTab')return showTab(v);
+  if(a==='rgCopy'){
+   const value=b.closest('.rg-contact')?.querySelector('.rg-value')?.textContent;
+   if(value)await copy(value);return
+  }
+  if(a==='rgGroup')return copy('群里的狗主人们好！请打开下方链接，登录或注册，选择自家狗狗并填写认领资料。手机和微信请只在页面填写，不要发在群里。管理员私下核对通过后，就能在这里查看预约时间。\n'+directoryUrl(''));
+  if(a==='rgLink')return copy(directoryUrl(v));
+  const live=freshness();
+  if(b)b.disabled=true;
+  try{
+   if(a==='rgRefresh'||a==='rgBack')return await page(a==='rgBack'?v:'',tab);
+   const where={rgProfile:'profile',rgTime:'settings',rgOrders:'orders'}[a];
+   if(where)return await openManagedDog(v,where);
+   const mode={rgPause:'pause',rgOpen:'open',rgArchive:'archive',rgRestore:'restore'}[a];
+   if(mode){
+    const data=await api('registry');if(!live())return;
+    const d=data.dogs.find(x=>x.id===v);
+    if(!d||String(d.version)!==b?.closest?.('.rg-card')?.dataset.ver){list(data,v);toast(notCurrent);return}
+    lifecycle(d,mode);return
+   }
+   if(['rgInspect','rgReject','rgRevoke'].includes(a)){
+    const data=await api('registry');if(!live())return;
+    const claim=data.claims.find(x=>x.id===v),d=claim&&data.dogs.find(x=>x.id===claim.dogId);
+    if(!d||(a==='rgReject'&&claim.status!=='pending')||(a==='rgRevoke'&&claim.status!=='approved')){list(data);toast(notCurrent);return}
+    inspect(d,claim,data.claims,a==='rgReject'?'rejected':a==='rgRevoke'?'revoked':'')
+   }
+  }finally{if(b)b.disabled=false}
+ }
+ async function submit(f){
+  if(pendingForms.has(f)||!dialog.open||f!==$('#'+f.id))return;
+  const live=freshness(),button=f.querySelector('[type=submit]'),err=f.querySelector('.rg-error');
+  const {id,mode,ver,dog,decision}=f.dataset;
+  const state=f.id==='rgStateForm';
+  if(state&&!Object.hasOwn(changes,mode)||!state&&!Object.hasOwn(steps,decision))return;
+  const verified=!state&&decision==='approved'&&f.elements.verified?.checked;
+  if(decision==='approved'&&!verified){err.textContent='请先私下核对主人身份。';return}
+  pendingForms.add(f);button.disabled=true;err.textContent='';
+  try{
+   const result=state?await api('dogState',{dogId:id,mode,version:Number(ver)}):await api('parentReview',{claimId:id,decision,verified:!!verified,reason:f.elements.reason?.value.trim()||''});
+   if(live()){list(result,state?id:dog);toast(state?changes[mode][3]:steps[decision][2])}
+   if(state){
+    try{await syncPublicPack()}catch{toast('操作已保存，公开列表暂未刷新，请重新加载。')}
+   }
+  }catch(e){
+   if(live())err.textContent=e.message||'保存失败，请刷新后重试。'
+  }finally{
+   button.disabled=false;pendingForms.delete(f)
+  }
+ }
+ document.addEventListener('submit',e=>{
+  if(!['rgStateForm','rgReviewForm'].includes(e.target?.id))return;
+  e.preventDefault();e.stopPropagation?.();submit(e.target).catch(showError)
+ },true);
+ return {page,handle}
+})();
+async function registryPage(focusDog=''){return registryDesk.page(focusDog)}
+async function registryAction(a,v,b){return registryDesk.handle(a,v,b)}
 
 function onPat(){
  stage?.action('pet');
@@ -7554,10 +8447,14 @@ function showKennel(){
  const c=calendar?.config||{};
  kennelVersion=c.version??-1;
  const name=c.dog||'校园小狗';
+ if(calendar&&!latestPack.some(d=>!d.archived)){
+  stage?.destroy();stage=null;
+  $('#kennelPage').innerHTML='<div class="empty panel"><h2>狗狗们正在休息</h2><p>暂时没有公开的狗狗。</p>'+btn('mine','我的预约')+' '+btn('parent','狗主人中心')+'</div>';return
+ }
  const facts=[['犬种',c.breed],['年龄',c.age],['性别',c.sex],['体型',c.weight],['活动区域',c.area]].filter(([,v])=>v);
  const know=[['见面第一步',c.greeting||'先听主人介绍我的习惯，再慢慢打个招呼。'],['我最喜欢',c.likes],['请你留意',c.avoid||'喂食前先问主人，出门记得全程牵好绳。']].filter(([,v])=>v);
  const s=playInfo();
- $('#kennelPage').innerHTML='<div id="denPicker"></div><div class="nest"><div class="nestpic"><div class="world"><b class="cloud c1"></b><b class="cloud c3"></b><b class="hills"></b><i class="spark s1"></i></div><div id="nestDog" class="stage"></div><button class="motionctl" data-do="puppyMotion"></button>'+
+ $('#kennelPage').innerHTML=(publicFallback?'<p class="info">原链接中的狗狗已下架。以下是目前公开的狗狗，点头像可切换档案。</p>':'')+'<div id="denPicker"></div><div class="nest"><div class="nestpic"><div class="world"><b class="cloud c1"></b><b class="cloud c3"></b><b class="hills"></b><i class="spark s1"></i></div><div id="nestDog" class="stage"></div><button class="motionctl" data-do="puppyMotion"></button>'+
  (c.photo?'<button data-do="bigPhoto" class="polaroid"><img alt="查看狗狗照片" src="'+html(c.photo)+'"><b>本狗出镜</b></button>':'<div class="modelLabel">'+html(name)+' · 3D 形象</div>')+'</div>'+
  '<article class="nestinfo"><div class="eyebrow">'+icon('house')+' 狗狗小窝</div><h1>嗨，我是'+html(name)+'！</h1><p>'+html(c.bio||'先来认识我，再约个时间去散步吧。')+'</p>'+
  (facts.length?'<dl class="facts">'+facts.map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+html(v)+'</dd></div>').join('')+'</dl>':'<p class="help">主人还没填写详细资料，见面前请和主人确认狗狗的体型与习惯。</p>')+
@@ -7583,7 +8480,7 @@ function routePage(initial=false){
  }
  if(!initial||!['#book','#owner'].includes(hash))window.scrollTo(0,0);
  if(hash==='#book')$('#book').scrollIntoView({behavior:initial?'auto':'smooth'});
- if(!initial&&hash==='#owner')admin().catch(showError)
+ if(!initial)Promise.resolve(portalHash()).catch(showError)
 }
 function chooseTime(){
  if(route!=='home')location.hash='book';
@@ -7599,6 +8496,8 @@ document.addEventListener('click',async e=>{
  const b=e.target.closest('[data-do]');if(!b||b.disabled)return;
  const a=b.dataset.do,v=b.dataset.v;
  try{
+  if(['operator','parent','afterAuth','registry','backOffice','team','teamRemove','revokeOperator'].includes(a)||a.startsWith('pg')||a.startsWith('rg'))return await officeAction(a,v,b);
+  if(a==='pickDog'&&publicFallback){publicFallback=false;if(route==='kennel'&&selectedDog===v)showKennel()}
   if(a.startsWith('member')){await memberAction(a,v,b);showBind();return}
   if(a==='claimTicket'){b.disabled=true;try{await linkTicket(v)}finally{b.disabled=false}}
   if(a==='pickDog')await selectDog(v);
@@ -7636,7 +8535,7 @@ document.addEventListener('click',async e=>{
   if(a==='mine')await mine();
   if(a==='cancel')modal('取消这次预约？','<p class="desc">取消以后，这个时段会开放给其他同学。已经和主人约好了的话，请记得也告诉主人一声。</p><div class="buttons">'+btn('mine','保留预约')+btn('release','确认取消',v,'danger')+'</div>');
   if(a==='release'||a==='unfollow'){b.disabled=true;try{await api(a==='release'?'cancel':'unfollow',{code:v});await mine();toast(a==='release'?'已取消预约':'已撤回，不影响本次预约。')}finally{b.disabled=false}}
-  if(a==='admin'){if(!dialog.open){filter='pending';searchTerm=''}await admin()}
+  if(a==='admin'){if(!dialog.open){filter='pending';searchTerm='';if(adminProof)staffMode=false}await admin()}
   if(a==='filter'){filter=v;searchTerm='';if(filter==='leads')await freshLeads(true);else dashboard()}
   if(a==='copyLead')await copyLead(v);
   if(a==='settings')settings();
@@ -7645,6 +8544,7 @@ document.addEventListener('click',async e=>{
   if(a==='remove'){draft.windows.splice(+v,1);renderWindows()}
   if(a==='off'){draft.daysOff=draft.daysOff.includes(v)?draft.daysOff.filter(x=>x!==v):[...draft.daysOff,v];b.setAttribute('aria-pressed',String(draft.daysOff.includes(v)))}
   if(a==='logout'){
+    if(staffMode){staffMode=false;adminRows=[];adminAccount=null;staffStats=null;await memberAction('memberLogout','',b);if(dialog.open)dialog.close();return}
     if(CLOUD){try{await api('ownerLogout')}catch{toast('已在本机退出，服务端登录将在有效期后失效。')}finally{session();adminRows=[];adminAccount=null}}
     else await api('logout');
     dialog.close();await refresh()
@@ -7662,13 +8562,17 @@ document.addEventListener('click',async e=>{
  }catch(err){showError(err)}
 });
 dialog.addEventListener('click',e=>{if(e.target===dialog&&e.clientX>=0){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}});
-dialog.addEventListener('close',()=>{if(dialog.open)return;viewId++;adminRows=[];signDraft=null;draft=null;body.replaceChildren();if(location.hash==='#owner')history.replaceState(null,'',location.pathname+dogUrl());refresh(true)});
+dialog.addEventListener('close',()=>{if(dialog.open)return;viewId++;adminRows=[];staffStats=null;returnAfterAuth='';signDraft=null;draft=null;body.replaceChildren();if(['#owner','#parent','#staff','#setup'].includes(location.hash))history.replaceState(null,'',location.pathname+dogUrl());refresh(true)});
 $('#share').hidden=localOnly;
 if(DEMO)$('#preview').hidden=false;
 $('#submit').disabled=true;
 routePage(true);
-startMember().then(showBind).catch(showError);
-refresh().then(()=>{if(location.hash==='#owner')admin().catch(showError)});
+const identityReady=startMember().then(showBind).catch(showError);
+const portalVersion=viewId;
+Promise.all([refresh(),identityReady]).then(()=>{if(viewId===portalVersion)return portalHash()}).catch(showError);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&dialog.open)pollOffice()});
+if(CLOUD&&!DEMO)setInterval(pollOffice,25000);
+const portals=$('#portals');if(portals&&CLOUD&&!DEMO)portals.hidden=false;
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!dialog.open)refresh(true);else if(!document.hidden&&dialog.open&&filter==='leads'&&$('#orderList'))freshLeads().catch(showError)});
 setInterval(()=>{if(!document.hidden&&dialog.open&&$('#mineCards')&&$('#find')&&!body.contains(document.activeElement))refreshMine();if(!document.hidden&&dialog.open&&filter==='leads'&&$('#orderList'))freshLeads().catch(showError);if(!document.hidden&&(route==='home'||route==='kennel')&&!dialog.open&&!form.contains(document.activeElement))refresh(true)},30000);
 })();</script>
