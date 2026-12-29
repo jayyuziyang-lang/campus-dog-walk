@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-eCuvWm4OVvUpz/odE5prnX0OsJ6+Gn1/S9tKsCDwAxM='; style-src 'unsafe-inline'; img-src data: blob: 'self'; connect-src https://hmrpwuldbomnylrchztd.supabase.co; base-uri 'none'; object-src 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SNiNGZknjk/hXS2KwP/IXZQlMkZ9/SUJViK/+LlZ1+A='; style-src 'unsafe-inline'; img-src data: blob: 'self'; connect-src https://hmrpwuldbomnylrchztd.supabase.co; base-uri 'none'; object-src 'none'; form-action 'none'">
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f7f8ff"><meta name="referrer" content="no-referrer">
 <meta name="description" content="下课啦，陪小狗出去走走！选好校园散步的日期和时段，或来小窝陪一只会摇尾巴的 3D 小狗玩。">
@@ -186,6 +186,8 @@ button.primary.submit{min-height:50px;border-radius:17px}
 
 dialog{width:min(calc(100% - 28px),475px);border:0;max-height:88vh;max-height:90dvh;max-width:calc(100% - 24px);background:#fff;box-shadow:0 24px 90px #15193140,0 4px 0 #dce1f5;color:var(--ink);padding:0;border-radius:27px;overscroll-behavior:contain;overflow:auto;scrollbar-width:thin}
 dialog.wide{width:min(calc(100% - 28px),640px)}
+dialog{scroll-padding-block:82px 86px}
+:where(button,a,summary,[tabindex="0"]):focus-visible{outline:3px solid #524fce;outline-offset:3px}
 dialog[open]{animation:enter .26s cubic-bezier(.25,.7,.3,1.15)}
 @keyframes enter{from{transform:translateY(12px) scale(.98);opacity:0}}
 dialog::backdrop{background:#15203f66;backdrop-filter:blur(5px)}
@@ -527,11 +529,16 @@ body:has(dialog.runner[open],dialog.roam[open]) .play-shell *{
 .play-quests,.play-album {display:flex; flex-direction:column; justify-content:space-between; gap:18px}
 .play-quests .play-between>b,.play-album .play-between>b {font-weight:750; font-size:.88rem; color:var(--iris); background:var(--pale); border-radius:11px; padding:4px 11px}
 .play-tasks {gap:7px}
-.play-tasks>div {display:flex; flex-direction:column; align-items:center; gap:6px; font-size:.91rem}
+.play-tasks>div {display:flex; flex-direction:column; align-items:center; gap:6px; font-size:.91rem; text-align:center}
 .play-tasks>div>.play-icon {width:38px; height:38px}
 .play-tasks .play-money,.play-won {font-size:.8rem; gap:4px; font-weight:710}
-.play-won {color:#18765a}
+.play-tasks .play-money {margin-top:auto}
+.play-tasks .play-task-go,.play-won {min-height:44px; width:100%; max-width:112px; border-radius:14px; justify-content:center}
+.play-tasks .play-task-go {background:var(--pale); color:#423ba1; box-shadow:0 3px #dce0fb; gap:3px; font-size:.94em}
+.play-task-go .play-icon {width:1em; height:1em}
+.play-won {color:#18765a; background:#e3f7ef; margin-top:auto}
 .play-won .play-icon,.play-tasks .play-money .play-icon {width:18px; height:18px}
+.play-console .play-guided:focus {outline:3px solid #6671fa; outline-offset:3px}
 .play-stamps {grid-template-columns:repeat(6,minmax(0,1fr)); gap:7px}
 .play-stamps .play-btn {flex-direction:column; gap:9px; font-size:.81rem; font-weight:660; color:var(--sub)}
 .play-stamps .play-btn>span {
@@ -810,6 +817,12 @@ body:has(dialog.runner[open],dialog.roam[open]) .play-shell *{
 }
 
 #playBuddies:empty{display:none}
+#playBuddies{display:flex;gap:8px;align-items:center;min-width:0}
+#playBuddies .buddy-list{min-width:0;flex:1}
+.buddy-book{order:1;flex:none;display:flex;align-items:center;justify-content:center;gap:4px;max-width:36%;border-radius:17px;min-height:44px;background:#e3f7ef;color:#0a6553;font-size:.9rem;padding:7px 11px;box-shadow:0 3px #b5dfce}
+.buddy-book span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.buddy-book .ico{width:16px;height:16px;flex:none}
+@media(max-width:600px){.buddy-book{padding-inline:8px;font-size:.8rem;max-width:35%}.buddy-book .ico:last-child{display:none}}
 .buddy-list{display:flex;gap:9px;align-items:center;padding:5px 2px 9px;overflow-x:auto;scrollbar-width:thin}
 .buddy-list>b{color:#626987;white-space:nowrap;font-size:.87rem;margin-right:4px}
 .buddy-list button{padding:4px 16px 4px 5px;border-radius:28px;color:#394169;background:#fff;display:flex;flex:none;gap:7px;align-items:center;border:2px solid #fff;box-shadow:0 3px 0 #dce4f5}
@@ -2134,6 +2147,12 @@ dialog.fetch-ace::backdrop{background:radial-gradient(ellipse at center,#3e6788a
 .hub-contact>div strong,.desk-ticket .status{flex:none}
 .hub-contact>div{min-height:26px}
 .desk-filters button{min-height:40px}
+.agenda-row{display:flex;align-items:center;gap:12px;margin:11px 0}
+.agenda-row label{display:flex;align-items:center;gap:6px;font-size:.9rem;font-weight:720;color:#464e82;flex:none}
+.agenda-row label .ico{width:18px;height:18px}
+#agendaSelect{min-width:0;flex:1;margin-top:0;font-size:.9rem;height:45px;background-color:#fafbff;padding:6px 10px}
+.agenda-tip .link{min-height:38px;padding-inline:7px}
+@media(max-width:390px){.agenda-row{gap:5px}.agenda-row label .ico{display:none}#agendaSelect{padding-inline:4px;font-size:.84rem}}
 .desk-filters button[data-v=coordinate]:not(.on){color:#9a451c;background:#fff6ea;border-color:#f9d9a5}
 .desk-student{margin:10px 0 0;padding:10px 12px;background:#eef2ff;color:#364d8a;border-radius:16px;font-size:.9rem;line-height:1.5}
 .desk-student b,.desk-student span{display:block}
@@ -2223,10 +2242,12 @@ dialog.fetch-ace::backdrop{background:radial-gradient(ellipse at center,#3e6788a
 .pg-message>.ico{margin-top:3px}
 .pg-message p,.pg-alert{color:#73450f}
 .pg-alert{border-radius:14px;background:#fff5db;margin:16px 0 0;padding:10px 13px}
-.pg-tabs{display:grid;grid-template-columns:1fr 1.3fr 1fr;padding:4px;gap:4px;border-radius:17px;background:#eff2fb}
+.pg-tabs{display:grid;grid-template-columns:1fr 1.45fr 1.25fr 1fr;padding:4px;gap:4px;border-radius:17px;background:#eff2fb}
 .pg-tabs button{border-radius:13px;color:#53627f;font-variant-numeric:tabular-nums}
 .pg-tabs button b{display:inline-block;font-size:.78rem;line-height:1.4;margin-left:2px}
 .pg-tabs button[aria-pressed=true]{background:white;color:var(--pg-indigo);box-shadow:0 2px 0 #d9dff2,0 3px 10px #3a427717}
+.pg-count,.pg-has-conflict [data-v=coordinate]{color:#963e17}
+.pg-has-conflict [data-v=coordinate] b{background:#ffe3d2;padding:1px 6px;border-radius:9px}
 .pg-empty{justify-content:center;color:#566584;font-size:.91rem;font-weight:620;min-height:91px;margin-top:12px;border-radius:18px;background:#f8f9ff}
 .pg-empty>span{width:56px;aspect-ratio:1;mix-blend-mode:multiply}
 .pg-timeline h4{font-size:.9rem;color:#435078;margin:19px 0 0}
@@ -2294,6 +2315,7 @@ dialog.fetch-ace::backdrop{background:radial-gradient(ellipse at center,#3e6788a
  .pg-time strong{font-size:1.12rem}
  .pg-visit{padding:12px}
  .pg-tabs button{font-size:.81rem}
+ .pg-tabs button b{display:table;margin:2px auto 0}
  .pg-cards{gap:10px}
  .pg-card .pack-picture{width:57px}
  .pg-bar{gap:8px}
@@ -2515,6 +2537,22 @@ dialog.fetch-ace::backdrop{background:radial-gradient(ellipse at center,#3e6788a
 #walkBoard p{display:flex;gap:4px;margin:6px 0 0;font-size:.75rem;color:#59658b;line-height:1.5}
 #walkBoard p .ico{flex:none;width:14px;height:15px;margin-top:1px}
 @media(max-width:400px){#walkBoard{padding-inline:10px}.board-row>div{gap:5px}.walk-busy{font-size:.75rem;padding:5px 7px}.board-top{font-size:.85rem}}
+#walkSummary .walkFace img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+#walkFinder{margin-top:9px;border:1px solid #e4e6f7;border-radius:16px;padding:0 12px;background:#fbfbff}
+#walkFinder summary{display:flex;align-items:center;gap:7px;cursor:pointer;min-height:46px;font-size:.93rem;color:#4548aa;font-weight:730}
+#walkFinder summary::-webkit-details-marker{display:none}
+#walkFinder summary span:nth-child(2){margin-left:auto;color:#626d89;font-weight:500;font-size:.82rem}
+#walkFinder summary:after{content:'＋';font-size:1.12rem}
+#walkFinder[open] summary:after{content:'−'}
+#finderFilters{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+#finderFilters button{padding:6px 3px;min-height:44px;color:#444f6c;background:white;border:1px solid #d6daf1;border-radius:12px;font-size:.82rem}
+#finderFilters button[aria-pressed=true]{background:#5052c9;border-color:#5052c9;color:#fff}
+#finderResults{padding-bottom:8px}
+#finderResults p{margin:10px 0;color:#4d5874;font-size:.85rem}
+#finderResults .finder-pick{display:flex;width:100%;min-height:47px;align-items:center;gap:6px;padding:6px 4px;border-top:1px dashed #d7dbec;font-size:.92rem;text-align:left}
+.finder-pick span{margin-left:auto;white-space:nowrap;font-variant-numeric:tabular-nums;color:#0c765c}
+.finder-pick .ico{color:#0c765c;width:17px}
+@media(max-width:540px){#finderFilters{grid-template-columns:repeat(2,1fr)}#finderResults .finder-pick{font-size:.86rem}}
 
 </style>
 </head>
@@ -2555,7 +2593,7 @@ dialog.fetch-ace::backdrop{background:radial-gradient(ellipse at center,#3e6788a
 <button type="button" class="door-parent" data-do="parent"><span class="hub-stamp"><span class="paw-sticker ps-7"></span></span><span><b>我是狗主人</b><small>认领狗狗 · 看预约时间</small></span><span data-icon="right"></span></button>
 <button type="button" data-do="admin" class="door-office"><span data-icon="shield"></span>管理后台<span data-icon="right"></span></button>
 </section>
-<div class="bookingTitle" id="book"><div><h2>约一次散步</h2><span class="clocknote"><span id="openHours">06:00 – 22:00</span><span class="timeBand">北京时间 · 含今天共 14 天</span></span></div><button class="text" data-do="rules"><span data-icon="book"></span>出发须知<span data-icon="right"></span></button></div>
+<div class="bookingTitle" id="book"><div><h2 tabindex="-1">约一次散步</h2><span class="clocknote"><span id="openHours">06:00 – 22:00</span><span class="timeBand">北京时间 · 含今天共 14 天</span></span></div><button class="text" data-do="rules"><span data-icon="book"></span>出发须知<span data-icon="right"></span></button></div>
 <div id="calendarAlert" role="status" hidden></div>
 <div id="dogPicker"></div>
 <div class="grid">
@@ -2565,6 +2603,14 @@ dialog.fetch-ace::backdrop{background:radial-gradient(ellipse at center,#3e6788a
 <div id="walkBoard" hidden></div>
 <div class="between sectiontop"><h3><span class="num gold">2</span>想遛多久？</h3><div id="duration" class="switch"></div></div>
 <div id="nextTime" hidden></div>
+<details id="walkFinder" hidden>
+<summary><span data-icon="cal"></span>帮我找空档<span>未来 14 天</span></summary>
+<div id="finderFilters" role="group" aria-label="按空闲时间找散步时段">
+<button type="button" data-do="findWindow" data-v="evening" aria-pressed="true">傍晚 18 点起</button>
+<button type="button" data-do="findWindow" data-v="early" aria-pressed="false">9 点前结束</button>
+<button type="button" data-do="findWindow" data-v="lunch" aria-pressed="false">午间 12–14 点</button>
+<button type="button" data-do="findWindow" data-v="weekend" aria-pressed="false">周末</button>
+</div><div id="finderResults" aria-live="polite"></div></details>
 <div id="slots" aria-live="polite"><div class="empty"><span class="loader"></span>正在找空闲时间…</div></div>
 <p class="timehelp" id="timehelp"></p>
 </section>
@@ -5218,7 +5264,11 @@ function makeRules(){
       const now=clock(),quiet=(!sprite||has(emotes,active))&&!!reduce?.matches;
       // Avoid a fixed 30 fps ceiling on inexpensive small models. Budget more
       // time only when the measured software rasterizer cost exceeds 9 ms.
-      const interval=cpu?(sprite&&cost<9?13:sprite?20:29):(quiet&&!sprite?29:13);
+      // Save idle draws on the booking page only. Time-based poses keep
+      // breathing, blinks and tail timing unchanged, including after a tap.
+      const settled=mode==='home'&&active==='idle'&&!from&&now-began>1500&&
+        Math.abs(look[0]-target[0])+Math.abs(look[1]-target[1])<.01;
+      const interval=settled?33:cpu?(sprite&&cost<9?13:sprite?20:29):(quiet&&!sprite?29:13);
       if(now-last>=interval-1){
         const dt=previous===null?0:min(.099,max(0,(now-previous)*.001));
         previous=now;
@@ -6525,7 +6575,11 @@ const talents={
 };
 function raceEngine(index,signal=()=>{},courier=false,variation=0,dogId=''){
  const route=paths[index],finish=route.length,items=[];
- const add=(kind,x,y=0,bonus=0)=>items.push({kind,x,y,bonus,used:false});
+ const jumpSpeed=7.73,gravity=16.45,maxStep=1/120;
+ const paceGain=.23,speedResponse=11,magnetReach=.98;
+ function add(kind,x,y=0,bonus=0){
+  const item={kind,x,y,bonus,used:false};items.push(item);return item
+ }
  const p={inputs:0,x:0,y:0,vy:0,jumps:0,speed:route.speed,life:3,time:0,streak:0,bestCombo:0,bones:0,score:0,shield:0,hit:0,rush:0,power:0,done:false,finished:false,buffer:0,air:0,perfect:0,stamps:0,springs:0,dashes:0,clean:0};
  const capacity=8,dashLength=dogId==='dog-3'?2.38:1.88;
  // A trick is a purely cosmetic streak. It never changes the course,
@@ -6557,7 +6611,7 @@ function raceEngine(index,signal=()=>{},courier=false,variation=0,dogId=''){
   if(courier&&stampSteps.includes(step)){
     // Land on mint pads, or save a charged dash to sweep up the seal.
     add('spring',pos);
-    const peak=pos+route.speed*(1+.23*pos/finish)*.57;
+    const peak=pos+route.speed*(1+paceGain*pos/finish)*.57;
     bone(pos+.4,2.1);bone(peak-.67,2.96);
     add('stamp',peak,index===1?3.95:3.13);
     bone(peak+.74,2.94);bone(peak+1.46,1.81);
@@ -6582,7 +6636,7 @@ function raceEngine(index,signal=()=>{},courier=false,variation=0,dogId=''){
   pos+=(k===5||k===7?7.45:6.15)-.16*index+.36*Math.sin(step*1.73);
   step++
  }
- add('goal',finish-1.1,2.03);
+ const goal=add('goal',finish-1.1,2.03);
  items.sort((a,b)=>a.x-b.x);
  const hazardHeight={puddle:.18,stump:.73,cone:.91,bush:.81,box:1.12};
  function jump(){
@@ -6590,7 +6644,7 @@ function raceEngine(index,signal=()=>{},courier=false,variation=0,dogId=''){
    if(p.jumps===2){if(p.y<.57&&p.vy<0)p.buffer=.13;return}
    if(p.jumps===1&&p.air<.075)return;
    const perfect=inRing(),early=p.vy>0;
-   p.vy=p.jumps===0?7.73:6.92;p.jumps++;p.inputs++;p.air=0;p.buffer=0;
+   p.vy=p.jumps===0?jumpSpeed:6.92;p.jumps++;p.inputs++;p.air=0;p.buffer=0;
    signal(p.jumps===1?'jump':'double',null,p);
    if(perfect){
     trick.last=p.time;trick.chain++;trick.best=Math.max(trick.best,trick.chain);
@@ -6606,10 +6660,10 @@ function raceEngine(index,signal=()=>{},courier=false,variation=0,dogId=''){
    trick.glow=Math.max(0,trick.glow-dt);
    for(const key of ['hit','shield','rush','buffer'])p[key]=Math.max(0,p[key]-dt);
    const boost=p.rush>0;
-   const speed=route.speed*(1+.23*clamp(p.x/finish)+.53*boost)*(p.hit>0?.38:1);
-   p.speed+=(speed-p.speed)*(1-Math.exp(-dt*11));p.x+=p.speed*dt;
+   const speed=route.speed*(1+paceGain*clamp(p.x/finish)+.53*boost)*(p.hit>0?.38:1);
+   p.speed+=(speed-p.speed)*(1-Math.exp(-dt*speedResponse));p.x+=p.speed*dt;
    if(p.jumps){
-    p.air+=dt;p.vy-=dt*16.45;p.y+=p.vy*dt;
+    p.air+=dt;p.vy-=dt*gravity;p.y+=p.vy*dt;
     if(p.y>3.25){p.y=3.25;p.vy=Math.min(p.vy,0)}
     if(p.y<=0){
      p.y=p.vy=p.jumps=p.air=0;signal('land',null,p);if(p.buffer>0)jump()
@@ -6644,7 +6698,7 @@ function raceEngine(index,signal=()=>{},courier=false,variation=0,dogId=''){
      continue
     }
     const d=Math.hypot(dx,(heightOf(m)-(p.y+.59))*.88);
-    if(d<(m.kind==='goal'?.91:courier&&dogId==='dog-2'?.87:.62)||(boost&&dx<.98&&dx>-.69)){
+    if(d<(m.kind==='goal'?.91:courier&&dogId==='dog-2'?.87:.62)||(boost&&dx<magnetReach&&dx>-.69)){
       m.used=true;
       if(m.kind==='stamp'){p.stamps++;p.score+=100+25*p.stamps}
       else if(m.kind==='heart'){if(p.life===3)p.score+=25;else p.life++}
@@ -6666,25 +6720,38 @@ function raceEngine(index,signal=()=>{},courier=false,variation=0,dogId=''){
    }
  }
  function update(dt){
-  let t=clamp(dt,0,.09);while(t>1e-9){const chunk=Math.min(t,1/120);advance(chunk);t-=chunk}
+  let t=clamp(dt,0,.09);while(t>1e-9){const chunk=Math.min(t,maxStep);advance(chunk);t-=chunk}
  }
  function result(){
   return {scene:route.scene,finished:p.finished,score:p.score,courier,stamps:p.stamps,dashes:p.dashes,
     stars:p.finished?(courier?1+Number(p.stamps>=2)+Number(p.stamps===3&&p.caught):p.caught||p.life===3?3:2):1,
     combo:p.bestCombo,bones:p.bones,progress:clamp(p.x/finish),caught:!!p.caught}
  }
+ function goalCue(){
+   const remaining=goal.x-p.x;
+   if(p.jumps||goal.used||remaining<=0)return false;
+   // The last step of a dash expires before collection. Only skip the
+   // prompt if the magnet can reach the target while the dash is active.
+   if(p.rush&&remaining<=magnetReach+p.speed*Math.max(0,p.rush-maxStep))return false;
+   // Aim the first jump's apex at the collectible, allowing for the
+   // brief speed decay if the dash will run out during the ascent.
+   const apex=jumpSpeed/gravity,excess=Math.max(0,p.speed-route.speed*(1+paceGain));
+   return remaining<=p.speed*apex-excess*Math.max(0,apex-p.rush-1/speedResponse)
+ }
  function cue(){
-   if(!courier||p.done||p.hit>.29||p.rush)return '';
+   if(p.done||p.hit>.29)return '';
+   if(goalCue())return 'goal';
+   if(!courier||p.rush)return '';
    if(index===1&&p.jumps===1&&p.air>=.26&&p.air<.56){
      const s=items.find(m=>!m.used&&m.kind==='stamp');
      if(s&&s.x-p.x<1.7&&s.x>p.x)return 'again'
    }
    if(p.jumps)return '';
-   const m=items.find(o=>!o.used&&o.x>p.x&&(o.kind==='goal'||o.kind==='spring'||hazardHeight[o.kind]));
+   const m=items.find(o=>!o.used&&o.x>p.x&&(o.kind==='spring'||hazardHeight[o.kind]));
    if(!m||m.x-p.x>p.speed*.49)return '';
    return m.kind==='spring'?'pad':'jump'
  }
- return {p,items,route,finish,update,result,jump,dash,capacity,dashLength,heightOf,cue,trick,inRing}
+ return {p,items,route,finish,goal,update,result,jump,dash,capacity,dashLength,heightOf,cue,trick,inRing}
 }
 
 // Prepaint small glossy collectibles and obstacles once. The main frame loop only
@@ -6938,12 +7005,14 @@ function open(options={}){
  }
  function pause(){
   if(mode!=='live')return;
+  cancelAnimationFrame(raf);raf=0;
   mode='pause';window.PawSound?.cut?.();pauseBtn.hidden=true;stage?.setMotion?.(false);announce('暂停中',1e6);
-  panel.innerHTML='<div class="run-bottom"><button class="run-sub" data-run="select">回选关</button><button class="run-main" data-run="resume">'+playIcon+' 继续跑</button></div>'
+  panel.innerHTML='<div class="run-bottom"><button class="run-sub" data-run="select">回选关</button><button class="run-main" data-run="resume">'+playIcon+' 继续跑</button></div>';
+  box.focus({preventScroll:true})
  }
  function resume(){
   if(mode!=='pause')return;
-  mode='live';stamp=0;pauseBtn.hidden=false;announce('准备起跳！',.64);stage?.setMotion?.(true);
+  mode='live';stamp=0;pauseBtn.hidden=false;announce('继续跑！',.64);stage?.setMotion?.(true);
   controls();
   size();wake();box.focus({preventScroll:true})
  }
@@ -7065,8 +7134,8 @@ function open(options={}){
   if(p&&mode!=='pause')paintTrick(base,running);
   let goalX=w*.76,goalY=ground-u*(2.74+.36*Math.sin(time*3.2)),prompt=false;
   if(p){
-   goalX=Math.min(goalX,dx+(race.finish-p.x-1.1)*u);
-   goalY+=(ground-2.03*u-goalY)*clamp((p.x-race.finish+8)/5);
+   goalX=Math.min(goalX,dx+(race.goal.x-p.x)*u);
+   goalY+=(ground-race.goal.y*u-goalY)*clamp((p.x-race.finish+8)/5);
    for(const m of race.items){
     if(m.used||m.kind==='goal')continue;
     let x=dx+u*(m.x-p.x);if(x>w+u)break;if(x< -u)continue;
@@ -7117,13 +7186,16 @@ function open(options={}){
   if(!p?.caught&&mode!=='done')guide(ctx,goalX,goalY,time,index,u);
   if(prompt&&!courier)announce('现在跳！',.16);
   if(running){
-   const hint=race.inRing()?'ring':race.cue(),target=el('controls .run-main');
+   const cue=race.inRing()?'ring':race.cue(),hint=cue==='goal'?'jump':cue,target=el('controls .run-main');
+   const chase='跳起来，追到它！';
+   if(cue==='goal'){
+    if(note.textContent!==chase)announce(chase,Infinity)
+   }else if(note.textContent===chase)announce('');
    if(target.dataset.cue!==hint){
     target.dataset.cue=hint;
     target.innerHTML=hint==='pad'?'不必跳':jumpIcon+(hint==='ring'?'再跳':hint==='again'?'再跳！':hint==='jump'?'起跳！':'跳跃')
    }
   }
-  if(running&&p.x>=race.finish-5.2&&p.x<race.finish-2.23)announce('跳起来，追到它！',.3);
   for(let i=fx.length-1;i>=0;i--){
    const a=fx[i];a.age+=dt;
    if(a.age>a.life){fx.splice(i,1);continue}
@@ -7185,6 +7257,7 @@ function open(options={}){
   }
  }
  function keys(e){
+  if(e.defaultPrevented||e.isComposing||e.altKey||e.ctrlKey||e.metaKey)return;
   if(e.repeat){e.preventDefault();return}
   if(e.key==='Escape'){e.preventDefault();if(mode==='live')pause();else if(mode==='pause')resume();else destroy();request();return}
   if(e.code==='KeyD'&&mode==='live'){e.preventDefault();act('dash');return}
@@ -7201,13 +7274,13 @@ function open(options={}){
  function destroy(){
   if(done)return;window.PawSound?.cut?.();done=true;instance=null;cancelAnimationFrame(raf);ro.disconnect();
   document.removeEventListener('visibilitychange',visibility);box.removeEventListener('keydown',keys);
-  window.removeEventListener('resize',resizeRun);stage?.destroy();trail?.destroy();audio?.close?.().catch(()=>{});
+  window.removeEventListener('resize',resizeRun);window.removeEventListener('blur',pause);stage?.destroy();trail?.destroy();audio?.close?.().catch(()=>{});
   if(box.open)box.close();box.remove();options.onClose?.()
  }
  try{
   box.showModal();trail=window.PawTrails.create();
   stage=window.PawStage.mount(dog,{mode:'run',dogId:options.dogId,accessory:options.accessory||'blue'});
-  soundText();ready();ro.observe(world);window.addEventListener('resize',resizeRun);
+  soundText();ready();ro.observe(world);window.addEventListener('resize',resizeRun);window.addEventListener('blur',pause);
   box.addEventListener('click',onClick);box.addEventListener('pointerdown',down);
   box.addEventListener('keydown',keys);box.addEventListener('cancel',e=>{e.preventDefault();if(mode==='live')pause();else destroy()});
   document.addEventListener('visibilitychange',visibility);
@@ -8826,7 +8899,7 @@ function open(options={}){
   hint('下一站 · '+target.title,'跟着爪印走，或点「带路」。')
  }
  function freeze(mode){
-  overlay=mode;pointer=null;held.clear();cancelAnimationFrame(raf);raf=0;last=0;stage?.setMotion(false);
+  overlay=mode;interruptMovement();held.clear();tapKey=null;cancelAnimationFrame(raf);raf=0;last=0;stage?.setMotion(false);
   host.querySelectorAll('.rm-head,.rm-world,.rm-foot,.rm-race-head,.rm-race-foot').forEach(n=>{n.inert=true});
   cover.hidden=false;cover.scrollTop=0
  }
@@ -8982,10 +9055,11 @@ function open(options={}){
  function size(){
   if(closed)return;
   const r=world.getBoundingClientRect();
-  if(!r.width||!r.height)return;
+  if(!r.width||!r.height){interruptMovement();return}
   const nw=Math.round(r.width),nh=Math.round(r.height);
   const factor=Math.min(2,window.devicePixelRatio||1,Math.sqrt(1550000/(nw*nh)));
   if(w===nw&&h===nh&&ratio===factor)return;
+  interruptMovement();
   w=nw;h=nh;ratio=factor;
   if(race){
    cam=raceView(w,h);fitRace(race,game,cam.field);prints=[];previousPoint=null
@@ -8994,7 +9068,7 @@ function open(options={}){
   foreground.width=canvas.width;foreground.height=canvas.height;
   px=race?clamp(128*cam.scale,80,141):Math.min(h*.54,Math.round(184*cam.scale));
   node.style.width=node.style.height=px+'px';stage?.resize();
-  pointer=null;request()
+  request()
  }
  function paint(dt){
   const s=game.state,dog=s.dog,spot=s.spots[s.found];
@@ -9176,10 +9250,18 @@ function open(options={}){
    pointer.drag=true;game.direct(unproj(cam,p))
   }
  }
+ function interruptMovement(){
+  const active=pointer;pointer=null;
+  if(active&&world.hasPointerCapture?.(active.id))world.releasePointerCapture(active.id);
+  // A quick tap or swipe can leave a destination after pointerup. Preserve
+  // intentional garden activities when the playfield changes or loses focus.
+  const s=game?.state;
+  if(s&&!s.assist&&!s.chasing&&!s.watering){game.direct(null);s.dog.speed=0}
+ }
  function release(e){
   if(!pointer||pointer.id!==e.pointerId)return;
+  if(e.type!=='pointerup'){interruptMovement();return}
   const k=pointer;pointer=null;
-  if(e.type!=='pointerup'){game.direct(null);return}
   if(k.drag){
    // Keep a quick swipe's destination even between two rendered frames.
    game.direct(age-k.at<.24?unproj(cam,locationInWorld(e)):null);return
@@ -9188,10 +9270,11 @@ function open(options={}){
  }
  const directions={ArrowRight:[1,0],ArrowLeft:[-1,0],ArrowUp:[0,-1],ArrowDown:[0,1],KeyA:[-1,0],KeyD:[1,0],KeyW:[0,-1],KeyS:[0,1]};
  let tapKey=null;
+ const shortcut=e=>e.defaultPrevented||e.isComposing||e.ctrlKey||e.altKey||e.metaKey||e.shiftKey;
  function keyUp(e){
   if(!held.delete(e.code)||held.size||overlay)return;
   const tap=tapKey;tapKey=null;
-  if(!tap||tap.key!==e.code||age-tap.at>.23||game.state.search)return;
+  if(!tap||tap.key!==e.code||age-tap.at>.23||game.state.search||shortcut(e))return;
   // A key can be released before the next frame. The short destination lets
   // the dog finish turning and place a paw even on a single quick tap.
   const [x,y]=directions[e.code];
@@ -9205,31 +9288,34 @@ function open(options={}){
   }else if(overlay)thaw();else destroy()
  }
  function keys(e){
+  if(shortcut(e))return;
   if(e.key==='Escape'){
    e.preventDefault();if(!e.repeat)back();return
   }
-  if(race&&e.code==='KeyP'&&!e.repeat&&!e.altKey&&!e.ctrlKey&&!e.metaKey){
+  if(race&&e.code==='KeyP'&&!e.repeat){
    e.preventDefault();if(overlay==='racePaused')thaw();else pauseRace();return
   }
   if(overlay)return;
-  if(!race&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&e.code==='KeyM'){
+  if(!race&&e.code==='KeyM'){
    e.preventDefault();if(!e.repeat)watering();return
   }
-  if(!race&&(Object.hasOwn(directions,e.code)||['KeyB','KeyR','Space'].includes(e.code)&&!e.target.closest('button'))&&!intervene()){e.preventDefault();return}
-  if(!race&&!e.repeat&&!e.altKey&&!e.ctrlKey&&!e.metaKey){
+  if(e.code==='Space'&&e.target.closest('button'))return;
+  if(!race&&!e.repeat){
    if(e.code==='KeyB'){e.preventDefault();if(intervene())chase();return}
    if(e.code==='KeyR'){e.preventDefault();if(intervene())showRoutes();return}
   }
   if(Object.hasOwn(directions,e.code)){
-   e.preventDefault();pointer=null;
+   if(e.repeat&&!held.has(e.code))return;
+   e.preventDefault();if(!race&&!intervene())return;
+   pointer=null;
    if(!held.has(e.code)){
     tapKey=!held.size?{key:e.code,at:age,x:game.state.dog.x,y:game.state.dog.y}:null;
     held.add(e.code)
    }
   }
-  if(e.code==='Space'&&!e.target.closest('button')){e.preventDefault();if(!e.repeat){if(race)dash();else guide()}}
+  if(e.code==='Space'){e.preventDefault();if(!e.repeat){if(race)dash();else if(intervene())guide()}}
  }
- function blur(){held.clear();if(pointer)game.direct(null);pointer=null;if(race)pauseRace()}
+ function blur(){held.clear();tapKey=null;interruptMovement();if(race)pauseRace()}
  function visibility(){
   if(document.hidden){blur();last=0;cancelAnimationFrame(raf);raf=0}
   else if(!overlay){size();request()}
@@ -9530,22 +9616,25 @@ function open(options={}){
   setText(live,text+'，橘子队 '+a.score+' 分，海盐队 '+b.score+' 分。');
   btn('retry').focus({preventScroll:true})
  }
- function finish(){
-  if(!alive||state!=='cheer')return;
-  if(member!==account()){destroy();return}
-  // A party match never writes a personal record or requests rewards.
-  if(duel){finishDuel();return}
-  const won=board.score>=board.goal;
+ function recordSolo(){
+  // Commit the final throw before the celebration can be paused or dismissed.
+  if(duel||board.throws!==rounds.length||!roundId)return;
+  const id=roundId;roundId=null;
   fresh=board.score>best;best=max(best,board.score);
   if(guest&&fresh)try{localStorage.setItem(guestKey,String(best))}catch{}
-  setMode('done');refresh();combo.hidden=true;effect(won?'win':'fail');
-  const result={id:roundId,score:board.score,combo:board.combo,hits:board.hits,perfect:board.perfect,
-    goal:board.goal,won,throws:board.throws,level,best};
+  const result={id,score:board.score,combo:board.combo,hits:board.hits,perfect:board.perfect,
+    goal:board.goal,won:board.score>=board.goal,throws:board.throws,level,best};
   try{
    const details=options.onChallenge?.(result);
    if(typeof details==='string')reward=details;
   }catch{}
-  if(!alive)return;
+ }
+ function finish(){
+  if(!alive||state!=='cheer')return;
+  if(member!==account()){destroy();return}
+  if(duel){finishDuel();return}
+  const won=board.score>=board.goal;
+  setMode('done');refresh();combo.hidden=true;effect(won?'win':'fail');
   const rank=board.hits===7?'全中！飞盘王牌':won?'挑战成功！':'还差 '+(board.goal-board.score)+' 分';
   panel.innerHTML='<div class="fa-result"><h2>'+rank+'</h2><strong>'+board.score+' 分'+(fresh?' · 新纪录':'')+'</strong>'+
    '<p>接住 '+board.hits+' / 7　正中星心 '+board.perfect+'　最高连中 '+board.combo+'</p><p class="fa-reward"></p>'+
@@ -9601,7 +9690,9 @@ function open(options={}){
   note.style.left=clamp(shot.end.x,.32,.68)*100+'%';
   note.style.top=clamp(shot.end.y-.09,.15,.42)*100+'%';
   setText(live,headline+' 当前 '+board.score+' 分。');
-  setMode('cheer');refresh();dots(shot.end,shot.hit,shot.perfect);
+  setMode('cheer');recordSolo();
+  if(!alive)return;
+  refresh();dots(shot.end,shot.hit,shot.perfect);
   effect(!shot.hit?'fail':board.streak>=2?'combo':shot.perfect?'ring':'catch')
  }
  function tick(now){
@@ -10329,10 +10420,28 @@ function ledger(s){
   '<div class="play-daily"><b>今日剩余奖励</b><span>摸头 '+left(s,3)+'/3</span><span>寻宝 '+left(s,4)+'/3</span><span>竞技 '+left(s,2)+'/4</span></div>'+
   '<p class="play-helper">北京时间零点更新。闯关、夺旗、单人飞盘共用竞技奖励，领完还能刷纪录。双人 PK 不消耗奖励。寻宝贴纸每天开放 3 种，陪伴 3 天开齐。</p>'
 }
-function tasks(s){
+// Shortcuts only guide the player. The actual interaction earns the reward.
+function taskStep(s,mode,echo,i){
+ if(s.walk)return ['继续散步',null,['path','scene','collect'][s.walk.step],
+   i===2?'接着走，拾起邮票就完成啦！':'走完这趟散步，或点「提前回家」再来吧。'];
+ if(mode==='disc')return ['回到飞盘',null,'home','想做任务，先点「返回」收起飞盘吧。'];
+ if(echo)return ['回到练习',null,'learn','练完这一轮，或点「退出本轮」再来吧。'];
+ if(i===1)return ['去摸头','home','pet','点一下我，或按「摸摸头」吧！'];
+ if(i===0&&s.food<100)return ['去喂食','menu','feed','今天想吃什么？选一份喂我吧！'];
+ if(s.food<14)return ['先喂食','menu','feed','先吃点狗粮，再出发吧！'];
+ if(s.power<18)return ['先休息','home','rest','体力不够，先打个盹吧！'];
+ return i===0?['先消食','routes','depart','吃饱啦，先散个步消消食吧！']:
+   ['选路线','routes','depart','选条喜欢的小路，带一枚邮票回来吧！'];
+}
+function tasks(s,mode,echo){
  return '<div class="play-between"><h2>今日小任务</h2><b>'+count(s.done)+' / 3</b></div>'+
-  '<div class="play-tasks">'+missions.map(([art,t],i)=>'<div>'+icon(art)+'<b>'+t+'</b>'+
-   (s.done&(1<<i)?'<span class="play-won">'+icon('check')+'已领</span>':money('+2'))+'</div>').join('')+'</div>'+
+  '<div class="play-tasks">'+missions.map(([art,t],i)=>{
+   const title='<div>'+icon(art)+'<b>'+t+'</b>';
+   if(s.done&(1<<i))return title+'<span class="play-won">'+icon('check')+'已领</span></div>';
+   const [label]=taskStep(s,mode,echo,i);
+   return title+money('+2')+btn('quest',label+icon('arrow'),'play-task-go',i,
+     'aria-label="'+label+'，'+t+'，完成得 2 块饼干"')+'</div>';
+  }).join('')+'</div>'+
   '<p class="play-helper">'+(s.done===7?'今日全勤！累计完成 '+s.days+' 天。':'奖励自动入袋，每天北京时间 0 点更新。')+'</p>';
 }
 function album(s,index){
@@ -10733,7 +10842,7 @@ function mount(container,options={}){
    if(mode!=='lesson'&&echo)clearEcho();
    node('track').innerHTML=ledger(s);
    syncDisc();
-   node('quests').innerHTML=tasks(s);
+   node('quests').innerHTML=tasks(s,mode,echo);
    node('album').innerHTML=album(s,focusStamp);
    if(source){
      const target=Array.from(container.querySelectorAll('[data-play]')).find(b=>b.dataset.play===source.play&&b.dataset.pick===source.pick);
@@ -10744,6 +10853,19 @@ function mount(container,options={}){
  function menu(next,msg,source){
    mode=next;draw(source);talk(msg);tone([660]);
  }
+ function guideTask(i){
+   if(!Number.isInteger(i)||!missions[i]||(s.done&(1<<i))||running||roaming)return;
+   const [,next,action,hint]=taskStep(s,mode,echo,i);
+   if(next)menu(next,hint);
+   else talk(hint);
+   const target=game.querySelector('[data-play="'+action+'"]')||game;
+   target.classList.add('play-guided');
+   target.focus({preventScroll:true});
+   // Show the dog above the controls when both fit, and keep the action
+   // clear of the fixed navigation bar on short screens.
+   const fits=game.getBoundingClientRect().height+120<=window.innerHeight;
+   (fits?game:target).scrollIntoView?.({block:fits?'end':'center',behavior:quiet()?'auto':'smooth'});
+ }
  function change(action,val,source){
    if(action==='fetch'&&mode!=='disc')return;
    if(action==='score'){
@@ -10751,6 +10873,7 @@ function mount(container,options={}){
      s.drops++;s.record=Math.max(s.record,num(val,0,1e8));save(s);options.onChange?.(info(s));return;
    }
    switch(action){
+     case 'quest':return guideTask(val);
      case 'learn':
        if(s.walk)return feedback('先走完这趟慢悠悠探险，或提前回家。');
        clearEcho();menu('lesson','今天想学什么？',source);
@@ -10934,7 +11057,8 @@ const dialog=$('#modal'),body=$('#body'),form=$('#request'),localOnly=DEMO||['lo
 const get=(key,fallback)=>{try{return JSON.parse(localStorage.getItem('paw3-'+key))??fallback}catch{return fallback}};
 const set=(key,v)=>{try{localStorage.setItem('paw3-'+key,JSON.stringify(v));return true}catch{return false}};
 let codes=get('tickets',[]),selectedDay='',start=null,duration=30,calendar=null,adminRows=[],filter='pending',draft=null,pending=null,revision=0,toastTimer;
-let sending=false,signDraft=null,adminProof='',adminAccount=null,route='',stage=null,game=null,greetingTimer,gameVisit=0,kennelVersion=-1,searchTerm='',viewId=0;
+let sending=false,checkingSlot=false,signDraft=null,adminProof='',adminAccount=null,route='',stage=null,game=null,greetingTimer,gameVisit=0,kennelVersion=-1,searchTerm='',viewId=0;
+const availableCap=c=>Math.min(maxMinutes(c),Math.max(0,...c.windows.map(([a,b])=>b-a)));
 try{adminProof=sessionStorage.getItem('walk-session')||'';sessionStorage.removeItem('walk-proof');sessionStorage.removeItem('walk-access')}catch{}
 function session(s=''){adminProof=s;try{if(s)sessionStorage.setItem('walk-session',s);else sessionStorage.removeItem('walk-session')}catch{}}
 const bj=t=>new Date(t+28800000).toISOString().slice(0,16).replace('T',' ').replaceAll('-','/');
@@ -10966,9 +11090,35 @@ try{
  const id=new URLSearchParams(location.search).get('dog');
  if(/^dog-(?:[2-9]|[1-9]\d+)$/.test(id))selectedDog=id
 }catch{}
-function dogUrl(suffix=''){
- return (selectedDog==='main'?'':'?dog='+encodeURIComponent(selectedDog))+suffix
+function dogUrl(suffix='',dog=selectedDog){
+ return (dog==='main'?'':'?dog='+encodeURIComponent(dog))+suffix
 }
+// Ask only the selected dog's public availability, including buffers and days off.
+let findWindow='evening';
+function findFreeWalks(){
+ const box=$('#walkFinder'),out=$('#finderResults');
+ if(!box||!out)return;
+ box.hidden=!calendar||syncLost||publicFallback||switching||calendar.config.paused||calendar.config.archived||!latestPack.some(d=>!d.archived);
+ if(box.hidden||!box.open)return;
+ const matches={
+  early:(d,s)=>s.end<=540,lunch:(d,s)=>s.start>=720&&s.end<=840,
+  evening:(d,s)=>s.start>=1080,weekend:d=>['六','日'].includes(weekday(d))
+ };
+ const accept=matches[findWindow],choices=[];
+ for(const d of calendar.days){
+  const free=options(d).filter(s=>!s.state&&accept(d,s));
+  if(free.length)choices.push([d,free]);
+  if(choices.length===3)break
+ }
+ const info='<p>'+html(packName(calendar.config))+' · 每次 '+duration+' 分钟 · '+(choices.length?'最多列出 3 天，每天首个空档':'两周内没有匹配的空档')+'</p>';
+ const links=choices.map(([d,free])=>{
+  const s=free[0];
+  return btn('findTime','<b>'+(d===calendar.days[0]?'今天':d===calendar.days[1]?'明天':pretty(d))+' 周'+weekday(d)+'</b><span>'+fmt(s.start)+'–'+fmt(s.end)+'</span>'+icon('right'),[selectedDog,d,s.start,duration].join('|'),'finder-pick')
+ }).join('');
+ const content=info+links+(choices.length?'':duration>30?btn('duration','改为 30 分钟','30','link'):'<p>试试另一个时间段或换一只狗狗。</p>');
+ if(out.innerHTML!==content)out.innerHTML=content
+}
+$('#walkFinder')?.addEventListener?.('toggle',findFreeWalks);
 const sticker=i=>'<span class="paw-sticker ps-'+i+'" aria-hidden="true"></span>';
 function dogPortrait(d){
  const i=({main:0,'dog-2':1,'dog-3':2,'dog-4':9})[d.id||d.dogId];
@@ -11092,7 +11242,7 @@ function paintTimetable(){
  const content='<div class="board-top"><span>'+icon('cal')+(today?'今天':pretty(selectedDay))+' · 预约看板</span>'+
    (compare?'<button type="button" class="link" aria-expanded="'+compareWalks+'" data-do="compareWalks">'+(compareWalks?'收起对比':'对比全部狗狗')+'</button>':'')+'</div>'+
    row(selected)+(compare&&compareWalks?'<div class="board-others">'+dogs.filter(d=>d!==selected).map(d=>row(d,true)).join('')+'</div>':'')+
-   '<p>'+icon('lock')+(syncLost?'同步中断，以下次刷新为准。':'按人去重，含待确认。取消、拒绝、过期和已结束的不计。')+'</p>';
+   '<p>'+icon('lock')+(syncLost?'同步中断，以下次刷新为准。':'按人去重，含待确认。取消、拒绝、过期和已结束的不计。提前送回后，原时段仍保留到约定结束。')+'</p>';
  if(board.innerHTML!==content)board.innerHTML=content
 }
 
@@ -11128,7 +11278,7 @@ async function continuePortal(){
 }
 function officeGate(){
  if(!CLOUD||DEMO)return '';
- return '<section class="hub-gate"><span class="hub-gate-art">'+sticker(8)+'</span><div><b>受邀管理员</b><p>'+(member?'当前账号 · '+html(member.username):'使用已授权的个人账号上架狗狗、管理预约。')+'</p>'+(member?btn('member','管理个人账号','','link'):'')+'</div>'+btn('operator',member?'进入后台':'登录进入','','linebtn')+'</section>'
+ return '<section class="hub-gate"><span class="hub-gate-art">'+sticker(8)+'</span><div><b>受邀管理员</b><p>'+(member?'当前账号 · '+html(member.username)+'<br>获授权后可管理狗狗和预约。只有站长能增删管理员。':'使用已授权的个人账号上架狗狗、管理预约。')+'</p>'+(member?btn('member','管理个人账号','','link'):'')+'</div>'+btn('operator',member?'验证权限并进入':'登录进入','','linebtn')+'</section>'
 }
 function staffLinks(){
  return btn('parent',icon('house')+'狗主人中心'+icon('right'),'','linebtn')+btn('admin',icon('shield')+'管理后台'+icon('right'),'','linebtn')
@@ -11474,7 +11624,12 @@ const memberPanel=(()=>{
   const issued=result.token,active=++generation,stored=retain(issued,keep);
   // Show a new rescue code immediately. It exists only in this modal, never in
   // browser storage, an input value, a URL, data-* attributes or a game save.
-  if(result.rescue)recovery(result.rescue);else if(dialog.open&&f===$('#memberAuthForm')){if(returnAfterAuth)continuePortal().catch(showError);else home()}else toast('登录成功。');
+  if(result.rescue)recovery(result.rescue);
+  else if(dialog.open&&f===$('#memberAuthForm')){if(returnAfterAuth)continuePortal().catch(showError);else home()}
+  else if(dialog.open&&$('#mineCards')){
+   // A guest list opened while login was in flight belongs to the old session.
+   home();mine().catch(showError)
+  }else toast('登录成功。');
   if(!stored)toast('浏览器未允许保存登录状态，刷新页面后需要重新登录。');
   else if(keep&&!remembered)toast('未能记住此设备，仅在当前标签页保持登录。');
   await bind(issued,active)
@@ -11489,9 +11644,10 @@ const memberPanel=(()=>{
    try{await Promise.race([cloud.sync(),new Promise(resolve=>setTimeout(resolve,1200))])}catch{}
   }
   if(epoch!==generation)return;
+  const unsynced=cloud&&syncText&&!/已同步|已合并/.test(syncText);
   clearSession();
   const after=generation;
-  toast('已退出登录，已切换到游客。');
+  toast(unsynced?'已退出。游戏进度尚未确认同步，请在本机重新登录核对。':'已退出登录，已切换到游客。');
   try{await api('memberLogout',{},undefined,issued)}
   catch(e){
    if(e?.status!==401&&generation===after)toast('已在本机退出。网络异常，服务器暂未确认退出。')
@@ -11584,7 +11740,10 @@ function adopt(data){
  calendar={now,days,config,busy,owner,loginMode,schedule:Array.isArray(data.schedule)?data.schedule:null,received:Date.now()};
  if(data.rows)adminRows=data.rows;
  if(data.adminAccount)adminAccount=data.adminAccount;
- if(duration>maxMinutes(config))duration=30;
+ if(duration>availableCap(config)){
+  if(start!==null)$('#warning').textContent='可约时长已调整，请重新选择时间。';
+  duration=30;start=null;period=-1
+ }
  if(!days.includes(selectedDay)){selectedDay=days.find(d=>options(d).some(x=>!x.state))||days[0];start=null}
  revision++;paint();stage?.setDog?.(selectedDog);if(route==='kennel'&&kennelVersion!==config.version)showKennel();
 }
@@ -11602,7 +11761,8 @@ async function refresh(quiet=false){
 }
 function paint(){
  const {config:c,days}=calendar;
- paintPack();showBind();paintTimetable();
+ const focus=document.activeElement,focusAction=focus?.dataset?.do;
+ paintPack();showBind();paintTimetable();findFreeWalks();
  const hasDogs=latestPack.some(d=>!d.archived);
  const emptyNotice=$('#rosterNote');
  if(emptyNotice){
@@ -11622,7 +11782,7 @@ function paint(){
   const full=!options(d).some(s=>!s.state);
   return '<button data-do="day" data-v="'+d+'" class="day '+(full?'full':'')+'" aria-label="'+date(d)+(full?'，暂无空位':'')+'" aria-pressed="'+(d===selectedDay)+'"><span>'+(d===days[0]?'今天':d===days[1]?'明天':'周'+weekday(d))+'</span><b>'+(d.slice(8)==='01'?Number(d.slice(5,7))+'/1':Number(d.slice(8)))+'</b><i></i></button>'
  }).join('');
- $('#duration').innerHTML=durations.filter(n=>n<=maxMinutes(c)).map(t=>'<button data-do="duration" data-v="'+t+'" aria-pressed="'+(t===duration)+'">'+(t===120?'2 小时':t+' 分钟')+'</button>').join('');
+ $('#duration').innerHTML=durations.filter(n=>n<=availableCap(c)).map(t=>'<button data-do="duration" data-v="'+t+'" aria-pressed="'+(t===duration)+'">'+(t===120?'2 小时':t+' 分钟')+'</button>').join('');
  const slots=options(),available=slots.filter(x=>!x.state);
  if(start!==null&&!available.some(x=>x.start===start)){
    start=null;$('#warning').textContent='刚才的时段已不可约，请重新选择。'
@@ -11638,7 +11798,11 @@ function paint(){
  }
  if(!hasDogs||publicFallback)msg='<div class="empty">'+(hasDogs?'请先点上方头像，重新选择一只狗狗。':'暂无开放的狗狗。已有安排请查看「我的预约」。')+'</div>';
  $('#slots').innerHTML=msg;
- $('#timehelp').innerHTML=icon('info')+'每人每天限约一次 · 最长 '+maxMinutes(c)+' 分钟'+(c.rest?' · 间隔 '+c.rest+' 分钟':'');
+ $('#timehelp').innerHTML=icon('info')+'每人每天限约一次 · 最长 '+availableCap(c)+' 分钟'+(c.rest?' · 间隔 '+c.rest+' 分钟':'');
+ if(focus&&!focus.isConnected&&['day','slot','period','duration','findTime','nextTime','compareDog','compareWalks'].includes(focusAction)){
+  const next=$$('[data-do="'+focusAction+'"]').find(e=>e.dataset.v===focus.dataset.v&&!e.disabled);
+  (next||$('#book h2'))?.focus?.({preventScroll:true})
+ }
  $('#chosen').innerHTML='<span>'+html(c.dog||'小狗')+' · '+date(selectedDay)+'</span><strong>'+(start===null?'请选择时段':label(start,start+duration))+'</strong>';
  const promo=c.promo?'我愿意收到「'+c.promo+'」的相关消息（选填，不影响预约）':'';
  if($('#promo').textContent!==promo)form.elements.optIn.checked=false;
@@ -11665,18 +11829,18 @@ function paintBooking(available){
  }
  if(summary){
   summary.hidden=!valid;
-  const picture=dogPortrait({id:selectedDog})||icon('paw');
+  const picture=c.photo?packPortrait({...c,id:selectedDog},0,'walkSummary'):dogPortrait({id:selectedDog})||icon('paw');
   summary.innerHTML=valid?'<span class="walkFace">'+picture+'</span><span><b>'+html(c.dog||'校园小狗')+' · '+duration+' 分钟</b><small>'+html(c.area||'具体交接点在确认后私聊')+'</small></span>'+btn('editTime','改时间','','link'):''
  }
- submit.disabled=!valid||sending;
- const text=sending?'正在提交…':syncLost?'等待重新同步':empty?'请先选择狗狗':c.paused?'暂时休息中':!available.length?'请换个日期或时长':start===null?'请先选择时段':'看须知，去签约';
+ submit.disabled=!valid||sending||checkingSlot;
+ const text=checkingSlot?'正在核对时段…':sending?'正在提交…':syncLost?'等待重新同步':empty?'请先选择狗狗':c.paused?'暂时休息中':!available.length?'请换个日期或时长':start===null?'请先选择时段':'看须知，去签约';
  submit.innerHTML=text+(valid?icon('arrow'):'')
 }
 const status=x=>x.backAt?'returned':x.outAt?'out':active(x)&&stamp(x.day,x.status==='pending'?x.start:x.end)<=clock()?'past':x.status;
 const blocked=x=>status(x)==='yes'&&(x.handoffBlocked||x.parentReply?.reply==='no');
 const badge=x=>blocked(x)?'<span class="status stalled">需协调</span>':'<span class="status '+status(x)+'">'+({returned:'已送回',out:'散步中',pending:'待确认',yes:'已确认',no:'未通过',cancel:'已取消',past:x.status==='yes'?'已结束':'已过期'})[status(x)]+'</span>';
 const btn=(a,t,v='',c='linebtn')=>'<button type="button" class="'+c+'" data-do="'+a+'" data-v="'+html(v)+'">'+t+'</button>';
-const ticketTop=x=>'<div class="tickethead"><h3>'+html(x.dog||x.signature?.dog||'校园小狗')+' · '+date(x.day)+'</h3>'+badge(x)+'</div><time>'+label(x.start,x.end)+'</time>';
+const ticketTop=x=>'<div class="tickethead"><h3>'+html(x.dog||x.signature?.dog||'校园小狗')+' · '+date(x.day)+'</h3>'+badge(x)+'</div><time>'+label(x.start,x.end)+' <small>北京时间</small></time>';
 function ticket(x){
  const stage=status(x),future=active(x)&&!x.outAt&&stamp(x.day,x.start)>clock();
  const needsDog=x.dogId==='unassigned'&&future;
@@ -11708,23 +11872,58 @@ async function mine(){
 }
 function calendarFile(t){
  const time=m=>new Date(stamp(t.day,m)).toISOString().replace(/[-:]/g,'').split('.')[0]+'Z';
- const data=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Paw Campus//Walk//ZH','BEGIN:VEVENT','UID:walk-'+t.day+'-'+t.start+'@campus-dog-walk','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').split('.')[0]+'Z','DTSTART:'+time(t.start),'DTEND:'+time(t.end),'SUMMARY:陪小狗散步','DESCRIPTION:请与主人确认交接地点，出发前查看我的预约。','BEGIN:VALARM','TRIGGER:-PT15M','ACTION:DISPLAY','DESCRIPTION:准备去遛狗','END:VALARM','END:VEVENT','END:VCALENDAR',''].join('\r\n');
+ const dog=/^dog-\d+$/.test(t.dogId)?t.dogId:'main';
+ const name=String(t.dog||'小狗').replace(/[\r\n]/g,' ').replace(/[\\,;]/g,'\\$&');
+ const data=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Paw Campus//Walk//ZH','BEGIN:VEVENT','UID:walk-'+dog+'-'+t.day+'-'+t.start+'@campus-dog-walk','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').split('.')[0]+'Z','DTSTART:'+time(t.start),'DTEND:'+time(t.end),'SUMMARY:陪'+name+'散步','DESCRIPTION:请与主人确认交接地点，出发前查看我的预约。','BEGIN:VALARM','TRIGGER:-PT15M','ACTION:DISPLAY','DESCRIPTION:准备去遛狗','END:VALARM','END:VEVENT','END:VCALENDAR',''].join('\r\n');
  const href=URL.createObjectURL(new Blob([data],{type:'text/calendar;charset=utf-8'}));
  const a=document.createElement('a');a.href=href;a.download='walk-'+t.day+'.ics';body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(href),30000)
 }
-form.addEventListener('submit',e=>{
- e.preventDefault();if(!calendar||sending||switching)return;
+form.addEventListener('submit',async e=>{
+ e.preventDefault();if(!calendar||sending||switching||checkingSlot)return;
  const warn=$('#warning');
  if(publicFallback||calendar.config.paused||syncLost){warn.textContent='请先核对狗狗和最新开放时间。';chooseTime();return}
  if(start===null){warn.textContent='请先点选一个空闲时段。';$('#duration').scrollIntoView({block:'center',behavior:'smooth'});return}
  const p={dogId:selectedDog,day:selectedDay,start,end:start+duration,name:form.elements.name.value.trim(),contact:form.elements.contact.value.trim(),optIn:form.elements.optIn.checked,version:calendar.config.version};
  if(!p.name){warn.textContent='请填写昵称。';form.elements.name.focus();return}
  if(!contactValid(p.contact)){warn.textContent='请填 11 位手机号，或以字母开头的微信号（5 至 32 位）。';form.elements.contact.focus();return}
- warn.textContent='';signDraft={p,ink:[],method:'typed',checks:new Set(),config:{...calendar.config}};rules(true)
+ // Validate against a fresh public projection before asking for a signature.
+ // The only reservation is still the atomic apply on the server.
+ const epoch=viewId,seq=switchId,identity=member?.id,hash=location.hash;
+ const stillHere=()=>epoch===viewId&&seq===switchId&&p.dogId===selectedDog&&hash===location.hash&&identity===member?.id&&!dialog.open&&selectedDay===p.day&&start===p.start&&duration===p.end-p.start;
+ warn.textContent='';checkingSlot=true;$('#submit').disabled=true;$('#submit').textContent='正在核对时段…';
+ try{
+  const data=await api('calendar',{dogId:p.dogId});
+  if(!stillHere())return;
+  if(data.dogId!==p.dogId||data.unlisted){publicFallback=true;start=null;adoptDog(data);warn.textContent='这只狗狗刚刚下架了，请重新选择。';return}
+  if(data.config.version!==p.version||data.config.paused||duration>availableCap(data.config)||!data.days.includes(p.day)||
+    !ranges(data.config,p.day,duration,data.busy,data.now).some(x=>x.start===p.start&&!x.state)){
+   start=null;period=-1;adopt(data);
+   warn.textContent=data.config.version!==p.version?'资料或排班刚刚更新，请核对后重新选择时段。':'这个时段已不可约，请选其他时间。';
+   toast(warn.textContent);return
+  }
+  adopt(data);
+  if(start!==p.start||p.name!==form.elements.name.value.trim()||p.contact!==form.elements.contact.value.trim()||p.optIn!==form.elements.optIn.checked){
+   warn.textContent='散步卡内容有变化，请核对后重试。';return
+  }
+  signDraft={p,ink:[],method:'typed',checks:new Set(),config:{...calendar.config}};rules(true)
+ }catch(err){
+  if(stillHere()){warn.textContent=err.message||'暂时无法核对排班，请稍后重试。';if(!err.status)syncLost=true}
+ }finally{checkingSlot=false;if(calendar)paint()}
 });
 async function sendApplication(signature){
  if(!signDraft||sending)return;
- if(signDraft.legacy){const {code,version,dogId}=signDraft.p;await api('sign',{code,version,dogId,signature,accept:true});signDraft=null;await mine();toast('已补签本次协议。');return}
+ if(signDraft.legacy){
+  const current=signDraft,k=viewId,{code,version,dogId}=current.p;
+  sending=true;
+  try{
+   await api('sign',{code,version,dogId,signature,accept:true});
+   if(k!==viewId||current!==signDraft)return;
+   signDraft=null;
+   try{await mine();toast('已补签本次协议。')}
+   catch{if(k===viewId)modal('协议已补签','<p class="info">记录已保存，列表暂时未更新。不需要重复签名。</p>'+btn('mine','刷新我的预约','','primary'))}
+  }finally{sending=false;if(calendar)paint()}
+  return
+ }
  const p={...signDraft.p,signature,accept:true},serial=JSON.stringify(p);
  if(pending?.serial!==serial)pending={serial,code:token()};
  const code=pending.code;
@@ -11846,7 +12045,7 @@ function receipt(t,r,adminView=false){
 function setupInk(){
  const pad=$('#ink'),ctx=pad.getContext('2d');
  const ink=signDraft.ink;
- let pointer=null,stroke=null;
+ let pointer=null,stroke=null,captured=false;
  function draw(){
    ctx.clearRect(0,0,1000,320);ctx.strokeStyle='#253460';ctx.lineWidth=7;ctx.lineJoin=ctx.lineCap='round';
    for(const row of [...ink,stroke].filter(Boolean)){
@@ -11854,22 +12053,44 @@ function setupInk(){
    }
  }
  function mark(e){
-  const b=pad.getBoundingClientRect(),x=Math.max(0,Math.min(1000,Math.round((e.clientX-b.left)*1000/b.width))),y=Math.max(0,Math.min(320,Math.round((e.clientY-b.top)*320/b.height)));
+  const b=pad.getBoundingClientRect();
+  if(!b.width||!b.height)return resetStroke();
+  const x=Math.max(0,Math.min(1000,Math.round((e.clientX-b.left)*1000/b.width))),y=Math.max(0,Math.min(320,Math.round((e.clientY-b.top)*320/b.height)));
   if(stroke.length&&Math.hypot(x-stroke.at(-2),y-stroke.at(-1))<4)return;
   stroke.push(x,y);draw()
  }
- pad.onpointerdown=e=>{if(pointer!==null||e.button>0)return;e.preventDefault();if(ink.length>=40){toast('笔画较多，可清空重写或使用键入签名。');return}pointer=e.pointerId;pad.setPointerCapture(pointer);stroke=[];mark(e)};
+ function resetStroke(){
+  if(pointer===null)return;
+  const id=pointer;
+  pointer=null;stroke=null;captured=false;
+  try{pad.releasePointerCapture?.(id)}catch{/* The pointer may already be gone. */}
+  draw()
+ }
+ pad.onpointerdown=e=>{
+  if(pointer!==null||e.button>0)return;
+  e.preventDefault();
+  if(ink.length>=40){toast('笔画较多，可清空重写或使用键入签名。');return}
+  pointer=e.pointerId;stroke=[];
+  try{pad.setPointerCapture(pointer);captured=pad.hasPointerCapture?.(pointer)??true}catch{captured=false}
+  mark(e)
+ };
  pad.onpointermove=e=>{if(e.pointerId===pointer&&stroke.length<5000)mark(e)};
- pad.onlostpointercapture=pad.onpointerup=e=>{
+ pad.onpointercancel=pad.onlostpointercapture=e=>{if(e.pointerId===pointer)resetStroke()};
+ pad.onpointerleave=e=>{if(!captured&&e.pointerId===pointer)resetStroke()};
+ pad.onpointerup=e=>{
   if(e.pointerId!==pointer)return;
-  if(stroke.length>=4)ink.push(stroke);stroke=null;pointer=null;
+  if(pad.isConnected===false||signDraft?.ink!==ink)return resetStroke();
+  if(stroke.length>=4)ink.push(stroke);
   while(ink.reduce((n,row)=>n+row.length,0)>960){
    const row=ink.reduce((a,b)=>a.length>b.length?a:b);
    for(let i=row.length-4;i>0;i-=4)row.splice(i,2)
   }
-  draw()
+  resetStroke()
  };
- $('#clearInk').onclick=()=>{ink.length=0;draw()};$('#undoInk').onclick=()=>{ink.pop();draw()};draw()
+ $('#signing')?.addEventListener?.('change',e=>{if(e.target.name==='method')resetStroke()});
+ $('#clearInk').onclick=()=>{ink.length=0;if(pointer!==null)resetStroke();else draw()};
+ $('#undoInk').onclick=()=>{if(pointer!==null)return resetStroke();ink.pop();draw()};
+ draw()
 }
 function signPage(){
  const d=signDraft;if(!d||briefCount()!==3)return;
@@ -11976,8 +12197,9 @@ function paintPack(){
  if(pals){
   const current=dogs.find(d=>d.id===playDog)||dogs.find(d=>d.id===selectedDog)||dogs[0];
   if(current){playDog=current.id;game?.setName?.(current.dog,current.id)}
-  const htmlList=dogs.length>1?'<nav aria-label="选择游戏搭档" class="buddy-list"><b>和谁玩</b>'+dogs.map((d,i)=>
-   '<button type="button" data-do="playDog" data-v="'+html(d.id)+'" aria-pressed="'+(playDog===d.id)+'"><span class="buddy-face">'+packPortrait(d,i,'play')+'</span><strong>'+html(packName(d))+'</strong></button>').join('')+'</nav>':'';
+  const book=current?btn('buddyBook',icon(current.paused?'house':'cal')+'<span>'+(current.paused?'看':'约')+html(packName(current))+(current.paused?'的小窝':'散步')+'</span>'+icon('right'),current.id,'buddy-book'):'';
+  const htmlList=book+(dogs.length>1?'<nav aria-label="选择游戏搭档" class="buddy-list"><b>和谁玩</b>'+dogs.map((d,i)=>
+   '<button type="button" data-do="playDog" data-v="'+html(d.id)+'" aria-pressed="'+(playDog===d.id)+'"><span class="buddy-face">'+packPortrait(d,i,'play')+'</span><strong>'+html(packName(d))+'</strong></button>').join('')+'</nav>':'');
   if(packRendered.get(pals)!==htmlList){
    const restore=pals.contains?.(document.activeElement);
    redrawCompanions(pals,htmlList,'.buddy-list',true,restore)
@@ -12019,6 +12241,7 @@ async function admin(openAccount=false){
  if(CLOUD&&openAccount)accountPage();else dashboard()
 }
 let packFilter='',packEditing='',packDirty=false;
+const hasDogDirectory=()=>CLOUD&&!DEMO;
 function canLeaveOffice(action){
  if(!dialog.open)return true;
  if($('#body form')?.dataset?.publishing==='true'){toast('正在保存，请稍等。');return false}
@@ -12055,7 +12278,7 @@ function packDesk(tab){
   (!editing&&unassigned?'<option value="unassigned" '+(id==='unassigned'?'selected':'')+'>待核对狗狗</option>':'')+
   list.map(item=>'<option value="'+html(item.id)+'" '+(item.id===id?'selected':'')+'>'+html(packName(item))+(item.archived?' · 已下架':item.paused?' · 暂停预约':'')+'</option>').join('')+'</select>';
  const label=btn('addDog','<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 10h14M10 3v14"/></svg>添加狗狗',tab,'pack-add');
- const prompt=d?.archived?'已下架。可在「狗狗与主人」恢复展示。':d?.paused?'当前仅展示，学生还不能预约。':'已开放预约，学生可申请空闲时段。';
+ const prompt=d?.archived?(hasDogDirectory()?'已下架。可在「狗狗与主人」恢复展示。':'已下架，学生不可见。'):d?.paused?'当前仅展示，学生还不能预约。':'已开放预约，学生可申请空闲时段。';
  return '<section class="pack-desk"><div class="pack-picture tone-'+(d?i%4:3)+'">'+avatar+'</div><div class="pack-desk-text">'+
   '<div class="pack-desk-top"><span>'+title+'</span>'+label+'</div>'+selector+
   (editing?'<span class="pack-admin-caption">'+prompt+'</span>':'')+'</div></section>'+(editing&&d?packHandoffTip(d):'')
@@ -12086,8 +12309,10 @@ function visibilityPicker(c){
  [['open','开放预约','可查看，也可申请时段','ticket'],['paused','仅展示','能看到，暂不能预约','moon']].map(([val,title,desc,art])=>
   '<label><input type="radio" name="visibility" value="'+val+'" required '+(c&&(c.paused?'paused':'open')===val?'checked':'')+'><span>'+icon(art)+'<b>'+title+'</b><small>'+desc+'</small></span></label>').join('')+'</fieldset>'
 }
-function hoursText(c){
- return c.windows.map(([a,b])=>fmt(a)+'–'+fmt(b)).join('、')+' · 最长 '+maxMinutes(c)+' 分钟'+(c.daysOff.length?' · 休 '+c.daysOff.length+' 天':'')
+const deskWindows=windows=>windows.slice().sort((a,b)=>a[0]-b[0]);
+const deskLimit=(windows,cap)=>Math.min(cap,Math.max(0,...windows.map(([a,b])=>b-a)));
+function hoursText(c,cap=maxMinutes(c)){
+ return deskWindows(c.windows).map(([a,b])=>fmt(a)+'–'+fmt(b)).join('、')+' · 单次最长 '+deskLimit(c.windows,cap)+' 分钟'+(c.daysOff.length?' · 休 '+c.daysOff.length+' 天':'')
 }
 function refreshPublish(f){
  if(!f?.elements?.visibility)return;
@@ -12096,19 +12321,19 @@ function refreshPublish(f){
  if(f.dataset.recheck){save.textContent='核对狗狗名单';return}
  save.textContent=add?(open?'上架并开放预约':v==='paused'?'上架，仅展示':'确认上架'):open?(draft.paused?'保存并开放预约':'保存设置'):(draft.paused?'保存，保持仅展示':'保存并暂停预约');
  const summary=f.querySelector('#pubHours'),tip=f.querySelector('#pubGuidance');
- if(summary)summary.textContent=windowPlan(draft.windows).error||hoursText({...draft,long:true,maxMinutes:+f.elements.cap.value});
- if(tip&&v)tip.textContent=!open?'小窝会显示「暂停预约」。稍后可在「狗狗与主人」开放。':
-  calendar.days.every(day=>draft.daysOff.includes(day))?'未来 14 天均为休息日。请先调整休息日，否则暂无可约时段。':'开放后即可收到申请，请先与主人确认时间和交接方式。';
+ if(summary)summary.textContent=windowPlan(draft.windows).error||hoursText(draft,+f.elements.cap.value);
+ if(tip&&v)tip.textContent=!open?(add?'小窝会显示「暂停预约」。稍后可在「时段」里开放预约。':'保存后暂停新申请，已有预约不会自动取消。'):
+  calendar.days.every(day=>draft.daysOff.includes(day))?'这 14 天都休息，新日期会按排班开放。要持续暂停，请选择「仅展示」。':'开放后即可收到申请，请先与主人确认时间和交接方式。';
 }
 function publishReceipt(c,id,notice){
  const state=c.archived?'archived':c.paused?'paused':'open';
  const label=c.archived?'已下架':c.paused?'已上架，仅展示':'已开放预约';
- const detail=c.archived?'学生看不到这只狗狗。':c.paused?'学生看到「暂停预约」，还不能申请。':(calendar.days.every(day=>c.daysOff.includes(day))?'未来 14 天均为休息日。':'学生可以申请空闲时段。');
- const managed=CLOUD&&!DEMO;
+ const detail=c.archived?'学生看不到这只狗狗。':c.paused?'学生看到「暂停预约」，已有预约不受影响。':(calendar.days.every(day=>c.daysOff.includes(day))?'未来 14 天均为休息日。':'学生可以申请空闲时段。');
+ const managed=hasDogDirectory();
  return '<section id="publishReceipt" data-state="'+state+'" data-ver="'+html(c.version)+'"><div class="pub-result" role="status"><span>'+icon(c.paused?'moon':'paw')+'</span><div><strong>'+html(packName(c))+' · <span>'+label+'</span></strong>'+
   '<p>'+detail+'</p>'+(c.archived?'':'<p>'+html(hoursText(c))+'</p>')+'</div></div>'+
   (notice?'<p class="pub-warning">'+html(notice)+'</p>':'')+
-  '<div class="pub-tools">'+(c.archived?btn('registry','查看已下架档案',id,'linebtn'):
+  '<div class="pub-tools">'+(c.archived?(managed?btn('registry','查看已下架档案',id,'linebtn'):''):
   (managed&&c.paused?btn('rgOpen','开放预约',id,'linebtn'):'')+btn('settings','调整时段','',c.paused?'link':'linebtn')+btn('profile','编辑档案','','link'))+
   (managed&&!CLOUD.localPreview&&!c.archived?btn('rgLink','复制主人认领链接',id,'link'):'')+
   (CLOUD&&!CLOUD.localPreview&&!DEMO&&!c.archived?btn('copy',c.paused?'复制小窝链接':'复制预约链接',location.origin+location.pathname+dogUrl(c.paused?'#kennel':'#home'),'link'):'')+'</div></section>'
@@ -12204,18 +12429,29 @@ function acceptDeskUpdate(r,first=false){
  dashboard();
  if(first)return;
  dialog.scrollTop=pos;
- if(id==='filterPackDog'||id==='search'){
+ if(id==='filterPackDog'||id==='search'||id==='agendaSelect'){
   const next=$('#'+id);next?.focus?.({preventScroll:true});
   if(range)next?.setSelectionRange?.(...range)
  }
 }
 const handoffDue=x=>status(x)==='out'||status(x)==='yes'&&x.day===calendar.days[0]&&!needsContact(x);
-const matches=(x,k)=>packMatches(x)&&(k==='all'||status(x)===k||k==='handoff'&&handoffDue(x)||k==='leads'&&x.promo||k==='today'&&x.day===calendar.days[0]&&['pending','yes','out','returned'].includes(status(x))||k==='coordinate'&&needsContact(x));
+let agendaDay='';
+const scheduled=(x,day)=>x.day===day&&['pending','yes','out','returned'].includes(status(x));
+const matches=(x,k)=>packMatches(x)&&(k==='all'||status(x)===k||k==='handoff'&&handoffDue(x)||k==='leads'&&x.promo||k==='today'&&scheduled(x,calendar.days[0])||k==='agenda'&&scheduled(x,agendaDay)||k==='coordinate'&&needsContact(x));
+function agendaSelector(){
+ const days=calendar.days;
+ const counts=new Map();
+ for(const row of adminRows)if(packMatches(row)&&scheduled(row,row.day))counts.set(row.day,(counts.get(row.day)||0)+1);
+ const current=filter==='agenda'?agendaDay:'';
+ return '<div class="agenda-row"><label for="agendaSelect">'+icon('cal')+' 按日排班</label><select id="agendaSelect" aria-label="按日期查看散步排班">'+
+  '<option value="">选择日期 · 未来 14 天</option>'+days.map((day,i)=>'<option value="'+day+'" '+(current===day?'selected':'')+'>'+(i===0?'今天 · ':i===1?'明天 · ':'')+date(day)+' · '+(counts.get(day)||0)+' 单</option>').join('')+'</select></div>'+
+  (current?'<p class="help agenda-tip">按出发时间排列，含待确认、已确认、散步中和已送回。'+btn('filter','清除日期','all','link')+'</p>':'')
+}
 function renderOrders(){
  const kw=searchTerm.trim().toLowerCase();
  const rows=adminRows.filter(x=>matches(x,filter)&&(!kw||[packRowDog(x),x.name,x.contact,x.parent?.name,x.parent?.phone,x.parent?.wechat,x.day,date(x.day),fmt(x.start),fmt(x.end)].some(t=>t?.toLowerCase().includes(kw))));
  const open=x=>['out','yes','pending'].includes(status(x));
- rows.sort((a,b)=>Number(open(b))-Number(open(a))||(stamp(a.day,a.start)-stamp(b.day,b.start))*(open(a)?1:-1));
+ rows.sort((a,b)=>filter==='agenda'?a.start-b.start:Number(open(b))-Number(open(a))||(stamp(a.day,a.start)-stamp(b.day,b.start))*(open(a)?1:-1));
  const msg=kw?'当前筛选中没有匹配项':({pending:'暂时没有待确认的预约',handoff:'今天没有待接或待送回的狗狗',out:'现在没有狗狗在外散步',today:'今天暂无散步安排',yes:'还没有待交接的预约',coordinate:'需要协调的预约已处理完',leads:'暂时没有同学选择接收消息'})[filter]||'这里暂时没有记录';
  const next=filter==='pending'&&['coordinate','handoff'].find(k=>adminRows.some(x=>matches(x,k)));
  const more=kw?btn('filter','清除搜索',filter):next?btn('filter',next==='coordinate'?'去协调异常预约':'去查看交接待办',next,'primary'):filter!=='all'&&filter!=='leads'&&adminRows.some(packMatches)?btn('filter','查看全部预约','all'):packFilter&&filter!=='leads'?btn('backOffice','查看所有狗狗的待确认申请'):'';
@@ -12224,6 +12460,7 @@ function renderOrders(){
  deskPhase=deskClock()
 }
 function dashboard(receipt=''){
+ if(filter==='agenda'&&!calendar.days.includes(agendaDay))filter='today';
  const tabs=[['pending','待确认'],['handoff','交接待办'],['today','今天'],['yes','已确认'],['out','散步中'],['all','全部'],['coordinate','需协调'],['leads','愿意了解']];
  let top='<div class="desk-user"><span>'+icon('shield')+html(adminAccount?.username||(staffMode?'运营管理员':'站长'))+'</span>'+logOutButton()+'</div>'+officeStrip()+adminTop(0)+(CLOUD&&!staffMode&&!adminAccount?.username?'<div class="info">设置你的用户名和密码，下次可直接登录。 '+btn('account','去设置','','link')+'</div>':'')+
  '<div class="pills desk-filters" role="group" aria-label="筛选预约状态">'+tabs.map(([k,t])=>{
@@ -12231,6 +12468,7 @@ function dashboard(receipt=''){
   if(k!==filter&&(k==='coordinate'&&!n||k==='leads'&&!calendar.config.promo&&!adminRows.some(x=>x.promo)))return '';
   return '<button type="button" class="'+(k===filter?'on':'')+'" data-do="filter" data-v="'+k+'" aria-pressed="'+(k===filter)+'">'+t+' '+n+'</button>'
  }).join('')+'</div>';
+ top+=agendaSelector();
  if(receipt)top=receipt+top;
  if(filter==='leads')top+='<p class="info">仅显示主动勾选的同学，请按对方同意的内容联系。</p>';
  if(filter==='handoff')top+='<p class="info">这里列出今天待接的狗狗和所有尚未送回的狗狗。请在见面后登记接送。'+(adminRows.some(x=>matches(x,'coordinate'))?'有异常的预约请看「需协调」。':'')+'</p>';
@@ -12272,11 +12510,12 @@ function windowPlan(windows){
 }
 function checkWindows(){
  const plan=windowPlan(draft.windows),b=$('#addtime');
+ const save=$('#settings button.primary')||$('#newPackDog button.primary');
+ const cap=+(save.form?.elements?.cap?.value??maxMinutes(draft)),actual=deskLimit(draft.windows,cap);
  b.hidden=draft.windows.length>=4||!!plan.error||(!plan.gap&&plan.split===undefined);
  b.textContent=plan.split===undefined?'＋ 添加时间段':'拆分第 '+(plan.split+1)+' 段';
- $('#deskTimeHint').textContent=plan.error||'按北京时间排班。相邻时段独立，预约不能跨段。';
+ $('#deskTimeHint').textContent=plan.error||'按北京时间排班。预约不能跨段，单次最长 '+actual+' 分钟。'+(actual<cap?'设置上限仍为 '+cap+' 分钟。':'');
  $('#deskTimeHint').classList.toggle('desk-alert',!!plan.error);
- const save=$('#settings button.primary')||$('#newPackDog button.primary');
  save.disabled=!!plan.error||!!save.form?.dataset?.decoding;
  if(save.form)refreshPublish(save.form)
 }
@@ -12305,7 +12544,7 @@ function field(n,t,ph){
 }
 function scheduleFields(){
  return '<div class="sectionlabel">每日可约时间</div><div id="windows"></div><button class="link" type="button" id="addtime" data-do="add">＋ 添加时间段</button><p class="help" id="deskTimeHint" aria-live="polite"></p>'+
- '<div class="pair"><label class="field">单次最长时间<select name="cap">'+durations.map(n=>'<option value="'+n+'" '+(maxMinutes(draft)===n?'selected':'')+'>'+n+' 分钟</option>').join('')+'</select></label>'+
+ '<div class="pair"><label class="field">单次时长上限<select name="cap">'+durations.map(n=>'<option value="'+n+'" '+(maxMinutes(draft)===n?'selected':'')+'>'+n+' 分钟</option>').join('')+'</select></label>'+
  '<label class="field">散步后休息<select name="rest">'+[0,15,30,60].map(m=>'<option value="'+m+'" '+(m===draft.rest?'selected':'')+'>'+(m?m+' 分钟':'不留间隔')+'</option>').join('')+'</select></label></div>'+
  '<div class="sectionlabel">休息日</div><p class="help">点选未来 14 天内不接新预约的日期，再点一次恢复。</p><div class="offgrid">'+calendar.days.map(d=>'<button type="button" aria-pressed="'+draft.daysOff.includes(d)+'" data-do="off" data-v="'+d+'">'+Number(d.slice(5,7))+'/'+Number(d.slice(8))+'</button>').join('')+'</div>'
 }
@@ -12335,12 +12574,16 @@ function previewPhoto(){
  $('#picPrev').innerHTML=packPortrait({...draft,id:packEditing},i,'preview')
 }
 async function resizePhoto(input){
+ const f=input.form;
+ if(!f||f.dataset.decoding||f.dataset.publishing)return;
  const file=input.files?.[0];if(!file)return;
+ input.value='';
  if(!['image/png','image/jpeg','image/webp'].includes(file.type)||file.size>16*1024*1024)throw Error('请选择 16 MB 以内的 JPG、PNG 或 WebP 图片。');
  const photoUrl=URL.createObjectURL(file),img=new Image(),k=viewId;
- const f=input.form,save=f.querySelector('button.primary');save.disabled=true;f.dataset.decoding='1';input.disabled=true;
+ const save=f.querySelector('button.primary'),clear=f.querySelector('[data-do="clearPhoto"]');
+ save.disabled=true;f.dataset.decoding='1';input.disabled=true;if(clear)clear.disabled=true;
  try{
-  img.src=photoUrl;await img.decode();if(k!==viewId)return;
+  img.src=photoUrl;await img.decode();if(k!==viewId||!dialog.open)return;
   const cvs=document.createElement('canvas'),ctx=cvs.getContext('2d');
   for(const [size,q] of [[500,.87],[430,.78],[350,.72],[280,.64],[220,.58],[156,.52]]){
    const scale=Math.min(1,size/Math.max(img.naturalHeight,img.naturalWidth));
@@ -12350,15 +12593,27 @@ async function resizePhoto(input){
    if(data.startsWith('data:image/jpeg;base64,')&&data.length<=40000){draft.photo=data;previewPhoto();return}
   }
   throw Error()
- }catch{throw Error('图片读取失败，请换一张试试。')}finally{URL.revokeObjectURL(photoUrl);delete f.dataset.decoding;input.disabled=false;input.value='';if(k===viewId)save.disabled=f.id==='newPackDog'&&!!windowPlan(draft.windows).error}
+ }catch{if(k===viewId&&dialog.open)throw Error('图片读取失败，请换一张试试。')}
+ finally{
+  URL.revokeObjectURL(photoUrl);delete f.dataset.decoding;input.disabled=false;if(clear)clear.disabled=false;
+  if(k===viewId&&dialog.open)save.disabled=f.id==='newPackDog'&&!!windowPlan(draft.windows).error
+ }
 }
 body.addEventListener('change',e=>{
- const el=e.target;if(el.matches('select[data-i]')){draft.windows[+el.dataset.i][+el.dataset.j]=+el.value;checkWindows()}
- if(['newPackDog','settings'].includes(el.form?.id))refreshPublish(el.form);
+ const el=e.target;
+ if(el.matches('select[data-i]')){draft.windows[+el.dataset.i][+el.dataset.j]=+el.value;checkWindows()}
+ else if(['newPackDog','settings'].includes(el.form?.id)){
+  if(el.name==='cap')checkWindows();else refreshPublish(el.form)
+ }
  if(el.form?.id==='giveAccess'&&el.name==='verified')el.form.querySelector('[type="submit"]').disabled=!el.checked;
  if(el.id==='assignPackDog'){
   $('#assignPackTip').innerHTML=packGuard(latestPack.find(d=>d.id===el.value),true);
   return
+ }
+ if(el.id==='agendaSelect'){
+  agendaDay=calendar.days.includes(el.value)?el.value:'';
+  searchTerm='';filter=agendaDay?'agenda':'all';
+  dashboard();$('#agendaSelect')?.focus?.({preventScroll:true});return
  }
  if(el.id==='filterPackDog'){
   packFilter=el.value;
@@ -12381,6 +12636,14 @@ function savedPack(r,notice=''){
  adoptDog(r);packDirty=false;draft=null;packEditing='';
  packFilter=r.dogId;searchTerm='';filter='pending';
  dashboard(publishReceipt(r.config,r.dogId,notice))
+}
+function sameListingSettings(opts,config){
+ // The server sorts both lists. Compare copies without moving the editing controls.
+ const ordered=(key,list)=>key==='windows'?deskWindows(list):list.slice().sort();
+ return Object.keys(opts).every(key=>{
+  if(key!=='windows'&&key!=='daysOff')return opts[key]===config[key];
+  return Array.isArray(config[key])&&JSON.stringify(ordered(key,opts[key]))===JSON.stringify(ordered(key,config[key]))
+ })
 }
 async function publishNewDog(f,v,k){
  if(f.dataset.recheck){
@@ -12409,33 +12672,34 @@ async function publishNewDog(f,v,k){
  // returned by this specific add, never by guessing an ID or matching a name.
  let r;
  try{r=await api('addDog',info)}catch(err){
-  if((!err.status||err.status>=500)&&CLOUD&&!DEMO){
+  if((!err.status||err.status>=500)&&hasDogDirectory()){
    f.dataset.recheck=name;throw Error('没有收到建档结果。请先核对狗狗名单，避免重复上架。')
   }
   throw err
  }
  if(k!==viewId||!dialog.open)return;
  if(!r?.dogId||r.config?.dogId!==r.dogId||r.config.dog!==name){
-  if(CLOUD&&!DEMO)f.dataset.recheck=name;
-  throw Error('请返回「狗狗与主人」核对建档结果，暂时不要重复添加。')
+  if(hasDogDirectory())f.dataset.recheck=name;
+  throw Error('请返回管理后台核对狗狗名单，暂时不要重复添加。')
  }
- if(Object.keys(opts).every(key=>JSON.stringify(opts[key])===JSON.stringify(r.config[key])))return savedPack(r);
+ if(sameListingSettings(opts,r.config))return savedPack(r);
  submit.textContent=opts.paused?'正在保存…':'正在开放预约…';
  const id=r.dogId;
  let saved;
  try{
   saved=await api('save',{dogId:id,config:{...r.config,...opts}});
-  if(saved?.dogId!==id||saved.config?.dogId!==id||saved.config.paused!==opts.paused)throw Error('请核对最新状态。')
+  if(saved?.dogId!==id||saved.config?.dogId!==id||!sameListingSettings(opts,saved.config))throw Error('请核对最新状态。')
  }catch(err){
   if(k!==viewId||!dialog.open)return;
   let actual;
   try{actual=await api('admin',{dogId:id})}catch{}
   if(k!==viewId||!dialog.open)return;
   if(actual?.dogId===id&&actual.config?.dogId===id){
-   const matched=Object.keys(opts).every(key=>JSON.stringify(opts[key])===JSON.stringify(actual.config[key]));
+   const matched=sameListingSettings(opts,actual.config);
    return savedPack(actual,matched?'':'已建档，部分设置未保存。请核对最新状态和时段，无需重复添加。')
   }
-  modal('已建档，等待核对','<p class="info">'+html(name)+' 已添加，暂时无法确认预约状态。请恢复网络后查看「狗狗与主人」，不要重复添加。</p>'+btn('registry','核对这只狗狗',id,'primary'));
+  const retry=hasDogDirectory()?btn('registry','核对这只狗狗',id,'primary'):btn('admin','返回管理后台','','primary');
+  modal('已建档，等待核对','<p class="info">'+html(name)+' 已添加，暂时无法确认预约状态。请稍后核对狗狗名单，不要重复添加。</p>'+retry);
   return
  }
  if(k===viewId&&dialog.open)savedPack(saved)
@@ -12445,7 +12709,8 @@ body.addEventListener('submit',async e=>{
  const publishing=['newPackDog','settings','profile'].includes(f.id);
  if(publishing&&(f.dataset.publishing||f.dataset.decoding||!dialog.open||$('#'+f.id)!==f))return;
  const v=Object.fromEntries(new FormData(f)),button=f.querySelector('button:not([type=button])');
- if(publishing){f.dataset.publishing='true';f.inert=true;f.setAttribute('aria-busy','true')}
+ const dogPicker=publishing&&$('#editPackDog'),wasDisabled=dogPicker?.disabled;
+ if(publishing){f.dataset.publishing='true';f.inert=true;f.setAttribute('aria-busy','true');if(dogPicker)dogPicker.disabled=true}
  if(button)button.disabled=true;
  try{
   if(f.id==='teamSearch')return await teamCheck(f);
@@ -12474,9 +12739,9 @@ body.addEventListener('submit',async e=>{
    }
    if(f.id==='settings'&&!draft.archived&&!['open','paused'].includes(v.visibility))throw Error('请选择预约状态。');
    const c=f.id==='profile'?{...draft,...v}:{...draft,note:v.note,promo:v.promo,rest:+v.rest,long:+v.cap>30,maxMinutes:+v.cap,paused:!!draft.archived||v.visibility!=='open'};
-   if(c.windows.every(([a,b])=>b-a<maxMinutes(c))&&f.id==='settings')toast('最长时段会受每日开放时间限制。');
-   const r=await api('save',{config:c,dogId:packEditing});if(viewId!==k)return;
-   if(r.config.archived){adopt(r);packDirty=false;draft=null;await registryPage(r.dogId);toast(packName(r.config)+'的修改已保存，仍保持下架。')}
+   const savingDog=packEditing,r=await api('save',{config:c,dogId:savingDog});if(viewId!==k)return;
+   if(savingDog!==packEditing||r.dogId&&r.dogId!==savingDog)throw Error('狗狗已切换，请刷新名单确认保存结果。');
+   if(r.config.archived&&hasDogDirectory()){adopt(r);packDirty=false;draft=null;await registryPage(r.dogId);toast(packName(r.config)+'的修改已保存，仍保持下架。')}
    else savedPack(r)
   }
   if(f.id==='decision'){
@@ -12497,6 +12762,7 @@ body.addEventListener('submit',async e=>{
   if(button)button.disabled=f.id==='giveAccess'&&!f.elements.verified.checked;
   if(publishing){
    delete f.dataset.publishing;f.inert=false;f.removeAttribute('aria-busy');
+   if(dogPicker)dogPicker.disabled=wasDisabled;
    if(k===viewId&&f.id!=='profile'&&draft)checkWindows()
   }
  }
@@ -12513,6 +12779,7 @@ const parentPanel=(()=>{
  const approved=c=>c?.status==='approved',openClaim=c=>approved(c)||c?.status==='pending';
  const canClaim=(d,c)=>d&&!d.archived&&!d.claimed&&!openClaim(c);
  const claimText=c=>({approved:'已认领',pending:'待核实',rejected:'未通过',revoked:'已解绑'})[c?.status]||'可认领';
+ const claimLimit='申请提交满 30 天仍未核实，将自动失效。如果修改了登记资料，期限从最后一次更新起重新计算。';
  const link=(a,t,v='')=>btn(a,t,v,'link');
  const backBtn=()=>link('pgBack',icon('left')+'返回中心');
  const banner=(i,head,detail)=>'<div class="pg-welcome"><span class="pg-art">'+sticker(i)+'</span><div><h3>'+head+'</h3><p>'+detail+'</p></div></div>';
@@ -12563,20 +12830,25 @@ const parentPanel=(()=>{
  }
  function choices(p){
   if(!p.mine.length)return '';
+  const now=point(p);
   const items=p.mine.map(d=>{
    const c=p.byDog.get(d.id);
-   const wait=approved(c)&&p.data.appointments.filter(x=>x.dogId===d.id&&allowed(x,point(p))&&!answered(x)).length;
-   return '<button type="button" data-do="pgSelect" data-v="'+html(d.id)+'" aria-pressed="'+(p.id===d.id)+'">'+html(d.dog)+(approved(c)?(wait?' · '+wait+' 待回':''):' · '+claimText(c))+'</button>'
+   let badge=' · '+claimText(c);
+   if(approved(c)){
+    const {waiting,coordinate}=tasks(p.data.appointments.filter(x=>x.dogId===d.id),now);
+    badge=(waiting.length?' · '+waiting.length+' 待回':'')+(coordinate.length?' · <strong class="pg-count">'+coordinate.length+' 待协调</strong>':'')
+   }
+   return '<button type="button" data-do="pgSelect" data-v="'+html(d.id)+'" aria-pressed="'+(p.id===d.id)+'">'+html(d.dog)+badge+'</button>'
   }).join('');
   const extra=p.data.dogs.some(d=>canClaim(d,p.byDog.get(d.id)))?'<button type="button" data-do="pgMore" aria-pressed="'+(!p.byDog.has(p.id))+'">＋ 认领狗狗</button>':'';
   return p.mine.length>1||extra||!p.byDog.has(p.id)?'<div class="pg-pills" role="group" aria-label="选择我登记的狗狗">'+items+extra+'</div>':''
  }
  function message(c,d){
   const waiting=c.status==='pending';
-  if(waiting&&d.archived)return '<div class="pg-message">'+icon('info')+'<div><strong>档案下架，审核暂时搁置</strong><p>请联系管理员确认是否恢复展示，或在「登记资料」中撤回申请。</p></div></div>';
+  if(waiting&&d.archived)return '<div class="pg-message">'+icon('info')+'<div><strong>档案下架，审核暂时搁置</strong><p>请联系管理员确认是否恢复展示，或在「登记资料」中撤回申请。</p><p>'+claimLimit+'</p></div></div>';
   return '<div class="pg-message">'+icon(waiting?'clock':'info')+'<div><strong>'+(waiting?'申请已提交，等待管理员核实':c.status==='rejected'?'这次申请没有通过':'已解除认领')+'</strong>'+
    (c.reason?'<p>管理员说明 · '+html(c.reason)+'</p>':'')+
-   '<p>'+(waiting?'请留意管理员的私下联系。审核通过后，这里会显示预约时间。需要改电话或微信？点「登记资料」即可。':'如有疑问，请私聊群管理员核对。')+'</p></div></div>'
+   '<p>'+(waiting?'请留意管理员的私下联系。审核通过后，这里会显示预约时间。需要改电话或微信？点「登记资料」即可。</p><p>'+claimLimit:'如有疑问，请私聊群管理员核对。')+'</p></div></div>'
  }
  const point=p=>p.data.now+(Date.now()-p.fetched);
  const conflicted=x=>x.handoffBlocked||x.reply==='no';
@@ -12584,14 +12856,23 @@ const parentPanel=(()=>{
   if(x.backAt)return ['已送回','past'];
   if(x.outAt)return [stamp(x.day,x.end)<=now?'等待送回':'散步中','live'];
   if(x.status==='cancel'||x.status==='no')return [x.status==='no'?'未通过':'已取消','past'];
+  if(allowed(x,now)&&conflicted(x))return ['待协调','wait'];
   if(x.status==='pending')return stamp(x.day,x.start)<=now?['已过期','past']:['待确认','wait'];
-  if(x.status==='yes'&&stamp(x.day,x.end)>now&&conflicted(x))return ['需协调','wait'];
   if(x.status==='yes'&&stamp(x.day,x.end)>now)return [stamp(x.day,x.start)<=now?'待接狗':'已确认','live'];
   return ['已结束','past']
  }
  const allowed=(x,now)=>!x.outAt&&!x.backAt&&['pending','yes'].includes(x.status)&&
   (stamp(x.day,x.start)>now||x.status==='yes'&&conflicted(x)&&stamp(x.day,x.end)>now);
  const answered=x=>['ok','no'].includes(x.reply);
+ function tasks(rows,now){
+  const waiting=[],coordinate=[];
+  for(const x of rows){
+   if(!allowed(x,now))continue;
+   if(conflicted(x))coordinate.push(x);
+   else if(!answered(x))waiting.push(x)
+  }
+  return {waiting,coordinate}
+ }
  const scheduleDay=(day,now)=>{const d=Math.floor((stamp(day)-stamp(new Date(now+28800000).toISOString().slice(0,10)))/86400000);
   return (d===0?'今天 · ':d===1?'明天 · ':day.slice(0,4)!==bj(now).slice(0,4)?day.slice(0,4)+'年':'')+html(date(day))
  };
@@ -12607,7 +12888,7 @@ const parentPanel=(()=>{
  function plan(d,now){
   const hours=(d.windows||[]).map(([a,b])=>label(a,b)).join('、');
   const days=(d.daysOff||[]).filter(t=>stamp(t)+86400000>now).sort().map(pretty);
-  const fields=[['区域',d.area],['日常时段',hours],['单次最长',d.maxMinutes?d.maxMinutes+' 分钟':''],['休息日',days.join('、')],['注意事项',d.avoid],['出发提醒',d.note]];
+  const fields=[['区域',d.area],['日常时段',hours],['单次最长',d.maxMinutes&&d.windows?.length?Math.min(d.maxMinutes,Math.max(...d.windows.map(([a,b])=>b-a)))+' 分钟':''],['休息日',days.join('、')],['注意事项',d.avoid],['出发提醒',d.note]];
   if(!fields.some(([,v])=>v))return '';
   return '<details class="pg-plan"><summary>'+icon('cal')+' 查看开放时间与出发提醒</summary><dl>'+fields.filter(([,v])=>v).map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+html(v)+'</dd></div>').join('')+'</dl>'+
     '<p>以上是公开安排，不代表已有预约。临时有事，或需更改档案、暂停预约，请私下联系管理员。</p></details>'
@@ -12615,26 +12896,24 @@ const parentPanel=(()=>{
  function schedule(p,d){
   const now=point(p);
   const rows=p.data.appointments.filter(x=>x.dogId===d.id).sort((a,b)=>stamp(a.day,a.start)-stamp(b.day,b.start));
-  const recent=rows.filter(x=>moment(x,now)[1]!=='past'),waiting=recent.filter(x=>allowed(x,now)&&!answered(x));
+  const recent=rows.filter(x=>moment(x,now)[1]!=='past'),{waiting,coordinate}=tasks(recent,now);
   const previous=rows.filter(x=>moment(x,now)[1]==='past').reverse();
-  const tabs=[['recent','近期',recent],['waiting','待我回复',waiting],['previous','历史',previous]];
+  const tabs=[['recent','近期',recent],['waiting','待我回复',waiting],['coordinate','待协调',coordinate],['previous','历史',previous]];
   const selected=tabs.find(([k])=>k===p.tab)||tabs[0];
   const list=selected[2];
   const tabHTML=tabs.map(([k,t,a])=>'<button type="button" data-do="pgTab" data-v="'+k+'" aria-pressed="'+(p.tab===k)+'">'+t+' <b>'+a.length+'</b></button>').join('');
   const output=list.map((x,i)=>((!i||list[i-1].day!==x.day)?'<h4>'+icon('cal')+scheduleDay(x.day,now)+'</h4>':'')+booking(x,now)).join('');
-  const none=({recent:'近期还没有预约',waiting:'目前没有需要回复的预约',previous:'还没有历史记录'})[p.tab];
+  const none=({recent:'近期还没有预约',waiting:'目前没有需要回复的预约',coordinate:'目前没有待协调的预约',previous:'还没有历史记录'})[p.tab];
   const roster=typeof latestPack==='undefined'?[]:latestPack;
   const warning=(d.guards||roster.find(k=>k.id===d.id)?.guards||[]).map(rule=>{
    const other=p.data.dogs.find(k=>k.id===rule.id)||roster.find(k=>k.id===rule.id);
    const gap=rule.minutes===1440?'请分开日期安排':('交接前后请至少错开 '+html(rule.minutes)+' 分钟');
    return '<p class="pg-alert">'+icon('shield')+' '+html(d.dog)+'和'+html(other?.dog||'需错峰的狗狗')+'不能碰面。'+gap+'，提前和管理员确认路线。</p>'
   }).join('');
-  const unattended=recent.filter(x=>allowed(x,now)&&conflicted(x));
   const help=d.archived?'已下架，保留原有预约。':d.paused?'已暂停接单，原有预约仍需交接。':'';
   return warning+plan(d,now)+'<div class="pg-heading"><h3>散步日程</h3><span>北京时间</span></div>'+
    (help?'<p class="pg-status">'+help+'</p>':'')+
-   (unattended.length&&p.tab!=='recent'?'<div class="pg-alert">还有 '+unattended.length+' 个交接冲突。'+link('pgTab','去协调','recent')+'</div>':'')+
-   '<div class="pg-tabs" role="group" aria-label="预约筛选">'+tabHTML+'</div>'+
+   '<div class="pg-tabs'+(coordinate.length?' pg-has-conflict':'')+'" role="group" aria-label="预约筛选">'+tabHTML+'</div>'+
    (output?'<div class="pg-timeline">'+output+'</div>':'<div class="pg-empty"><span>'+sticker(8)+'</span>'+none+'</div>')+
    '<p class="pg-hint">'+icon('shield')+' 只显示自家狗狗的时间和状态。你的回复由管理员查看，最终安排由管理员确认。此页打开时会自动刷新，不发微信或短信。</p>'
  }
@@ -12697,7 +12976,7 @@ const parentPanel=(()=>{
   const locked=approved(c);
   const explanation=locked?'已核实的姓名不可更改。更新电话、微信或备注不影响现有认领和预约。':c?'申请仍在等待审核，请核对姓名和联系方式。':'请留下能联系到你的信息。管理员私下核对身份后，你就能看到预约时间。';
   show(p,backBtn()+dogCard(d,c?'更新登记资料':info(d)||'申请认领')+
-   '<form id="'+(c?'pgUpdate':'pgApply')+'" method="post" autocomplete="off"><p class="pg-hint">'+explanation+'</p>'+
+   '<form id="'+(c?'pgUpdate':'pgApply')+'" method="post" autocomplete="off"><p class="pg-hint">'+explanation+(locked?'':claimLimit)+'</p>'+
    '<label class="field">主人姓名<input required name="name" maxlength="24" value="'+html(c?.name)+'"'+(locked?' readonly':'')+' placeholder="怎么称呼你？"></label>'+
    '<label class="field">手机号码<input required name="phone" type="tel" inputmode="tel" maxlength="24" value="'+html(c?.phone)+'" placeholder="中国大陆 11 位手机号"></label>'+
    '<label class="field">微信号 <small>选填</small><input name="wechat" maxlength="32" value="'+html(c?.wechat)+'" placeholder="微信号，非微信昵称" autocapitalize="none" spellcheck="false"></label>'+
@@ -12720,11 +12999,18 @@ const parentPanel=(()=>{
  function respond(p,d,x){
   if(!x||!allowed(x,point(p)))throw Error('预约已变化，请刷新后核对。');
   const option=(key,t)=>'<label><input type="radio" required name="reply" value="'+key+'" '+(key===x.reply?'checked':'')+'><span>'+t+'</span></label>';
+  const confirmed=x.status==='yes',started=stamp(x.day,x.start)<=point(p);
+  let effect='';
+  if(x.handoffBlocked)effect='认领前已有冲突。'+(answered(x)?'撤回只会清空你的回复和留言，暂停仍然有效。':'')+'请与管理员核对，确定能交接后再回复「方便」解除暂停。';
+  else if(x.reply==='no')effect='撤回「有冲突」会清空留言，'+(confirmed?'同时解除交接暂停。'+
+   (started?'时段已开始，撤回或改为「方便」后，管理员可登记接狗，你将无法再回复。':'时段开始后，撤回或改为「方便」就不能再回复。'):'管理员可继续确认预约。');
+  else if(answered(x))effect='撤回会清空你的回复和留言，不会暂停'+(confirmed?'交接':'确认')+'。';
   show(p,backBtn()+dogCard(d,'回复管理员')+'<section class="pg-summary"><b>'+scheduleDay(x.day,point(p))+'</b><strong>'+html(label(x.start,x.end))+'</strong></section>'+
    '<form id="pgReply" method="post" autocomplete="off"><fieldset class="pg-options"><legend>这个时间方便交接吗？</legend>'+
     option('ok','方便')+option('no','有冲突')+(answered(x)?option('clear','撤回回复'):'')+'</fieldset>'+
    '<label class="field">给管理员留言 <small>选填，最多 100 字</small><input name="message" maxlength="100" value="'+html(x.message||'')+'" placeholder="例如，下午有课，可以晚半小时吗？"></label>'+
-   '<p class="pg-hint">只有管理员能看到你的留言。选择「有冲突」会暂停'+(x.status==='yes'?'交接':'确认')+'，不会取消预约。'+(answered(x)?'撤回时会清空留言。':'')+(x.handoffBlocked?'这趟已有冲突，只有回复「方便」才能解除暂停。':'')+'请私下联系管理员协调。</p>'+inlineError()+
+   '<p class="pg-hint">只有管理员能看到你的留言。选择「有冲突」会暂停'+(confirmed?'交接':'确认')+'，不会取消预约。请私下联系管理员协调。</p>'+
+   (effect?'<p class="'+(conflicted(x)?'pg-alert':'pg-hint')+'">'+effect+'</p>':'')+inlineError()+
    '<button class="primary submit" type="submit">提交回复</button></form>')
  }
  const visit=(p,d)=>p.data.appointments.find(x=>x.dogId===d?.id&&x.ref===p.ref);
@@ -12735,7 +13021,7 @@ const parentPanel=(()=>{
   if(a==='pgBack')return present(p);
   if(a==='pgMore'){p.id='';p.missing='';return present(p)}
   if(a==='pgSelect'&&p.byDog.has(v)){p.id=v;p.missing='';p.tab='recent';return present(p)}
-  if(a==='pgTab'&&['recent','waiting','previous'].includes(v)){
+  if(a==='pgTab'&&['recent','waiting','coordinate','previous'].includes(v)){
    update(p,{...p,tab:v,busy:false});return
   }
   if(a==='pgNew'){
@@ -12783,7 +13069,8 @@ const parentPanel=(()=>{
   try{
    const data=await api(op,args);
    if(!valid())return;
-   const next=prepare(data,{id:args.dogId||p.id,tab:op==='parentReply'&&p.tab==='waiting'&&args.reply==='ok'?'waiting':'recent'});
+   const keep=op==='parentReply'&&(p.tab==='coordinate'||p.tab==='waiting'&&args.reply==='ok');
+   const next=prepare(data,{id:args.dogId||p.id,tab:keep?p.tab:'recent'});
    present(next);toast(notice)
   }catch(e){
    if(valid()){
@@ -12833,9 +13120,11 @@ const registryDesk=(()=>{
  const missingFields=d=>checklist.filter(([key])=>!String(d[key]||'').trim()).map(([,label])=>label);
  function readiness(d){
   const gaps=missingFields(d);
-  const hours=slotText(d),limit=d.maxMinutes?' · 最长 '+html(d.maxMinutes)+' 分钟':'';
+  const closed=(calendar?.days||[]).filter(day=>d.daysOff?.includes(day));
+  const hours=slotText(d),limit=hours&&d.maxMinutes?' · 最长 '+Math.min(d.maxMinutes,Math.max(...d.windows.map(([a,b])=>b-a)))+' 分钟':'';
   return '<div class="rg-checks">'+
    '<p>'+icon('clock')+'<span>'+(hours?html(hours)+limit:'请先核对时段')+'</span></p>'+
+   (closed.length?'<p class="rg-gaps">'+icon('moon')+'<span>休息日 · '+(closed.length===calendar.days.length?'这 14 天都休息，新日期会按排班开放。要持续休息，请保留「仅展示」。':closed.map(pretty).join('、'))+'</span></p>':'')+
    (gaps.length?'<p class="rg-gaps">'+icon('pen')+'<span>可补充 · '+gaps.join('、')+'</span></p>':'')+'</div>'
  }
  const heading=(d,i=0)=>{
@@ -12884,7 +13173,7 @@ const registryDesk=(()=>{
   }
   const active=document.activeElement,scroll=dialog.scrollTop;
   const query=quiet?$('#rgSearch')?.value||'':'';
-  const search=dogs.length>4?'<label class="rg-search">快速查找<input type="search" id="rgSearch" placeholder="狗名、犬种或主人姓名" autocomplete="off"></label>':'';
+  const search=dogs.length>4||query?'<label class="rg-search">快速查找<input type="search" id="rgSearch" placeholder="狗名、犬种或主人姓名" autocomplete="off"></label>':'';
   const key=quiet&&old.contains(active)&&active?.dataset?.do?[active.dataset.do,active.dataset.v]:null;
   modal('狗狗与主人','<section id="rgDesk" class="rg-zone">'+top+invite+search+bar+'<div class="rg-deck">'+cards+'</div><p id="rgEmpty" class="rg-empty" hidden></p>'+
    '<p class="rg-foot">'+icon('shield')+' 时间为北京时间。预约数包括待确认、已确认和散步中的安排。档案缺项可在「改资料」中补充，请先向主人核实。联系资料仅用于核实和交接。</p></section>',true);
@@ -13108,7 +13397,7 @@ function showKennel(){
  '<div class="buttons"><button data-do="pick" class="primary">'+(c.paused?'查看开放名单':'约'+html(name)+'散步')+' '+icon('arrow')+'</button><a href="#play" class="linebtn">'+icon('game')+' 一起玩</a></div></article></div>'+
  '<div class="nestmore"><article class="panel"><h3>'+icon('heart')+' 相处小贴士</h3>'+know.map(([k,v],i)=>'<div class="know">'+sticker([7,4,6][i])+'<div><b>'+k+'</b><p>'+html(v)+'</p></div></div>').join('')+'</article>'+
  '<article class="panel"><h3>'+icon('clock')+' 散步作息</h3>'+
- (calendar?'<p class="help">'+(c.paused?'暂时休息中，先来云陪伴吧。':'每天开放的时间 · 具体以日历为准')+'</p><div class="timecaps">'+c.windows.map(([a,b])=>'<b>'+label(a,b)+'</b>').join('')+'</div><p>一次最长 '+maxMinutes(c)+' 分钟'+(c.rest?'，两次之间至少休息 '+c.rest+' 分钟':'')+'。</p>':'<p>还没有获取到时间安排。</p>')+
+ (calendar?'<p class="help">'+(c.paused?'暂时休息中，先来云陪伴吧。':'每天开放的时间 · 具体以日历为准')+'</p><div class="timecaps">'+c.windows.map(([a,b])=>'<b>'+label(a,b)+'</b>').join('')+'</div><p>一次最长 '+availableCap(c)+' 分钟'+(c.rest?'，两次之间至少休息 '+c.rest+' 分钟':'')+'。</p>':'<p>还没有获取到时间安排。</p>')+
  '<button class="link" data-do="rules">'+icon('book')+' 出发前，先看这三件事 '+icon('right')+'</button></article></div>'+
  (s?'<a href="#play" class="nextfun"><span class="funbadge">'+icon('game')+'</span><div><strong>我的云陪伴 · Lv.'+s.level+'</strong><p>一起散步 '+s.walks+' 次，收集 '+s.stamps+' 枚邮票 · '+(member?'账号进度':'本机进度')+'</p></div>'+icon('right')+'</a>':'');
  paintPack();putStage($('#nestDog'),'kennel')
@@ -13126,12 +13415,16 @@ function routePage(initial=false){
   else{putStage($('#heroDog'),'home');if(!initial)refresh(true)}
  }
  if(!initial||!['#book','#owner'].includes(hash))window.scrollTo(0,0);
- if(hash==='#book')$('#book').scrollIntoView({behavior:initial?'auto':'smooth'});
+ if(hash==='#book')focusBooking(initial);
  if(!initial)Promise.resolve(portalHash()).catch(showError)
+}
+function focusBooking(initial=false){
+ $('#book h2')?.focus?.({preventScroll:true});
+ $('#book').scrollIntoView({block:'start',behavior:initial||window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches?'auto':'smooth'})
 }
 function chooseTime(){
  if(route!=='home')location.hash='book';
- else $('#book').scrollIntoView({block:'start',behavior:'smooth'})
+ else focusBooking()
 }
 window.addEventListener('hashchange',()=>routePage());
 
@@ -13145,7 +13438,19 @@ document.addEventListener('click',async e=>{
  try{
   if(a==='close' ? !allowDismiss() : !canLeaveOffice(a))return;
   if(['operator','parent','afterAuth','registry','backOffice','team','teamRemove','revokeOperator'].includes(a)||a.startsWith('pg')||a.startsWith('rg'))return await officeAction(a,v,b);
-  if(a==='playDog'&&route==='play'){if(latestPack.some(d=>d.id===v&&!d.archived)){playDog=v;paintPack()}return}
+  if(a==='playDog'&&route==='play'&&!switching){if(latestPack.some(d=>d.id===v&&!d.archived)){playDog=v;paintPack()}return}
+  if(a==='buddyBook'&&route==='play'&&!switching&&playDog===v){
+   const visit=viewId;
+   const buddies=$$('#playBuddies button');
+   for(const el of buddies)el.disabled=true;
+   try{
+    await selectDog(v);
+    if(visit!==viewId||route!=='play'||selectedDog!==v||playDog!==v||!calendar)return;
+    if(publicFallback){publicFallback=false;paint()}
+    if(calendar.config.paused){location.hash='#kennel';if(CLOUD?.localPreview)routePage()}else chooseTime()
+   }finally{for(const el of buddies)el.disabled=false}
+   return
+  }
   if(a==='compareWalks'){compareWalks=!compareWalks;paintTimetable();$('#walkBoard [data-do="compareWalks"]')?.focus({preventScroll:true});return}
   if(a==='compareDog'){
    await selectDog(v);
@@ -13161,8 +13466,14 @@ document.addEventListener('click',async e=>{
   if(a==='period'&&calendar){if(period===+v)return;period=+v;start=null;$('#warning').textContent='';paint()}
   if(a==='close')dialog.close();
   if(a==='reload'){b.disabled=true;try{await refresh()}finally{b.disabled=false}}
-  if(a==='nextTime'&&calendar&&!switching&&!publicFallback){
-   const [day,time]=v.split('|');
+  if(a==='findWindow'&&['lunch','early','evening','weekend'].includes(v)){
+   findWindow=v;
+   for(const item of $$('#finderFilters button'))item.setAttribute('aria-pressed',String(item.dataset.v===v));
+   findFreeWalks();return
+  }
+  if((a==='nextTime'||a==='findTime')&&calendar&&!switching&&!publicFallback&&!syncLost){
+   const [id,day,time,len]=a==='findTime'?v.split('|'):[selectedDog,...v.split('|'),duration];
+   if(id!==selectedDog||Number(len)!==duration){paint();toast('选择已改变，请再选一次。');return}
    if(!calendar.days.includes(day)||!options(day).some(s=>s.start===+time&&!s.state)){paint();toast('这个时段有变化，请重新选择。');return}
    start=+time;selectedDay=day;period=start<720?0:start<1080?1:2;$('#warning').textContent='';paint();
    $('#form').scrollIntoView({block:window.innerWidth<=860?'start':'nearest',behavior:'smooth'});$('#chosen')?.focus?.({preventScroll:true})
@@ -13181,7 +13492,7 @@ document.addEventListener('click',async e=>{
   if(a==='legacy')await legacySign(v);
   if(a==='ownerReceipt'){const x=adminRows.find(x=>x.code===v);if(x?.signature)receipt(x,x.signature,true)}
   if(a==='print')window.print();
-  if(a==='ical'){const r=await api('lookup',{code:v});if(status(r.ticket)!=='yes'||r.ticket.handoffBlocked||stamp(r.ticket.day,r.ticket.start)<=clock()){await mine();throw Error('预约状态已更新，请重新核对。')}calendarFile(r.ticket)}
+  if(a==='ical'){const k=viewId,r=await api('lookup',{code:v});if(k!==viewId)return;if(status(r.ticket)!=='yes'||blocked(r.ticket)||!r.ticket.signedAt||r.ticket.dogId==='unassigned'||stamp(r.ticket.day,r.ticket.start)<=clock()){await mine();throw Error('预约状态已更新，请重新核对。')}calendarFile(r.ticket)}
   if(a==='adminLogin')loginPage();
   if(a==='ownerRecover')loginPage(true);
   if(a==='account')accountPage();
@@ -13191,7 +13502,7 @@ document.addEventListener('click',async e=>{
   if(a==='out'||a==='back')handoff(v,a);
   if(a==='markOut'||a==='markBack'){const before=viewId;b.disabled=true;try{const r=await api('handoff',{code:v,step:a==='markOut'?'out':'back'});if(before!==viewId||!dialog.open)return;adopt(r);filter=a==='markOut'?'out':'all';dashboard();toast('交接已登记。')}finally{b.disabled=false}}
   if(a==='copy')await copy(v);
-  if(a==='share'){const url=location.origin+location.pathname+dogUrl(route==='kennel'?'#kennel':route==='play'?'#play':'');
+  if(a==='share'){const url=location.origin+location.pathname+dogUrl(route==='kennel'?'#kennel':route==='play'?'#play':'',route==='play'&&playDog?playDog:selectedDog);
     if(navigator.share)try{await navigator.share({url,title:document.title,text:'来和小狗一起遛个弯儿吧！'})}catch(err){if(err.name!=='AbortError')await copy(url)}
     else await copy(url)
   }
